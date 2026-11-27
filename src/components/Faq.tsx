@@ -1,97 +1,27 @@
 import type { ReactNode } from 'react'
-import { dollars, shipDateLabel } from '../lib/format'
 import { copy } from '../lib/copy'
-import { site } from '../site.config'
-import { showWaitlist } from './Cta'
 import { isLaunch } from './DemoTag'
 import './Faq.css'
 
 export function Faq() {
-  const ship = shipDateLabel()
-  const deposit = dollars(site.price.deposit)
-  const email = site.supportEmail.trim()
   const c = copy()
 
   const items: ReadonlyArray<{ q: string; a: ReactNode }> = [
     {
-      q: 'Is Akyu out yet?',
-      a: (
-        <p>
-          Not yet. Akyu ships {ship}. Until then you can reserve it with a refundable {deposit} deposit
-          {showWaitlist ? ', or join the waitlist' : ''}.
-        </p>
-      ),
+      q: 'How much is Akyu?',
+      a: <p>Akyu Pro is $9 per month or $69 per year. Both plans include the same Windows app. <a href="../pricing/">See plans.</a></p>,
     },
     {
-      q: 'Does Akyu run on Mac or Linux?',
-      a: (
-        <p>
-          Windows comes first, {/^\d/.test(ship) ? 'on' : 'in'} {ship}. The Mac version follows in {shipDateLabel(site.macShipDate)}. There is no
-          Linux version planned.
-        </p>
-      ),
+      q: 'How do I get Akyu on my PC?',
+      a: <p>Sign in with Google, choose a plan and get the Windows installer from your account. Use the same Google account in the app.</p>,
     },
     {
-      q: `Can I get my ${deposit} back?`,
-      a: (
-        <p>
-          Yes. The deposit is fully refundable any time before Akyu launches.
-          {email && (
-            <>
-              {' '}
-              Email{' '}
-              <a className="link" href={`mailto:${email}`}>
-                {email}
-              </a>{' '}
-              and we'll send it back.
-            </>
-          )}
-        </p>
-      ),
+      q: 'How do I cancel?',
+      a: <p>Open your account and choose Manage billing. Your account shows when your current access ends.</p>,
     },
     {
-      q: 'Can I try the beta now?',
-      a: (
-        <p>
-          Yes. The Founder Program is a one-time {dollars(site.lifetime.price)} payment for lifetime use of Akyu and
-          access to the beta before launch. The beta is unfinished and may have bugs or missing features. The {deposit}{' '}
-          reservation is refundable and includes progress updates, early demos and a place to share feedback, but not
-          beta access.
-        </p>
-      ),
-    },
-    {
-      // Keep in step with the Privacy section. Confirm with the app before publishing (site.privacyConfirmed).
-      q: "What can Akyu see, and what can't it?",
-      a: (
-        <>
-          <p>
-            All the time, Akyu reads two things: the name of the app you have in front, and the title of its window.
-            In a browser, that title usually includes the name of the page you're on. These go into an activity log
-            that is stored only on your PC.
-          </p>
-          <p>
-            Only when you ask it for help, Akyu reads the window in front and sends its text to a cloud AI service to
-            write the answer.
-          </p>
-          <p>
-            The plan you give Akyu also goes to a cloud AI service, which builds your plan, and Akyu contacts a server
-            for account and licence checks.
-          </p>
-        </>
-      ),
-    },
-    {
-      q: 'Can Akyu read my screen all the time?',
-      a: (
-        <>
-          <p>
-            No. On its own, Akyu only reads the app name and window title, and keeps them on your PC. It reads what is
-            in a window only when you ask it for help, and it shows on screen while it is looking.
-          </p>
-          <p>When you do ask, the text of the window in front is sent to a cloud AI service to write the answer.</p>
-        </>
-      ),
+      q: 'What data does Akyu use?',
+      a: <p>Your settings control activity tracking, sync and cloud assistance. The <a href="../privacy/">privacy page</a> explains what each feature sends.</p>,
     },
     {
       q: 'Will Akyu send emails for me?',

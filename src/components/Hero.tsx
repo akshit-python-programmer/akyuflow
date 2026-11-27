@@ -1,8 +1,8 @@
 import { HeroGhost } from '../ghost/HeroGhost'
-import { site } from '../site.config'
+
 import { copy } from '../lib/copy'
-import { shipDateLabel } from '../lib/format'
-import { ReserveLink, WaitlistLink } from './Cta'
+
+import { PlanLink, LoginLink } from './Cta'
 import { Demo } from './Demo'
 import { isLaunch } from './DemoTag'
 import { Pronounce } from './Pronounce'
@@ -29,8 +29,8 @@ export function Hero() {
             {!isLaunch('emailReply') && ' After launch it will draft replies.'}
           </p>
           <div className="hero__actions">
-            <ReserveLink placement="hero" />
-            <WaitlistLink placement="hero" />
+            <PlanLink placement="hero" />
+            <LoginLink />
           </div>
           <div className="hero__platforms-wrap">
             <p className="hero__platform-label pixel small soft">Platform availability</p>
@@ -39,14 +39,14 @@ export function Hero() {
                 <img src={windowsLogo} alt="" />
                 <span>
                   <strong>Windows</strong>
-                  <small>Launching {shipDateLabel()}</small>
+                  <small>Desktop app</small>
                 </span>
               </li>
               <li className="hero__platform">
                 <img src={macOSLogo} alt="" />
                 <span>
                   <strong>macOS</strong>
-                  <small>Coming {shipDateLabel(site.macShipDate)}</small>
+                  <small>Planned</small>
                 </span>
               </li>
             </ul>

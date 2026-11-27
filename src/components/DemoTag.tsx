@@ -23,7 +23,7 @@ export function DemoTag({ capability }: { capability: Capability }) {
   return (
     <p className="demotag">
       <CapTag capability={capability} />
-      <span className="small soft">Scripted demo. Akyu is not released yet.</span>
+      <span className="small soft">Scripted demo.</span>
     </p>
   )
 }

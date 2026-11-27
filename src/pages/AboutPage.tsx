@@ -1,10 +1,8 @@
-import { reserveLabel } from '../components/Cta'
 import { isLaunch } from '../components/DemoTag'
 import { GhostSprite } from '../ghost/GhostSprite'
 import { audienceHref } from '../lib/audience'
 import { copy } from '../lib/copy'
-import { shipDateLabel } from '../lib/format'
-import { checkoutOpen, site } from '../site.config'
+import { site } from '../site.config'
 import { HOME } from './PageShell'
 
 /*
@@ -33,8 +31,6 @@ const BELIEFS = [
 ] as const
 
 export function AboutPage() {
-  const ship = shipDateLabel()
-  const mac = shipDateLabel(site.macShipDate)
   const website = site.founder.website.trim()
   const c = copy()
 
@@ -84,7 +80,7 @@ export function AboutPage() {
       <section>
         <h2>Who makes it</h2>
         <div className="doc__maker">
-          <GhostSprite unit={5} mood="happy" />
+          <GhostSprite unit={3} mood="happy" />
           <div>
             <p>
               Akyu is built by one person, <strong>{site.founder.name}</strong>, a college student writing it by hand
@@ -92,7 +88,7 @@ export function AboutPage() {
               this site all come from the same desk.
             </p>
             <p>
-              <a className="link" href={audienceHref(`${HOME}#founder`)}>
+              <a className="link" href={audienceHref(`${HOME}landing/#founder`)}>
                 Read the founder's note
               </a>
               {website && (
@@ -109,20 +105,11 @@ export function AboutPage() {
       </section>
 
       <section>
-        <h2>Where it stands</h2>
-        <p>
-          <strong>Akyu is not released yet.</strong> The Windows version is planned for {ship}, and the Mac version for{' '}
-          {mac}. Everything on the home page that can be tried is a scripted demo of what is being built.
-        </p>
+        <h2>Akyu for Windows</h2>
+        <p>Explore the interactive demos, then sign in with Google to see the plans for Windows.</p>
         <div className="doc__actions">
-          {checkoutOpen && (
-            <a className="btn" href={audienceHref(`${HOME}#reserve`)}>
-              <span className="btn__face">{reserveLabel}</span>
-            </a>
-          )}
-          <a className="link" href={audienceHref(`${HOME}contact/`)}>
-            Ask a question
-          </a>
+          <a className="btn" href={audienceHref('../pricing/')}><span className="btn__face">See plans</span></a>
+          <a className="link" href={audienceHref('../contact/')}>Ask a question</a>
         </div>
       </section>
     </article>

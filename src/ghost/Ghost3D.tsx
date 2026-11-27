@@ -1,10 +1,12 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { BoxGeometry, BufferAttribute, Color, MathUtils, Object3D, type Group, type InstancedMesh } from 'three'
-import { GRID_H, GRID_W, cell, pixels, type Mood, type ToneName } from './sprite'
+import { FRAME_H, FRAME_W } from './art'
+import { layers, paint } from './compose'
+import { REST_BOX, type Pose, type ToneName } from './sprite'
 
 /**
- * The same 17 x 15 sprite, built out of blocks.
+ * The same sprite, built out of blocks, one block per pixel of the current frame.
  *
  * Seen head-on through an orthographic camera it is pixel-for-pixel the flat
  * sprite. It only gives itself away when it turns to look at the cursor.
@@ -16,7 +18,8 @@ export interface Ghost3DProps {
   unit: number
   level: number
   tone: ToneName
-  mood: Mood
+  /** The frame to build, from the same animation the flat sprite plays. */
+  pose: Pose
   /** Render frames only while the ghost is on screen. */
   active: boolean
   /** Each increment makes the ghost spin once. */
@@ -30,30 +33,34 @@ interface Voxel {
   depth: number
 }
 
-/** Thickness of a column: the outline is thin, the body plumps up towards its middle. */
+/** Thickness of a column: the outline is thin, the body plumps up towards its middle, effects are flat. */
 const DEPTH_BY_RING = [1.4, 2.3, 3.1, 3.7, 4.1]
+const EFFECT_DEPTH = 0.6
+const MAX_VOXELS = FRAME_W * FRAME_H
 
-function surroundedByBody(x: number, y: number, radius: number): boolean {
-  for (let dy = -radius; dy <= radius; dy++) {
-    for (let dx = -radius; dx <= radius; dx++) {
-      if (cell(x + dx, y + dy) !== 'o') return false
+/** The middle of the ghost at rest, so the 3D ghost lines up with the flat one. */
+const CENTRE_X = REST_BOX.x + (REST_BOX.w - 1) / 2
+const CENTRE_Y = REST_BOX.y + (REST_BOX.h - 1) / 2
+
+function buildVoxels(pose: Pose): Voxel[] {
+  const { outline, body, fx } = layers(pose)
+  const isBody = (x: number, y: number) => x >= 0 && y >= 0 && x < FRAME_W && y < FRAME_H && body[y][x] !== '.'
+  const surrounded = (x: number, y: number, radius: number) => {
+    for (let dy = -radius; dy <= radius; dy++) {
+      for (let dx = -radius; dx <= radius; dx++) if (!isBody(x + dx, y + dy)) return false
     }
+    return true
   }
-  return true
-}
-
-function buildVoxels(): Voxel[] {
   const voxels: Voxel[] = []
-  for (let y = 0; y < GRID_H; y++) {
-    for (let x = 0; x < GRID_W; x++) {
-      const kind = cell(x, y)
-      if (kind === '.') continue
-      let ring = 0
-      if (kind === 'o') {
-        ring = 1
-        while (ring < DEPTH_BY_RING.length - 1 && surroundedByBody(x, y, ring)) ring++
+  for (let y = 0; y < FRAME_H; y++) {
+    for (let x = 0; x < FRAME_W; x++) {
+      if (fx[y][x] !== '.') voxels.push({ x, y, depth: EFFECT_DEPTH })
+      else if (outline[y][x] === '#') voxels.push({ x, y, depth: DEPTH_BY_RING[0] })
+      else if (isBody(x, y)) {
+        let ring = 1
+        while (ring < DEPTH_BY_RING.length - 1 && surrounded(x, y, ring)) ring++
+        voxels.push({ x, y, depth: DEPTH_BY_RING[ring] })
       }
-      voxels.push({ x, y, depth: DEPTH_BY_RING[ring] })
     }
   }
   return voxels
@@ -81,43 +88,38 @@ function Zoom({ unit }: { unit: number }) {
   return null
 }
 
-function Body({ level, tone, mood, spins, onReady }: Omit<Ghost3DProps, 'unit' | 'active'>) {
+function Body({ level, tone, pose, spins, onReady }: Omit<Ghost3DProps, 'unit' | 'active'>) {
   const group = useRef<Group>(null)
   const mesh = useRef<InstancedMesh>(null)
-  const voxels = useMemo(buildVoxels, [])
+  const poseKey = JSON.stringify(pose)
+  const voxels = useMemo(() => buildVoxels(JSON.parse(poseKey) as Pose), [poseKey])
+  const colors = useMemo(() => paint(layers(JSON.parse(poseKey) as Pose), tone, level), [poseKey, tone, level])
   const geometry = useMemo(shadedBox, [])
   const gl = useThree((s) => s.gl)
   const invalidate = useThree((s) => s.invalidate)
   const pointer = useRef({ x: 0, y: 0, at: 0 })
-  const pose = useRef({ yaw: 0, pitch: 0, spin: 0 })
+  const turn = useRef({ yaw: 0, pitch: 0, spin: 0 })
   const announced = useRef(false)
 
+  // Rebuild the blocks and their colours whenever the frame, fill level or tone changes.
   useLayoutEffect(() => {
     const m = mesh.current
     if (!m) return
     const dummy = new Object3D()
+    const color = new Color()
     voxels.forEach((v, i) => {
-      dummy.position.set(v.x - (GRID_W - 1) / 2, (GRID_H - 1) / 2 - v.y, 0)
+      dummy.position.set(v.x - CENTRE_X, CENTRE_Y - v.y, 0)
       dummy.scale.set(1, 1, v.depth)
       dummy.updateMatrix()
       m.setMatrixAt(i, dummy.matrix)
-    })
-    m.instanceMatrix.needsUpdate = true
-  }, [voxels])
-
-  // Repaint when the fill level, colour or expression changes: same pixels as the flat sprite.
-  useLayoutEffect(() => {
-    const m = mesh.current
-    if (!m) return
-    const byCell = new Map(pixels(level, tone, mood).map(([x, y, color]) => [`${x},${y}`, color]))
-    const color = new Color()
-    voxels.forEach((v, i) => {
-      color.set(byCell.get(`${v.x},${v.y}`) ?? '#ffffff')
+      color.set(colors[v.y][v.x] ?? '#ffffff')
       m.setColorAt(i, color)
     })
+    m.count = voxels.length
+    m.instanceMatrix.needsUpdate = true
     if (m.instanceColor) m.instanceColor.needsUpdate = true
     invalidate()
-  }, [voxels, level, tone, mood, invalidate])
+  }, [voxels, colors, invalidate])
 
   useEffect(() => {
     const onMove = (event: PointerEvent) => {
@@ -146,21 +148,18 @@ function Body({ level, tone, mood, spins, onReady }: Omit<Ghost3DProps, 'unit' |
     const alone = performance.now() - pointer.current.at > 2600
     const yaw = alone ? Math.sin(t * 0.75) * 0.4 : pointer.current.x * 0.6
     const pitch = alone ? Math.sin(t * 0.5) * 0.06 : pointer.current.y * 0.32
-    const p = pose.current
+    const p = turn.current
     p.yaw = MathUtils.damp(p.yaw, yaw, 5, delta)
     p.pitch = MathUtils.damp(p.pitch, pitch, 5, delta)
     p.spin = MathUtils.damp(p.spin, spins * Math.PI * 2, 4.5, delta)
-    // Small signs of life: a light roll, a slow breath, and a little hop every seven seconds or so.
-    const hop = Math.max(0, Math.sin(t * 0.9)) ** 14 * 0.9
+    // A light roll and a slow, smooth float. Hops and squashes come from the animation's frames.
     g.rotation.set(p.pitch, p.yaw + p.spin, Math.sin(t * 1.3) * 0.035)
-    g.position.y = Math.sin(t * 1.9) * 0.35 + hop
-    const breath = 1 + Math.sin(t * 2.4) * 0.012
-    g.scale.set(breath, 2 - breath, breath)
+    g.position.y = Math.sin(t * 1.9) * 0.35
   })
 
   return (
     <group ref={group}>
-      <instancedMesh ref={mesh} args={[geometry, undefined, voxels.length]} frustumCulled={false}>
+      <instancedMesh ref={mesh} args={[geometry, undefined, MAX_VOXELS]} frustumCulled={false}>
         <meshBasicMaterial vertexColors toneMapped={false} />
       </instancedMesh>
     </group>

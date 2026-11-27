@@ -17,7 +17,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer__in">
         <div className="footer__recap">
-          <GhostSprite unit={4} level={level} tone={tone} />
+          <GhostSprite unit={2} level={level} tone={tone} />
           <div>
             <p className="footer__line pixel">
               You've been here {short(visitRecap.totalSec)}.
@@ -42,8 +42,8 @@ export function Footer() {
         </div>
 
         <div className="footer__meta small soft">
-          <SiteLinks root="./" />
-          <p>Akyu is a desktop app. Windows first, Mac to follow. It is not released yet.</p>
+          <SiteLinks root="../" />
+          <p>Akyu for Windows. Built by {site.founder.name}.</p>
           {email && (
             <p>
               <a href={`mailto:${email}`}>{email}</a>

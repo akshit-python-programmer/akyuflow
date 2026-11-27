@@ -1,23 +1,7 @@
 import { site } from '../site.config'
 import { audience } from './audience'
 
-/**
- * One small wrapper around whichever analytics service site.config.ts names.
- *
- *   visits        counted by the provider's script as soon as it loads
- *   cta_click     any "Reserve for $5" or "Join the waitlist" control
- *                 { cta: 'reserve' | 'waitlist', placement: 'header' | 'hero' | ... }
- *   checkout_start the Reserve button that leaves for the payment page
- *   deposit       the visitor came back from checkout (?reserved=1)
- *   waitlist_signup the email form was accepted
- *   waitlist_answer the visitor picked what they would hand to Akyu first { answer }
- *
- * Every event also carries { audience: 'adhd' | 'productivity' }: which voice
- * the page was read in.
- *
- * Email addresses are never passed to analytics.
- */
-
+/** Events from the public demos and marketing pages. Account and payment details stay out. */
 type Props = Record<string, string | number | boolean>
 type Sender = (event: string, props?: Props) => void
 

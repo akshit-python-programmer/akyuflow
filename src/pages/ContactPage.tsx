@@ -3,7 +3,6 @@ import { PixelBox } from '../components/PixelBox'
 import { GhostSprite } from '../ghost/GhostSprite'
 import { audienceHref } from '../lib/audience'
 import { contactOpen, sendMessage, type ContactResult } from '../lib/contact'
-import { dollars } from '../lib/format'
 import { site } from '../site.config'
 import { HOME } from './PageShell'
 
@@ -12,7 +11,7 @@ type Status = 'idle' | 'sending' | 'done' | 'error'
 const TOPICS = ['A question', 'A refund', 'Feedback or an idea', 'Something else'] as const
 
 const PROBLEM: Record<Exclude<ContactResult, { ok: true }>['reason'], string> = {
-  'not-connected': 'The message form is not connected yet. Set contact.endpoint or waitlist.endpoint in src/site.config.ts.',
+  'not-connected': 'The message form is unavailable. Use the email address on this page.',
   rejected: "That didn't go through. Check your email address and try again.",
   network: "Couldn't send that. Check your connection and try again.",
 }
@@ -56,7 +55,7 @@ function ContactForm() {
   if (status === 'done') {
     return (
       <div className="contact__done" role="status">
-        <GhostSprite unit={5} mood="happy" />
+        <GhostSprite unit={3} mood="happy" />
         <div>
           <h2>Sent. Thank you.</h2>
           <p>Your message is in the inbox. Replies go to {email.trim() || 'the address you gave'}.</p>
@@ -169,7 +168,6 @@ function ContactForm() {
 export function ContactPage() {
   const email = site.supportEmail.trim()
   const website = site.founder.website.trim()
-  const deposit = dollars(site.price.deposit)
   // Like the waitlist: the form shows once it has somewhere to post to (always while developing).
   const showForm = contactOpen || import.meta.env.DEV
 
@@ -199,8 +197,7 @@ export function ContactPage() {
           <div>
             <h2 className="contact__h pixel">Refunds</h2>
             <p>
-              The {deposit} deposit comes back in full any time before launch. Pick “A refund” and name the email
-              address you paid with.
+              Pick “A refund” and include your receipt reference and the email address you used at checkout.
             </p>
           </div>
           {(email || website) && (

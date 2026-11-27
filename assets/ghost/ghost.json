@@ -1,0 +1,5756 @@
+{
+  "version": 1,
+  "about": "Akyu's ghost: sprite sheets and how to play them. Made by scripts/export_ghost.mjs in the akyuflow repo from src/ghost/*.ts; do not edit by hand.",
+  "fps": 12,
+  "tickMs": 83.33333333333333,
+  "frame": {
+    "width": 48,
+    "height": 48
+  },
+  "box": {
+    "x": 8,
+    "y": 12,
+    "size": 32
+  },
+  "restBox": {
+    "x": 14,
+    "y": 21,
+    "w": 20,
+    "h": 21
+  },
+  "layers": [
+    "body",
+    "outline",
+    "face",
+    "fx"
+  ],
+  "keys": {
+    "body": {
+      "base": "#808080",
+      "shade": "#404040",
+      "light": "#c0c0c0"
+    },
+    "face": {
+      "ink": "#1e1b4b",
+      "glint": "#ffffff",
+      "blush": "#ff8fa8",
+      "lid": "#404040"
+    }
+  },
+  "palette": {
+    "ink": "#1e1b4b",
+    "inkSoft": "#57547f",
+    "empty": "#ffffff",
+    "emptyShade": "#e7e5f4",
+    "blush": "#ff8fa8",
+    "glint": "#ffffff",
+    "tones": {
+      "mint": {
+        "base": "#5fe3c0",
+        "shade": "#35c3a0",
+        "light": "#a9f2dd"
+      },
+      "peach": {
+        "base": "#ffb58c",
+        "shade": "#f5935f",
+        "light": "#ffd9c2"
+      },
+      "lilac": {
+        "base": "#b9b0ff",
+        "shade": "#988cf0",
+        "light": "#dad5ff"
+      }
+    },
+    "effects": {
+      "k": "#57547f",
+      "w": "#ffffff",
+      "p": "#ffb58c",
+      "P": "#f5935f",
+      "l": "#b9b0ff",
+      "L": "#988cf0",
+      "m": "#5fe3c0",
+      "M": "#35c3a0",
+      "b": "#ff8fa8"
+    }
+  },
+  "outline": "The outline sheet is drawn in ink, except the torn edge of the hem, which is in inkSoft so the bottom reads as soft cloth.",
+  "fill": "The body is a timer. For a fill level between 0 and 1 and a frame's span [top, bottom]: cut = top + round((1 - level) * (bottom - top + 1)). In the body sheet and for the lid key in the face sheet: rows above the cut are empty (shade key -> emptyShade, the others -> empty); the cut row is the tone's light; rows below are the tone's base, shade or light for the base, shade and light keys.",
+  "overlays": "An overlay animation changes only some parts (listed in \"changes\") and plays on top of the running animation. To draw it, take the running frame and replace those parts with the overlay frame's: for eyes, use the overlay's face layer moved by the running frame's head offset (dx + lean, dy - stretch); for the tail, the overlay frame's rows from 26 down. Each frame lists its full \"pose\" so you can also rebuild it exactly.",
+  "idleVariants": {
+    "intervalMs": [
+      4000,
+      10000
+    ],
+    "choices": [
+      {
+        "name": "blink",
+        "weight": 5
+      },
+      {
+        "name": "glanceL",
+        "weight": 1
+      },
+      {
+        "name": "glanceR",
+        "weight": 1
+      },
+      {
+        "name": "tailFlick",
+        "weight": 2
+      },
+      {
+        "name": "lookAtCursor",
+        "weight": 2
+      }
+    ],
+    "playOver": [
+      "idle",
+      "focused",
+      "listening"
+    ],
+    "note": "Every intervalMs (random between the two) pick a choice by weight and play it over the running animation. lookAtCursor means glanceL or glanceR, toward the pointer's side."
+  },
+  "talk": {
+    "note": "Pick talk's frame by voice level: the last frame whose level is at most the current level.",
+    "levels": [
+      0,
+      0.15,
+      0.4,
+      0.7
+    ],
+    "mouths": [
+      "smile",
+      "talkSmall",
+      "open",
+      "talkWide"
+    ]
+  },
+  "animations": {
+    "idle": {
+      "play": "loop",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/idle_body.png",
+        "outline": "sheets/idle_outline.png",
+        "face": "sheets/idle_face.png",
+        "fx": "sheets/idle_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 5,
+          "ms": 417,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            21,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            21,
+            39
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 5,
+          "ms": 417,
+          "span": [
+            20,
+            38
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            20,
+            38
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            21,
+            38
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            21,
+            39
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayR",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 4,
+          "ms": 333,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayR",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 8,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "blink": {
+      "play": "once",
+      "overlay": true,
+      "changes": [
+        "eyes"
+      ],
+      "sheets": {
+        "body": "sheets/blink_body.png",
+        "outline": "sheets/blink_outline.png",
+        "face": "sheets/blink_face.png",
+        "fx": "sheets/blink_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "half",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "shut",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "half",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 3,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "glanceL": {
+      "play": "once",
+      "overlay": true,
+      "changes": [
+        "eyeDx"
+      ],
+      "sheets": {
+        "body": "sheets/glanceL_body.png",
+        "outline": "sheets/glanceL_outline.png",
+        "face": "sheets/glanceL_face.png",
+        "fx": "sheets/glanceL_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 14,
+          "ms": 1167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": -1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 1,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "glanceR": {
+      "play": "once",
+      "overlay": true,
+      "changes": [
+        "eyeDx"
+      ],
+      "sheets": {
+        "body": "sheets/glanceR_body.png",
+        "outline": "sheets/glanceR_outline.png",
+        "face": "sheets/glanceR_face.png",
+        "fx": "sheets/glanceR_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 14,
+          "ms": 1167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 1,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "tailFlick": {
+      "play": "once",
+      "overlay": true,
+      "changes": [
+        "tail"
+      ],
+      "sheets": {
+        "body": "sheets/tailFlick_body.png",
+        "outline": "sheets/tailFlick_outline.png",
+        "face": "sheets/tailFlick_face.png",
+        "fx": "sheets/tailFlick_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "rippleA",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "rippleB",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 3,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "lookL": {
+      "play": "hold",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/lookL_body.png",
+        "outline": "sheets/lookL_outline.png",
+        "face": "sheets/lookL_face.png",
+        "fx": "sheets/lookL_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": -1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": -1,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": -1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 8,
+          "ms": 667,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayR",
+            "lean": -1,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": -1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 3,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "lookR": {
+      "play": "hold",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/lookR_body.png",
+        "outline": "sheets/lookR_outline.png",
+        "face": "sheets/lookR_face.png",
+        "fx": "sheets/lookR_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 1,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 8,
+          "ms": 667,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 1,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 3,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "lookUp": {
+      "play": "hold",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/lookUp_body.png",
+        "outline": "sheets/lookUp_outline.png",
+        "face": "sheets/lookUp_face.png",
+        "fx": "sheets/lookUp_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": -1,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            21,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": -1,
+            "fx": []
+          }
+        },
+        {
+          "hold": 8,
+          "ms": 667,
+          "span": [
+            21,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "rippleA",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": -1,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 3,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "talk": {
+      "play": "select",
+      "overlay": true,
+      "changes": [
+        "mouth"
+      ],
+      "sheets": {
+        "body": "sheets/talk_body.png",
+        "outline": "sheets/talk_outline.png",
+        "face": "sheets/talk_face.png",
+        "fx": "sheets/talk_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "talkSmall",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "talkWide",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 4,
+      "stillSpan": [
+        22,
+        40
+      ],
+      "levels": [
+        0,
+        0.15,
+        0.4,
+        0.7
+      ]
+    },
+    "listening": {
+      "play": "loop",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/listening_body.png",
+        "outline": "sheets/listening_outline.png",
+        "face": "sheets/listening_face.png",
+        "fx": "sheets/listening_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 10,
+          "ms": 833,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "surprised",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 1,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "surprised",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 1,
+            "tilt": 1,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 14,
+          "ms": 1167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "surprised",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 1,
+            "tilt": 1,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "surprised",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 1,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            23,
+            40
+          ],
+          "pose": {
+            "eyes": "surprised",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 1,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 8,
+          "ms": 667,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "surprised",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayR",
+            "lean": 1,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 6,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "thinking": {
+      "play": "loop",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/thinking_body.png",
+        "outline": "sheets/thinking_outline.png",
+        "face": "sheets/thinking_face.png",
+        "fx": "sheets/thinking_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 6,
+          "ms": 500,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": -1,
+            "fx": []
+          }
+        },
+        {
+          "hold": 6,
+          "ms": 500,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 1,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": -1,
+            "fx": [
+              [
+                "speck",
+                24,
+                10
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 6,
+          "ms": 500,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 1,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": -1,
+            "fx": [
+              [
+                "speck",
+                24,
+                10
+              ],
+              [
+                "dot",
+                26,
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 8,
+          "ms": 667,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": -1,
+            "fx": [
+              [
+                "speck",
+                24,
+                10
+              ],
+              [
+                "dot",
+                26,
+                7
+              ],
+              [
+                "dot",
+                29,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 6,
+          "ms": 500,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": -1,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": -1,
+            "fx": [
+              [
+                "speck",
+                24,
+                10
+              ],
+              [
+                "dot",
+                26,
+                7
+              ],
+              [
+                "dot",
+                29,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 4,
+          "ms": 333,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": -1,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": -1,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 6,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "focused": {
+      "play": "loop",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/focused_body.png",
+        "outline": "sheets/focused_outline.png",
+        "face": "sheets/focused_face.png",
+        "fx": "sheets/focused_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 10,
+          "ms": 833,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "focused",
+            "mouth": "flat",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            21,
+            40
+          ],
+          "pose": {
+            "eyes": "focused",
+            "mouth": "flat",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 10,
+          "ms": 833,
+          "span": [
+            21,
+            39
+          ],
+          "pose": {
+            "eyes": "focused",
+            "mouth": "flat",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            39
+          ],
+          "pose": {
+            "eyes": "focused",
+            "mouth": "flat",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 4,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "peeking": {
+      "play": "once",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/peeking_body.png",
+        "outline": "sheets/peeking_outline.png",
+        "face": "sheets/peeking_face.png",
+        "fx": "sheets/peeking_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 6,
+          "ms": 500,
+          "span": [
+            58,
+            76
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 36,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            47,
+            66
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 26,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            39,
+            58
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 18,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            36,
+            53
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 13,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 6,
+          "ms": 500,
+          "span": [
+            36,
+            54
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 14,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 8,
+          "ms": 667,
+          "span": [
+            36,
+            54
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 14,
+            "eyeDx": -1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 8,
+          "ms": 667,
+          "span": [
+            36,
+            54
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 14,
+            "eyeDx": 1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 4,
+          "ms": 333,
+          "span": [
+            36,
+            54
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 14,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            34,
+            53
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 13,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            40,
+            60
+          ],
+          "pose": {
+            "eyes": "shut",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 2,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 20,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            51,
+            70
+          ],
+          "pose": {
+            "eyes": "shut",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 30,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 6,
+          "ms": 500,
+          "span": [
+            58,
+            76
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 36,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 12,
+      "stillSpan": [
+        36,
+        54
+      ]
+    },
+    "sleeping": {
+      "play": "loop",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/sleeping_body.png",
+        "outline": "sheets/sleeping_outline.png",
+        "face": "sheets/sleeping_face.png",
+        "fx": "sheets/sleeping_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 9,
+          "ms": 750,
+          "span": [
+            23,
+            41
+          ],
+          "pose": {
+            "eyes": "sleepy",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "speck",
+                24,
+                14
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 9,
+          "ms": 750,
+          "span": [
+            24,
+            41
+          ],
+          "pose": {
+            "eyes": "sleepy",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "zSmall",
+                25,
+                10
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 9,
+          "ms": 750,
+          "span": [
+            24,
+            41
+          ],
+          "pose": {
+            "eyes": "sleepy",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "zSmall",
+                27,
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 9,
+          "ms": 750,
+          "span": [
+            23,
+            41
+          ],
+          "pose": {
+            "eyes": "sleepy",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "zBig",
+                29,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 6,
+          "ms": 500,
+          "span": [
+            23,
+            41
+          ],
+          "pose": {
+            "eyes": "sleepy",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 5,
+      "stillSpan": [
+        23,
+        41
+      ]
+    },
+    "celebrateSmall": {
+      "play": "once",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/celebrateSmall_body.png",
+        "outline": "sheets/celebrateSmall_outline.png",
+        "face": "sheets/celebrateSmall_face.png",
+        "fx": "sheets/celebrateSmall_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            23,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            19,
+            38
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            18,
+            36
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -4,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            17,
+            35
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -5,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            18,
+            37
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -3,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            23,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 1,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 4,
+          "ms": 333,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 7,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "celebrateMedium": {
+      "play": "once",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/celebrateMedium_body.png",
+        "outline": "sheets/celebrateMedium_outline.png",
+        "face": "sheets/celebrateMedium_face.png",
+        "fx": "sheets/celebrateMedium_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            23,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 1,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            17,
+            37
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 2,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -3,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            17,
+            35
+          ],
+          "pose": {
+            "eyes": "none",
+            "mouth": "none",
+            "blush": false,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": -1,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -5,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "twinkle",
+                1,
+                15
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            16,
+            34
+          ],
+          "pose": {
+            "eyes": "none",
+            "mouth": "none",
+            "blush": false,
+            "tail": "swayR",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -6,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "sparkle",
+                0,
+                13
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            16,
+            34
+          ],
+          "pose": {
+            "eyes": "none",
+            "mouth": "none",
+            "blush": false,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": -1,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -6,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "sparkle",
+                0,
+                13
+              ],
+              [
+                "twinkle",
+                30,
+                9
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            16,
+            34
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -6,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "sparkleBig",
+                -2,
+                10
+              ],
+              [
+                "sparkle",
+                29,
+                8
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            18,
+            37
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -3,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "sparkle",
+                -1,
+                11
+              ],
+              [
+                "sparkleBig",
+                28,
+                6
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            23,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 1,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "twinkle",
+                0,
+                12
+              ],
+              [
+                "sparkle",
+                30,
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 5,
+          "ms": 417,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "twinkle",
+                31,
+                8
+              ]
+            ]
+          }
+        }
+      ],
+      "stillFrame": 9,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "celebrateBig": {
+      "play": "once",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/celebrateBig_body.png",
+        "outline": "sheets/celebrateBig_outline.png",
+        "face": "sheets/celebrateBig_face.png",
+        "fx": "sheets/celebrateBig_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            23,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 4,
+          "ms": 333,
+          "span": [
+            24,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -2,
+            "width": 1,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            17,
+            37
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "talkWide",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 2,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -3,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "confettiMint",
+                -2,
+                -10
+              ],
+              [
+                "confettiLilac",
+                30,
+                -9
+              ],
+              [
+                "confettiBlush",
+                11,
+                -11
+              ],
+              [
+                "confettiPeach",
+                19,
+                -12
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            14,
+            33
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "talkWide",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -7,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "confettiMint",
+                -1,
+                -7
+              ],
+              [
+                "confettiPeach",
+                1,
+                -11
+              ],
+              [
+                "confettiLilac",
+                29,
+                -6
+              ],
+              [
+                "confettiBlush",
+                34,
+                -10
+              ],
+              [
+                "confettiBlush",
+                10,
+                -8
+              ],
+              [
+                "confettiMint",
+                19,
+                -12
+              ],
+              [
+                "confettiPeach",
+                18,
+                -9
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            13,
+            31
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "talkWide",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -9,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "confettiMint",
+                -2,
+                -4
+              ],
+              [
+                "confettiPeach",
+                2,
+                -8
+              ],
+              [
+                "confettiLilac",
+                30,
+                -3
+              ],
+              [
+                "confettiBlush",
+                33,
+                -7
+              ],
+              [
+                "confettiPeach",
+                28,
+                -11
+              ],
+              [
+                "confettiLilac",
+                0,
+                -12
+              ],
+              [
+                "confettiBlush",
+                11,
+                -5
+              ],
+              [
+                "confettiMint",
+                18,
+                -9
+              ],
+              [
+                "confettiPeach",
+                19,
+                -6
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            14,
+            33
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "talkWide",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -7,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "confettiMint",
+                -1,
+                -1
+              ],
+              [
+                "confettiPeach",
+                1,
+                -5
+              ],
+              [
+                "confettiLilac",
+                29,
+                0
+              ],
+              [
+                "confettiBlush",
+                34,
+                -4
+              ],
+              [
+                "confettiPeach",
+                29,
+                -8
+              ],
+              [
+                "confettiLilac",
+                1,
+                -9
+              ],
+              [
+                "confettiMint",
+                19,
+                -6
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            17,
+            37
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 2,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -3,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "confettiMint",
+                -2,
+                2
+              ],
+              [
+                "confettiPeach",
+                2,
+                -2
+              ],
+              [
+                "confettiLilac",
+                30,
+                3
+              ],
+              [
+                "confettiBlush",
+                33,
+                -1
+              ],
+              [
+                "confettiPeach",
+                28,
+                -5
+              ],
+              [
+                "confettiLilac",
+                0,
+                -6
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            24,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -2,
+            "width": 1,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "confettiMint",
+                -1,
+                5
+              ],
+              [
+                "confettiPeach",
+                1,
+                1
+              ],
+              [
+                "confettiLilac",
+                29,
+                6
+              ],
+              [
+                "confettiBlush",
+                34,
+                2
+              ],
+              [
+                "confettiPeach",
+                29,
+                -2
+              ],
+              [
+                "confettiLilac",
+                1,
+                -3
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            23,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "confettiMint",
+                -2,
+                8
+              ],
+              [
+                "confettiPeach",
+                2,
+                4
+              ],
+              [
+                "confettiLilac",
+                30,
+                9
+              ],
+              [
+                "confettiBlush",
+                33,
+                5
+              ],
+              [
+                "confettiPeach",
+                28,
+                1
+              ],
+              [
+                "confettiLilac",
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "confettiMint",
+                -1,
+                11
+              ],
+              [
+                "confettiPeach",
+                1,
+                7
+              ],
+              [
+                "confettiLilac",
+                29,
+                12
+              ],
+              [
+                "confettiBlush",
+                34,
+                8
+              ],
+              [
+                "confettiPeach",
+                29,
+                4
+              ],
+              [
+                "confettiLilac",
+                1,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "confettiMint",
+                -2,
+                14
+              ],
+              [
+                "confettiPeach",
+                2,
+                10
+              ],
+              [
+                "confettiLilac",
+                30,
+                15
+              ],
+              [
+                "confettiBlush",
+                33,
+                11
+              ],
+              [
+                "confettiPeach",
+                28,
+                7
+              ],
+              [
+                "confettiLilac",
+                0,
+                6
+              ]
+            ]
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": [
+              [
+                "confettiMint",
+                -1,
+                17
+              ],
+              [
+                "confettiPeach",
+                1,
+                13
+              ],
+              [
+                "confettiLilac",
+                29,
+                18
+              ],
+              [
+                "confettiBlush",
+                34,
+                14
+              ],
+              [
+                "confettiPeach",
+                29,
+                10
+              ],
+              [
+                "confettiLilac",
+                1,
+                9
+              ]
+            ]
+          }
+        }
+      ],
+      "stillFrame": 12,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "nudge1": {
+      "play": "once",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/nudge1_body.png",
+        "outline": "sheets/nudge1_outline.png",
+        "face": "sheets/nudge1_face.png",
+        "fx": "sheets/nudge1_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "up",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "out",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "up",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 4,
+          "ms": 333,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "out",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 4,
+          "ms": 333,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 6,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "nudge2": {
+      "play": "once",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/nudge2_body.png",
+        "outline": "sheets/nudge2_outline.png",
+        "face": "sheets/nudge2_face.png",
+        "fx": "sheets/nudge2_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": -1,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": -1,
+            "dy": 0,
+            "eyeDx": -1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayR",
+            "lean": -1,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": -2,
+            "dy": 0,
+            "eyeDx": -1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayR",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": -3,
+            "dy": 0,
+            "eyeDx": -1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "up",
+            "armR": "none",
+            "dx": -3,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "out",
+            "armR": "none",
+            "dx": -3,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "up",
+            "armR": "none",
+            "dx": -3,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "out",
+            "armR": "none",
+            "dx": -3,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 4,
+          "ms": 333,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": -3,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 1,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": -2,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": -1,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 10,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "nudge3": {
+      "play": "once",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/nudge3_body.png",
+        "outline": "sheets/nudge3_outline.png",
+        "face": "sheets/nudge3_face.png",
+        "fx": "sheets/nudge3_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            23,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            19,
+            38
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            19,
+            37
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -3,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            20,
+            39
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            23,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 1,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 10,
+          "ms": 833,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 1,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "point",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 8,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "aww": {
+      "play": "once",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/aww_body.png",
+        "outline": "sheets/aww_outline.png",
+        "face": "sheets/aww_face.png",
+        "fx": "sheets/aww_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 4,
+          "ms": 333,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "sadSoft",
+            "mouth": "flat",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            23,
+            40
+          ],
+          "pose": {
+            "eyes": "sadSoft",
+            "mouth": "flat",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 12,
+          "ms": 1000,
+          "span": [
+            24,
+            41
+          ],
+          "pose": {
+            "eyes": "sadSoft",
+            "mouth": "flat",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            24,
+            41
+          ],
+          "pose": {
+            "eyes": "shut",
+            "mouth": "flat",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "flat",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            21,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 8,
+          "ms": 667,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "happy",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 7,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "idleLong": {
+      "play": "loop",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/idleLong_body.png",
+        "outline": "sheets/idleLong_outline.png",
+        "face": "sheets/idleLong_face.png",
+        "fx": "sheets/idleLong_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 5,
+          "ms": 417,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            21,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            21,
+            39
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 5,
+          "ms": 417,
+          "span": [
+            20,
+            38
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            20,
+            38
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            21,
+            38
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            21,
+            39
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayR",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 4,
+          "ms": 333,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayR",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 5,
+          "ms": 417,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            21,
+            40
+          ],
+          "pose": {
+            "eyes": "shut",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            21,
+            39
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 5,
+          "ms": 417,
+          "span": [
+            20,
+            38
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            20,
+            38
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            21,
+            38
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            21,
+            39
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayR",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 4,
+          "ms": 333,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayR",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 5,
+          "ms": 417,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            21,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            21,
+            39
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 5,
+          "ms": 417,
+          "span": [
+            20,
+            38
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": -1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            20,
+            38
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": -1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            21,
+            38
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": -1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            21,
+            39
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayR",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 4,
+          "ms": 333,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayR",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 5,
+          "ms": 417,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            21,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            21,
+            39
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 5,
+          "ms": 417,
+          "span": [
+            20,
+            38
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            20,
+            38
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            21,
+            38
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -2,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            21,
+            39
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayR",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": -1,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 4,
+          "ms": 333,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "swayR",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 32,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "peekLoop": {
+      "play": "loop",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/peekLoop_body.png",
+        "outline": "sheets/peekLoop_outline.png",
+        "face": "sheets/peekLoop_face.png",
+        "fx": "sheets/peekLoop_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 8,
+          "ms": 667,
+          "span": [
+            36,
+            54
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 14,
+            "eyeDx": -1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 8,
+          "ms": 667,
+          "span": [
+            36,
+            54
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 14,
+            "eyeDx": 1,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            36,
+            54
+          ],
+          "pose": {
+            "eyes": "shut",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 14,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 10,
+          "ms": 833,
+          "span": [
+            36,
+            54
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 14,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 4,
+      "stillSpan": [
+        36,
+        54
+      ]
+    },
+    "held": {
+      "play": "loop",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/held_body.png",
+        "outline": "sheets/held_outline.png",
+        "face": "sheets/held_face.png",
+        "fx": "sheets/held_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            21,
+            40
+          ],
+          "pose": {
+            "eyes": "surprised",
+            "mouth": "o",
+            "blush": true,
+            "tail": "rippleA",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            20,
+            40
+          ],
+          "pose": {
+            "eyes": "surprised",
+            "mouth": "o",
+            "blush": true,
+            "tail": "swayL",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 2,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            21,
+            40
+          ],
+          "pose": {
+            "eyes": "surprised",
+            "mouth": "o",
+            "blush": true,
+            "tail": "rippleB",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            20,
+            40
+          ],
+          "pose": {
+            "eyes": "surprised",
+            "mouth": "o",
+            "blush": true,
+            "tail": "swayR",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 2,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 4,
+      "stillSpan": [
+        21,
+        40
+      ]
+    },
+    "land": {
+      "play": "once",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/land_body.png",
+        "outline": "sheets/land_outline.png",
+        "face": "sheets/land_face.png",
+        "fx": "sheets/land_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            24,
+            40
+          ],
+          "pose": {
+            "eyes": "shut",
+            "mouth": "flat",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -2,
+            "width": 1,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            23,
+            40
+          ],
+          "pose": {
+            "eyes": "half",
+            "mouth": "flat",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            21,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "rippleA",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "rippleB",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 4,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "yawn": {
+      "play": "once",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/yawn_body.png",
+        "outline": "sheets/yawn_outline.png",
+        "face": "sheets/yawn_face.png",
+        "fx": "sheets/yawn_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "shut",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            21,
+            40
+          ],
+          "pose": {
+            "eyes": "shut",
+            "mouth": "o",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 9,
+          "ms": 750,
+          "span": [
+            20,
+            40
+          ],
+          "pose": {
+            "eyes": "shut",
+            "mouth": "talkWide",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 2,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            21,
+            40
+          ],
+          "pose": {
+            "eyes": "shut",
+            "mouth": "o",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            23,
+            40
+          ],
+          "pose": {
+            "eyes": "half",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 3,
+          "ms": 250,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "half",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 5,
+          "ms": 417,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 7,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "stir": {
+      "play": "once",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/stir_body.png",
+        "outline": "sheets/stir_outline.png",
+        "face": "sheets/stir_face.png",
+        "fx": "sheets/stir_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 6,
+          "ms": 500,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "half",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 6,
+          "ms": 500,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "sleepy",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 5,
+          "ms": 417,
+          "span": [
+            23,
+            40
+          ],
+          "pose": {
+            "eyes": "sleepy",
+            "mouth": "small",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": -1,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 3,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "glanceUp": {
+      "play": "once",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/glanceUp_body.png",
+        "outline": "sheets/glanceUp_outline.png",
+        "face": "sheets/glanceUp_face.png",
+        "fx": "sheets/glanceUp_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 7,
+          "ms": 583,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "focused",
+            "mouth": "flat",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": -1,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "half",
+            "mouth": "flat",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 6,
+          "ms": 500,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "focused",
+            "mouth": "flat",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 3,
+      "stillSpan": [
+        22,
+        40
+      ]
+    },
+    "talkLoop": {
+      "play": "loop",
+      "overlay": false,
+      "sheets": {
+        "body": "sheets/talkLoop_body.png",
+        "outline": "sheets/talkLoop_outline.png",
+        "face": "sheets/talkLoop_face.png",
+        "fx": "sheets/talkLoop_fx.png"
+      },
+      "frames": [
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "talkSmall",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "open",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "talkWide",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 2,
+          "ms": 167,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "half",
+            "mouth": "talkSmall",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        },
+        {
+          "hold": 1,
+          "ms": 83,
+          "span": [
+            22,
+            40
+          ],
+          "pose": {
+            "eyes": "open",
+            "mouth": "smile",
+            "blush": true,
+            "tail": "still",
+            "lean": 0,
+            "tilt": 0,
+            "stretch": 0,
+            "width": 0,
+            "armL": "none",
+            "armR": "none",
+            "dx": 0,
+            "dy": 0,
+            "eyeDx": 0,
+            "eyeDy": 0,
+            "fx": []
+          }
+        }
+      ],
+      "stillFrame": 6,
+      "stillSpan": [
+        22,
+        40
+      ]
+    }
+  },
+  "expressions": {
+    "names": [
+      "neutral",
+      "happy",
+      "focused",
+      "sleepy",
+      "surprised",
+      "sad",
+      "curious",
+      "angry"
+    ],
+    "sheets": {
+      "body": "sheets/expressions_body.png",
+      "outline": "sheets/expressions_outline.png",
+      "face": "sheets/expressions_face.png",
+      "fx": "sheets/expressions_fx.png"
+    },
+    "spans": [
+      [
+        22,
+        40
+      ],
+      [
+        22,
+        40
+      ],
+      [
+        22,
+        40
+      ],
+      [
+        22,
+        40
+      ],
+      [
+        22,
+        40
+      ],
+      [
+        22,
+        40
+      ],
+      [
+        22,
+        40
+      ],
+      [
+        22,
+        40
+      ]
+    ]
+  }
+}

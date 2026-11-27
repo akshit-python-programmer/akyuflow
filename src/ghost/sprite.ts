@@ -1,114 +1,92 @@
 /**
- * Akyu, drawn by hand on a 17 x 15 grid. This bitmap is the single source for
- * the SVG sprite, the 3D voxel ghost, the favicon and the link-preview image.
+ * Akyu's ghost as the site uses it. The art itself is text grids in `art.ts`,
+ * put together by `compose.ts` and animated by `anims.ts`; this file is the
+ * small surface the components need: moods, the box the ghost fills at rest,
+ * and a pose's pixels in a tone and fill level.
  *
- *   '#' outline   'o' body   '.' nothing
- *
- * The body doubles as a vessel: rows below the "cut" are filled with colour,
- * rows above it are empty. That fill level is how the ghost shows time left.
+ * The body doubles as a vessel: below the fill line it is coloured, above it
+ * empty. That fill level is how the ghost shows time left, on every frame.
  */
-export const ROWS = [
-  '.....######......',
-  '...##oooooo##....',
-  '..#oooooooooo#...',
-  '.#oooooooooooo#..',
-  '.#oooooooooooo#..',
-  '#oooooooooooooo#.',
-  '#oooooooooooooo#.',
-  '#oooooooooooooo#.',
-  '#oooooooooooooo#.',
-  '#oooooooooooooo#.',
-  '#oooooooooooooo#.',
-  '#ooooooooooooooo#',
-  '#ooo#oooo#oooooo#',
-  '#oo#.#oo#.#oooo#.',
-  '.##...##...####..',
-] as const
 
-export const GRID_W = 17
-export const GRID_H = 15
+import { FRAME_H, FRAME_W, ICON_16 } from './art.ts'
+import { REST, layers, paint, type Pose } from './compose.ts'
+import { BLUSH, EMPTY, EMPTY_SHADE, INK, TONES, type ToneName } from './palette.ts'
 
-/** First and last rows that contain body pixels. */
-export const BODY_TOP = 1
-export const BODY_BOTTOM = 13
+export { BLUSH, EMPTY, EMPTY_SHADE, INK, TONES, type ToneName } from './palette.ts'
+export { FRAME_H, FRAME_W } from './art.ts'
+export type { Pose } from './compose.ts'
 
-export type Cell = '.' | '#' | 'o'
+/** The moods the site's components ask for. Each is a face (and for 'left'/'right', a look). */
 export type Mood = 'idle' | 'blink' | 'left' | 'right' | 'happy' | 'rest'
-export type ToneName = 'mint' | 'peach' | 'lilac'
 
-export const INK = '#1e1b4b'
-export const EMPTY = '#ffffff'
-export const EMPTY_SHADE = '#e7e5f4'
-export const BLUSH = '#ff8fa8'
-
-export const TONES: Record<ToneName, { base: string; shade: string; light: string }> = {
-  mint: { base: '#5fe3c0', shade: '#35c3a0', light: '#a9f2dd' },
-  peach: { base: '#ffb58c', shade: '#f5935f', light: '#ffd9c2' },
-  lilac: { base: '#b9b0ff', shade: '#988cf0', light: '#dad5ff' },
+const MOOD_POSE: Record<Mood, Partial<Pose>> = {
+  idle: {},
+  blink: { eyes: 'shut' },
+  left: { eyeDx: -1 },
+  right: { eyeDx: 1 },
+  happy: { eyes: 'happy', mouth: 'open' },
+  rest: { eyes: 'sleepy', mouth: 'small' },
 }
 
-export function cell(x: number, y: number): Cell {
-  const row = ROWS[y]
-  if (!row) return '.'
-  return (row[x] as Cell | undefined) ?? '.'
+/** The resting pose for a mood, with any other changes on top. */
+export function poseFor(mood: Mood, changes: Partial<Pose> = {}): Pose {
+  return { ...REST, ...MOOD_POSE[mood], ...changes }
 }
 
-/** Row where the fill starts for a level between 0 (empty) and 1 (full). */
-export function cutRow(level: number): number {
-  const clamped = Math.min(1, Math.max(0, level))
-  const rows = BODY_BOTTOM - BODY_TOP + 1
-  return BODY_TOP + Math.round((1 - clamped) * rows)
+/**
+ * The box the ghost fills when it is at rest, in frame pixels. It is the
+ * sprite's viewBox: moves, hops and effects draw outside it (the SVG lets them
+ * overflow), so a ghost on the page takes the same space whatever it is doing.
+ */
+export const REST_BOX = (() => {
+  const grid = paint(layers(REST), 'mint', 1)
+  let x0 = FRAME_W
+  let y0 = FRAME_H
+  let x1 = 0
+  let y1 = 0
+  grid.forEach((row, y) =>
+    row.forEach((color, x) => {
+      if (!color) return
+      x0 = Math.min(x0, x)
+      y0 = Math.min(y0, y)
+      x1 = Math.max(x1, x)
+      y1 = Math.max(y1, y)
+    }),
+  )
+  return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }
+})()
+
+/** Every painted pixel of a pose as [x, y, colour], in frame pixels. */
+export function pixels(pose: Pose, tone: ToneName, level: number): Array<[number, number, string]> {
+  const out: Array<[number, number, string]> = []
+  paint(layers(pose), tone, level).forEach((row, y) =>
+    row.forEach((color, x) => {
+      if (color) out.push([x, y, color])
+    }),
+  )
+  return out
 }
 
-/** Colour of one pixel of the body and outline, or null where there is nothing. */
-export function colorAt(x: number, y: number, cut: number, tone: ToneName): string | null {
-  const c = cell(x, y)
-  if (c === '.') return null
-  if (c === '#') return INK
+/** The hand-drawn 16 x 16 favicon's pixels, filled to `level` like the sprite. */
+export function iconPixels(tone: ToneName, level: number): Array<[number, number, string]> {
+  // Rows with body in them (base, shade or highlight) set where the fill line goes.
+  const bodyRows = ICON_16.flatMap((row, y) => (/[osl]/.test(row) ? [y] : []))
+  const top = bodyRows[0]
+  const bottom = bodyRows[bodyRows.length - 1]
+  const cut = top + Math.round((1 - level) * (bottom - top + 1))
   const t = TONES[tone]
-  const edge = cell(x + 1, y) !== 'o' || cell(x, y + 1) !== 'o'
-  if (y < cut) return edge ? EMPTY_SHADE : EMPTY
-  if (y === cut) return t.light
-  if (edge) return t.shade
-  if (cell(x - 1, y) !== 'o' && y < 8) return t.light
-  return t.base
-}
-
-type Point = readonly [number, number]
-
-const EYES: Record<Mood, readonly Point[]> = {
-  idle: [[4, 6], [4, 7], [11, 6], [11, 7]],
-  blink: [[4, 7], [11, 7]],
-  left: [[3, 6], [3, 7], [10, 6], [10, 7]],
-  right: [[5, 6], [5, 7], [12, 6], [12, 7]],
-  happy: [[3, 7], [4, 6], [5, 7], [10, 7], [11, 6], [12, 7]],
-  rest: [[3, 7], [4, 7], [11, 7], [12, 7]],
-}
-
-const CHEEKS: readonly Point[] = [[2, 9], [3, 9], [12, 9], [13, 9]]
-
-export function eyePixels(mood: Mood): readonly Point[] {
-  return EYES[mood]
-}
-
-export function cheekPixels(): readonly Point[] {
-  return CHEEKS
-}
-
-/** Every painted pixel of the ghost, face included, as [x, y, colour]. */
-export function pixels(level: number, tone: ToneName, mood: Mood): Array<[number, number, string]> {
-  const cut = cutRow(level)
-  const grid = new Map<string, string>()
-  for (let y = 0; y < GRID_H; y++) {
-    for (let x = 0; x < GRID_W; x++) {
-      const color = colorAt(x, y, cut, tone)
-      if (color) grid.set(`${x},${y}`, color)
-    }
-  }
-  for (const [x, y] of CHEEKS) grid.set(`${x},${y}`, BLUSH)
-  for (const [x, y] of EYES[mood]) grid.set(`${x},${y}`, INK)
-  return [...grid].map(([key, color]) => {
-    const [x, y] = key.split(',').map(Number)
-    return [x, y, color]
-  })
+  const out: Array<[number, number, string]> = []
+  ICON_16.forEach((row, y) =>
+    [...row].forEach((mark, x) => {
+      if (mark === '.') return
+      let color: string
+      if (mark === '#' || mark === 'i') color = INK
+      else if (mark === 'b') color = BLUSH
+      else if (y < cut) color = mark === 's' ? EMPTY_SHADE : EMPTY
+      else if (y === cut) color = t.light
+      else color = mark === 's' ? t.shade : mark === 'l' ? t.light : t.base
+      out.push([x, y, color])
+    }),
+  )
+  return out
 }

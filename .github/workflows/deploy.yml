@@ -46,6 +46,7 @@ jobs:
         run: npm run build
         env:
           # The site's public address, used for the link-preview image.
+          VITE_WINDOWS_DOWNLOAD_URL: ${{ vars.VITE_WINDOWS_DOWNLOAD_URL }}
           VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
 
       - name: Upload site

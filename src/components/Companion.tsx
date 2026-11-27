@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { GhostSprite, useBlink } from '../ghost/GhostSprite'
-import type { Mood } from '../ghost/sprite'
+import { GhostSprite } from '../ghost/GhostSprite'
+import type { AnimationName } from '../ghost/anims'
 import { requestDemo, useAkyu, type AkyuMood, type Target } from '../lib/akyu'
 import { spell } from '../lib/format'
 import { track } from '../lib/track'
@@ -39,15 +39,16 @@ const SECTION_MOOD: Record<string, AkyuMood> = {
   screen: 'peeking',
   privacy: 'asleep',
   founder: 'focused',
-  reserve: 'celebrating',
+  plans: 'celebrating',
   faq: 'asleep',
 }
 
-const SPRITE: Record<AkyuMood, Mood> = {
-  focused: 'idle',
-  peeking: 'left',
-  asleep: 'rest',
-  celebrating: 'happy',
+/** The ghost's animation for each mood. A celebration plays once, then the ghost idles with a smile. */
+const ANIMATION: Record<AkyuMood, AnimationName> = {
+  focused: 'focused',
+  peeking: 'lookL',
+  asleep: 'sleeping',
+  celebrating: 'celebrateMedium',
 }
 
 /** Mood of the section across the middle of the viewport. */
@@ -105,7 +106,6 @@ export function Companion() {
       : visit.phase === 'break'
         ? 'asleep'
         : sectionMood
-  const mood = useBlink(SPRITE[akyuMood])
 
   const bubble = visit.nudge
     ? 'nudge'
@@ -204,12 +204,15 @@ export function Companion() {
           {time}
         </span>
         <span className="companion__sprite">
-          {akyuMood === 'asleep' && (
-            <span className="companion__z pixel" aria-hidden="true">
-              z
-            </span>
-          )}
-          <GhostSprite unit={3} level={level} tone={tone} mood={mood} bob={akyuMood !== 'celebrating'} />
+          <GhostSprite
+            unit={2}
+            level={level}
+            tone={tone}
+            mood={akyuMood === 'celebrating' ? 'happy' : 'idle'}
+            anim={ANIMATION[akyuMood]}
+            then="idle"
+            playKey={reaction?.n ?? 0}
+          />
         </span>
       </button>
 

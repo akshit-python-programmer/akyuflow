@@ -1,6 +1,5 @@
 import { useId, useState } from 'react'
 import { INK } from '../ghost/sprite'
-import { copy } from '../lib/copy'
 import { PixelArt } from './PixelArt'
 import { PixelBox } from './PixelBox'
 import './Privacy.css'
@@ -43,7 +42,6 @@ const LOCK_COLORS = { '#': INK, o: '#5fe3c0' }
 export function Privacy() {
   const [open, setOpen] = useState(false)
   const detailId = useId()
-  const c = copy()
 
   return (
     <section className="section privacy" id="privacy" data-recap="Privacy">
@@ -60,7 +58,7 @@ export function Privacy() {
             <ul className="privacy__brief">
               <li>
                 <strong className="pixel">Always on</strong>
-                App name and window title only. Stored on your PC.
+                Recent app names and window titles in your local log.
               </li>
               <li>
                 <strong className="pixel privacy__ask">Only when you ask</strong>
@@ -83,8 +81,8 @@ export function Privacy() {
         <div className="privacy__grid" id={detailId} hidden={!open}>
           <div className="privacy__part">
             <p className="privacy__kind pixel">Always on</p>
-            <h3>App name and window title. Stored only on your PC.</h3>
-            <p>{c.privacy.always}</p>
+            <h3>Your local activity log.</h3>
+            <p>Activity tracking records the app and window title. When AI drift checks are enabled, recent titles and task context can also be sent for a check.</p>
             <PixelBox className="privacy__pc">
               <div className="privacy__pc-in">
                 <p className="privacy__where pixel">Stays on your PC</p>
@@ -124,6 +122,9 @@ export function Privacy() {
               <ul>
                 <li>
                   <strong>The window's text, when you ask.</strong> Sent to a cloud AI service to write the answer.
+                </li>
+                <li>
+                  <strong>Optional AI drift checks.</strong> Recent titles and task context can be sent when this setting is enabled.
                 </li>
                 <li>
                   <strong>Your plan.</strong> What you tell Akyu about your day goes to a cloud AI service, which builds

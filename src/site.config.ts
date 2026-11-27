@@ -1,18 +1,9 @@
-/**
- * Everything the page needs from you lives in this one file.
- *
- * The site is fully static (GitHub Pages), so each integration below is a
- * hosted service you paste a link or an ID from. Nothing here needs a server.
- * While `npm run dev` is running, a checklist at the top of the page shows
- * which of these are still empty.
- */
+/** Public settings for the marketing pages and support forms. */
 
 /**
  * What Akyu can do, and when. Every demo on the page reads its tag from here:
  *   'launch' shows "At launch"
  *   'later'  shows "Coming after launch"
- * Anything shown as a launch feature is a promise to people who pay a deposit,
- * so only mark something 'launch' once you are sure it ships on day one.
  */
 export type Availability = 'launch' | 'later'
 
@@ -54,57 +45,10 @@ export const site = {
    * "14 December 2026"; any other text is shown exactly as written.
    * This is the Windows launch.
    */
-  shipDate: '2026-12-25',
+  shipDate: '2026-12-10',
 
   /** When the Mac version follows the Windows launch. Same format as shipDate. */
   macShipDate: 'January 2027',
-
-  price: {
-    /** One-off refundable deposit, in US dollars. */
-    deposit: 5,
-    /** Monthly price a deposit locks in. */
-    lockedPerMonth: 5,
-    /** Monthly price without a deposit. */
-    normalPerMonth: 9,
-  },
-
-  /**
-   * Hosted checkout link for the $5 deposit: a Stripe Payment Link, Lemon
-   * Squeezy, Gumroad, Razorpay payment page, and so on.
-   * In that provider, set the "after payment" redirect to this site's address
-   * with ?reserved=1 on the end, for example
-   *   https://<you>.github.io/<repo>/?reserved=1
-   * That return visit is what gets counted as a deposit.
-   * While this is empty the page says deposits are not open yet.
-   */
-  checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0Nrvo3faHyhuRANtIGIcn?quantity=1',
-//   checkoutUrl: 'https://test.checkout.dodopayments.com/buy/pdt_0NrvngKOVx0Y12WUZv5Je?quantity=1',
-
-  /** Name of the query flag the checkout redirects back with (see above). */
-  depositReturnFlag: 'reserved',
-
-  /**
-   * The founding supporter deal: pay once, use Akyu for life.
-   * Make a second checkout link for it and set its "after payment" redirect
-   * to the site address with ?founder=1 on the end. While checkoutUrl is
-   * empty the page shows the offer but says it is not open yet.
-   */
-  lifetime: {
-    /** One-off price in US dollars. */
-    price: 199,
-    checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0Ns3pD9Lh8xFpxkDlK0gJ?quantity=1',
-    // checkoutUrl: 'https://test.checkout.dodopayments.com/buy/pdt_0Ns3ojkjs7a64tpaTpsbA?quantity=1',
-    returnFlag: 'founder',
-    /**
-     * Shown under the price. Make sure it matches what your checkout and you
-     * will actually honour; set it to '' to show nothing.
-     */
-    refundNote: 'Refundable any time before launch',
-    /** Founding supporters get the beta straight away. Set to false to drop the promise. */
-    betaAccess: true,
-    /** Shown on the thank-you screen after paying: tell them how the beta reaches them. */
-    betaDelivery: "I'll email your beta access to the address you paid with.",
-  },
 
   /** The handwritten note above the pricing. Set `show` to false to hide it. */
   founder: {
@@ -153,7 +97,7 @@ export const site = {
    */
   legal: {
     /** Shown as "Last updated" on both pages. */
-    updated: '18 November 2026',
+    updated: '27 November 2026',
     /** Who takes the payment at checkout. */
     paymentProvider: 'Dodo Payments',
     /** Who delivers the waitlist form to your inbox. */
@@ -167,7 +111,7 @@ export const site = {
     governingLaw: '',
   },
 
-  /** Counts visits, CTA clicks and deposits. See README for what each event means. */
+  /** Counts marketing page visits and interactions. See README for what each event means. */
   analytics: {
     provider: 'umami',
     scriptSrc: 'https://cloud.umami.is/script.js',
@@ -186,5 +130,3 @@ export const site = {
 }
 
 export const waitlistOpen = site.waitlist.endpoint.trim() !== ''
-export const checkoutOpen = site.checkoutUrl.trim() !== ''
-export const lifetimeOpen = site.lifetime.checkoutUrl.trim() !== ''

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { GhostSprite, useBlink } from '../ghost/GhostSprite'
+import { GhostSprite } from '../ghost/GhostSprite'
 import { INK, type Mood } from '../ghost/sprite'
 import { clock } from '../lib/format'
 import { pageNavigationPending, registerPageHold } from '../lib/hold'
@@ -213,7 +213,6 @@ function DemoScene({ part }: { part: 'all' | 'drift' }) {
   const holdNote = useRef<HTMLDivElement>(null)
 
   const offTask = phase === 'drift' || phase === 'nudge' || phase === 'aim' || phase === 'click'
-  const blinked = useBlink(MOOD[phase], !calm)
 
   const paint = useCallback(() => {
     const now = t.current
@@ -525,7 +524,7 @@ function DemoScene({ part }: { part: 'all' | 'drift' }) {
                 <span className="scene__mic" data-mic data-pressed={phase === 'micClick' || phase === 'listen' ? '' : undefined}>
                   <PixelArt rows={MIC_ROWS} colors={MIC_COLORS} />
                 </span>
-                <GhostSprite className="scene__ghost" level={0.54} mood={blinked} bob={!calm} />
+                <GhostSprite className="scene__ghost" level={0.54} mood={MOOD[phase]} bob={!calm} />
               </div>
 
               <div className="scene__nudge">
@@ -592,8 +591,8 @@ function DemoScene({ part }: { part: 'all' | 'drift' }) {
       <figcaption className="demo__meta">
         <p className="small soft">
           {part === 'drift'
-            ? 'Akyu checking in when you drift. This is a drawn illustration, not a screen recording: Akyu is not released yet.'
-            : 'Akyu at work: ask it out loud about an email and it reads your screen, replies and plans, and it checks in when you drift. This is a drawn illustration, not a screen recording: Akyu is not released yet.'}
+            ? 'Akyu checking in when you drift. This is a drawn illustration, not a screen recording.'
+            : 'Akyu at work: ask it out loud about an email and it reads your screen, replies and plans, and it checks in when you drift. This is a drawn illustration, not a screen recording.'}
         </p>
         <div className="demo__ctl">
           <span className="demo__played" ref={played} aria-hidden="true" />

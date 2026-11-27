@@ -28,7 +28,7 @@ function PlanArt() {
 function TimerArt() {
   return (
     <div className="timerart">
-      <GhostSprite unit={6} level={0.55} />
+      <GhostSprite unit={3} level={0.55} />
       <p className="timerart__read">
         <span className="small soft">Report</span>
         <span className="timerart__time pixel">24:12</span>
@@ -47,7 +47,7 @@ function ReadArt() {
       </div>
       <div className="askart__say">
         <p className="askart__bubble pixel">Want a draft?</p>
-        <GhostSprite unit={4} level={0.55} mood="happy" />
+        <GhostSprite unit={2} level={0.55} mood="happy" />
       </div>
     </div>
   )
@@ -57,7 +57,7 @@ function AskArt() {
   return (
     <div className="driftart">
       <p className="driftart__bubble pixel">“What should I reply?”</p>
-      <GhostSprite unit={5} level={0.5} mood="right" />
+      <GhostSprite unit={3} level={0.5} mood="right" />
     </div>
   )
 }

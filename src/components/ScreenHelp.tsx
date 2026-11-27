@@ -81,7 +81,7 @@ function Looking({ on }: { on: boolean }) {
 function Say({ mood = 'idle', children }: { mood?: Mood; children: ReactNode }) {
   return (
     <div className="ask__say">
-      <GhostSprite unit={3} level={0.6} mood={mood} />
+      <GhostSprite unit={2} level={0.6} mood={mood} />
       <div className="ask__bubble">{children}</div>
     </div>
   )

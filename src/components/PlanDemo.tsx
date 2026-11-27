@@ -386,7 +386,7 @@ export function PlanDemo() {
           </form>
 
           <p className="plandemo__say" role="status">
-            <GhostSprite unit={3} level={0.6} mood={say.mood} />
+            <GhostSprite unit={2} level={0.6} mood={say.mood} />
             <span className="pixel">{say.line}</span>
           </p>
 

@@ -142,41 +142,9 @@
   text-underline-offset: 0.2em;
 }
 
-/* Moods. Asleep gets a little z; celebrating hops. */
+/* The sprite draws its own moods: z's when asleep, hops when celebrating. */
 .companion__sprite {
   position: relative;
-}
-
-.companion__z {
-  position: absolute;
-  right: -0.3rem;
-  top: -0.9rem;
-  font-size: 1.25rem;
-  animation: doze 2.4s steps(3, end) infinite;
-}
-
-@keyframes doze {
-  from {
-    opacity: 0;
-    translate: 0 0.4rem;
-  }
-  60% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    translate: 0.3rem -0.5rem;
-  }
-}
-
-.companion__ghost[data-mood='celebrating'] .ghost {
-  animation: hop 0.6s steps(3, end) 3;
-}
-
-@keyframes hop {
-  50% {
-    translate: 0 -12px;
-  }
 }
 
 @media (max-width: 26rem) {
@@ -186,9 +154,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .companion[data-shown] .companion__ghost,
-  .companion__ghost[data-mood='celebrating'] .ghost,
-  .companion__z {
+  .companion[data-shown] .companion__ghost {
     animation: none;
   }
 }

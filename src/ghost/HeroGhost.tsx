@@ -1,12 +1,13 @@
 import { Component, Suspense, lazy, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { ghostLook, setOnStage, useVisit } from '../lib/visit'
-import { GhostSprite, useBlink } from './GhostSprite'
+import { ANIMATIONS, type AnimationName } from './anims'
+import { GhostSprite, useGhostPose } from './GhostSprite'
 import './HeroGhost.css'
 
 const Ghost3D = lazy(() => import('./Ghost3D'))
 
-/** The stage is 21 sprite pixels wide: the 17-pixel ghost plus room to turn. */
-const STAGE_UNITS = 21
+/** The stage is 39 sprite pixels wide: the 29-pixel ghost plus room for its arms, sparkles and turning. */
+const STAGE_UNITS = 39
 
 function webglAvailable(): boolean {
   try {
@@ -33,7 +34,8 @@ class Quiet extends Component<{ onError: () => void; children: ReactNode }, { fa
 
 /**
  * The big ghost in the hero. It is the same timer as the small one in the
- * corner: its fill level is the time left on this page.
+ * corner: its fill level is the time left on this page. It idles (sleeps on a
+ * break), and a click makes it celebrate.
  */
 export function HeroGhost() {
   const visit = useVisit()
@@ -45,7 +47,11 @@ export function HeroGhost() {
   const [ready, setReady] = useState(false)
   const [spins, setSpins] = useState(0)
   const [cheering, setCheering] = useState(false)
-  const mood = useBlink(cheering ? 'happy' : visit.phase === 'break' ? 'rest' : 'idle')
+  const resting = visit.phase === 'break'
+  const anim: AnimationName = cheering ? 'celebrateSmall' : resting ? 'sleeping' : 'idle'
+  const pose = useGhostPose({ mood: resting ? 'rest' : 'idle', anim, playKey: spins })
+  // The 3D ghost floats smoothly by itself, so it leaves out the loops' one-pixel float.
+  const pose3d = ANIMATIONS[anim].play === 'loop' ? { ...pose, dy: 0 } : pose
 
   useLayoutEffect(() => {
     const el = stage.current
@@ -86,6 +92,7 @@ export function HeroGhost() {
     return () => window.clearTimeout(timer)
   }, [])
 
+  // The small celebration lasts 15 frames (1.25 s); then back to idling.
   useEffect(() => {
     if (!cheering) return
     const timer = window.setTimeout(() => setCheering(false), 1300)
@@ -107,8 +114,7 @@ export function HeroGhost() {
           className={live ? 'heroghost__flat heroghost__flat--hidden' : 'heroghost__flat'}
           level={level}
           tone={tone}
-          mood={mood}
-          bob={!use3d}
+          pose={pose}
         />
         {use3d && unit > 0 && (
           <div className="heroghost__3d">
@@ -123,7 +129,7 @@ export function HeroGhost() {
                   unit={unit}
                   level={level}
                   tone={tone}
-                  mood={mood}
+                  pose={pose3d}
                   active={inView}
                   spins={spins}
                   onReady={() => setReady(true)}

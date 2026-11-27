@@ -1,5 +1,7 @@
 // Draws the favicon, the home-screen icon and the link-preview image straight
-// from the ghost's bitmap, so they can never drift from the sprite on the page.
+// from the ghost's art, so they can never drift from the sprite on the page.
+// The favicon is the hand-drawn 16 x 16 version (ICON_16 in src/ghost/art.ts);
+// the other two are the full sprite at rest.
 //
 //   npm run icons
 //
@@ -10,7 +12,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { deflateSync } from 'node:zlib'
-import { GRID_H, GRID_W, INK, pixels } from '../src/ghost/sprite.ts'
+import { INK, REST_BOX, iconPixels, pixels, poseFor } from '../src/ghost/sprite.ts'
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public')
 const LINE = '#dcd9ef'
@@ -62,9 +64,10 @@ class Canvas {
     }
   }
 
+  /** The ghost at rest with the top left of its rest box at (x, y). */
   ghost(x, y, unit, level) {
-    for (const [gx, gy, color] of pixels(level, 'mint', 'idle')) {
-      this.rect(x + gx * unit, y + gy * unit, unit, unit, color)
+    for (const [gx, gy, color] of pixels(poseFor('idle'), 'mint', level)) {
+      this.rect(x + (gx - REST_BOX.x) * unit, y + (gy - REST_BOX.y) * unit, unit, unit, color)
     }
   }
 
@@ -92,16 +95,15 @@ class Canvas {
 
 mkdirSync(OUT, { recursive: true })
 
-// favicon.svg: the sprite itself, one <path> per colour.
+// favicon.svg: the 16 x 16 ghost, one <path> per colour.
 {
   const byColor = new Map()
-  for (const [x, y, color] of pixels(0.6, 'mint', 'idle')) {
+  for (const [x, y, color] of iconPixels('mint', 0.6)) {
     byColor.set(color, `${byColor.get(color) ?? ''}M${x} ${y}h1v1h-1z`)
   }
   const paths = [...byColor].map(([color, d]) => `<path fill="${color}" d="${d}"/>`).join('')
-  // A square viewBox with the 17 x 15 ghost centred in it.
   const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -2 ${GRID_W + 2} ${GRID_W + 2}" shape-rendering="crispEdges">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">` +
     `${paths}</svg>\n`
   writeFileSync(join(OUT, 'favicon.svg'), svg)
 }
@@ -109,9 +111,9 @@ mkdirSync(OUT, { recursive: true })
 // apple-touch-icon.png: 180 x 180, ghost on white.
 {
   const size = 180
-  const unit = 9
+  const unit = 7
   const canvas = new Canvas(size, size)
-  canvas.ghost(Math.round((size - GRID_W * unit) / 2), Math.round((size - GRID_H * unit) / 2), unit, 0.6)
+  canvas.ghost(Math.round((size - REST_BOX.w * unit) / 2), Math.round((size - REST_BOX.h * unit) / 2), unit, 0.6)
   writeFileSync(join(OUT, 'apple-touch-icon.png'), canvas.png())
 }
 
@@ -120,13 +122,13 @@ mkdirSync(OUT, { recursive: true })
 {
   const width = 1200
   const height = 630
-  const unit = 24
+  const unit = 18
   const canvas = new Canvas(width, height)
-  const ghostX = Math.round((width - GRID_W * unit) / 2)
+  const ghostX = Math.round((width - REST_BOX.w * unit) / 2)
   const ghostY = 70
   canvas.ghost(ghostX, ghostY, unit, 0.6)
 
-  const shadowY = ghostY + GRID_H * unit + unit
+  const shadowY = ghostY + REST_BOX.h * unit + unit
   canvas.rect(width / 2 - 132, shadowY, 264, 12, LINE)
   canvas.rect(width / 2 - 144, shadowY + 12, 288, 12, LINE)
   canvas.rect(width / 2 - 132, shadowY + 24, 264, 12, LINE)
