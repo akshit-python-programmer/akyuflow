@@ -3,7 +3,7 @@
  * colours it for a tone and a fill level.
  *
  * A picture is four layers, each a FRAME_W x FRAME_H grid of letters:
- * outline ('#'), body ('o' base, 's' shade, 'l' highlight), face ('i' ink,
+ * outline ('#', or 'h' for the hem's softer edge), body ('o' base, 's' shade, 'l' highlight), face ('i' ink,
  * 'w' glint, 's' eyelid, 'b' blush) and effects (colour letters, see FX).
  * Colour comes last, so the timer's fill level works the same on every frame
  * of every animation.
@@ -32,19 +32,16 @@ import {
   SIDE_DROP,
   TAILS,
   TAIL_TOP,
-  TAIL_UPPER,
   TILT_ROW,
   WIDE_SPLIT,
   WIDE_SPLIT_TAIL,
-  WISPS,
-  WISP_STARTS,
   type ArmName,
   type EyesName,
   type FxName,
   type MouthName,
   type TailName,
 } from './art.ts'
-import { BLUSH, EMPTY, EMPTY_SHADE, INK, TONES, type ToneName } from './palette.ts'
+import { BLUSH, EMPTY, EMPTY_SHADE, INK, INK_SOFT, TONES, type ToneName } from './palette.ts'
 
 /** An effect and where its top left goes, in box coordinates. Effects do not move with the ghost. */
 export type FxPlace = readonly [FxName, number, number]
@@ -148,11 +145,12 @@ export function layers(pose: Pose): Layers {
 
   const put = (boxX: number, row: number, mark: string, drawnAt = row) => {
     if (mark === '.') return
+    const edge = mark === '#' || mark === 'h'
     for (const [x, y] of place(boxX, row, drawnAt)) {
-      if (mark !== '#') out.span = [Math.min(out.span[0], y), Math.max(out.span[1], y)]
+      if (!edge) out.span = [Math.min(out.span[0], y), Math.max(out.span[1], y)]
       if (!inFrame(x, y)) continue
-      out.outline[y][x] = mark === '#' ? '#' : '.'
-      out.body[y][x] = mark === '#' ? '.' : mark
+      out.outline[y][x] = edge ? mark : '.'
+      out.body[y][x] = edge ? '.' : mark
     }
   }
 
@@ -160,11 +158,7 @@ export function layers(pose: Pose): Layers {
   BODY.forEach((line, row) => {
     if (row >= LIFT_ROW) [...line].forEach((mark, x) => put(x, row, mark))
   })
-  TAIL_UPPER.forEach((line, y) => [...line].forEach((mark, x) => put(x, TAIL_TOP + y, mark)))
-  const wispTop = TAIL_TOP + TAIL_UPPER.length
-  TAILS[pose.tail].forEach((wisp, i) => {
-    WISPS[i][wisp].forEach((line, y) => [...line].forEach((mark, x) => put(WISP_STARTS[i] + x, wispTop + y, mark)))
-  })
+  TAILS[pose.tail].forEach((line, y) => [...line].forEach((mark, x) => put(x, TAIL_TOP + y, mark)))
   // A stretched body repeats LIFT_ROW in the gap the head leaves behind.
   for (let gap = 1; gap <= pose.stretch; gap++) {
     ;[...BODY[LIFT_ROW]].forEach((mark, x) => put(x, LIFT_ROW, mark, LIFT_ROW - gap))
@@ -238,7 +232,7 @@ const GLINT = '#ffffff'
 
 /** Effect colours, all from the site's palette (--ink-soft and the three tones). */
 export const FX_COLORS: Record<string, string> = {
-  k: '#57547f',
+  k: INK_SOFT,
   w: '#ffffff',
   p: TONES.peach.base,
   P: TONES.peach.shade,
@@ -262,6 +256,7 @@ export function paint(l: Layers, tone: ToneName, level: number): Array<Array<str
       if (f === 'b') return BLUSH
       if (f === 's') return bodyColor('s', y, cut, tone)
       if (l.outline[y][x] === '#') return INK
+      if (l.outline[y][x] === 'h') return INK_SOFT
       if (zone !== '.') return bodyColor(zone, y, cut, tone)
       return null
     }),

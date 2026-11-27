@@ -128,7 +128,7 @@ export function LaunchApp({ page }: { page: Page }) {
   return <div className="launch">
     <a className="skip" href="#main">Skip to content</a>
     <header className="launch-header"><div className="launch-nav">
-      <a className="launch-brand pixel" href={href('landing/')}><GhostSprite unit={1} /> akyu</a>
+      <a className="launch-brand pixel" href={href('landing/')}><GhostSprite unit={2} /> akyu</a>
       <nav aria-label="Main navigation"><a href={href('landing/')}>Meet Akyu</a><a href={href('pricing/')}>Plans</a>
         {member && <a href={href('account/')}>Account</a>}</nav>
     </div></header>
@@ -140,7 +140,7 @@ export function LaunchApp({ page }: { page: Page }) {
         <p className="legal-line">By continuing, you agree to the <a href={href('terms/')}>terms</a> and acknowledge the <a href={href('privacy/')}>privacy policy</a>.</p>
         <div className="login-divider" /><a className="launch-link" href={href('landing/')}>Meet your desktop ghost <span aria-hidden="true">↗</span></a>
       </section></> : <section className="account-panel">
-        <GhostSprite unit={2} anim={paid ? 'celebrateSmall' : 'idle'} then="idle" />
+        <GhostSprite unit={3} anim={paid ? 'celebrateSmall' : 'idle'} then="idle" />
         {showPricing ? <>
           <h1>Pick your plan.</h1>
           <p>Both plans include the Windows app, focus timer, day planner and Akyu assistant.</p>

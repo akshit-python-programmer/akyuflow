@@ -55,7 +55,7 @@ function buildVoxels(pose: Pose): Voxel[] {
   for (let y = 0; y < FRAME_H; y++) {
     for (let x = 0; x < FRAME_W; x++) {
       if (fx[y][x] !== '.') voxels.push({ x, y, depth: EFFECT_DEPTH })
-      else if (outline[y][x] === '#') voxels.push({ x, y, depth: DEPTH_BY_RING[0] })
+      else if (outline[y][x] !== '.') voxels.push({ x, y, depth: DEPTH_BY_RING[0] })
       else if (isBody(x, y)) {
         let ring = 1
         while (ring < DEPTH_BY_RING.length - 1 && surrounded(x, y, ring)) ring++

@@ -7,6 +7,8 @@
 export type ToneName = 'mint' | 'peach' | 'lilac'
 
 export const INK = '#1e1b4b'
+/** The site's --ink-soft: the hem's torn edge, thinking dots and z's. */
+export const INK_SOFT = '#57547f'
 export const EMPTY = '#ffffff'
 export const EMPTY_SHADE = '#e7e5f4'
 export const BLUSH = '#ff8fa8'

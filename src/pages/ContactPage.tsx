@@ -55,7 +55,7 @@ function ContactForm() {
   if (status === 'done') {
     return (
       <div className="contact__done" role="status">
-        <GhostSprite unit={3} mood="happy" />
+        <GhostSprite unit={4} mood="happy" />
         <div>
           <h2>Sent. Thank you.</h2>
           <p>Your message is in the inbox. Replies go to {email.trim() || 'the address you gave'}.</p>

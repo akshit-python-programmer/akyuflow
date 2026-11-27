@@ -10,9 +10,9 @@
 
 import { FRAME_H, FRAME_W, ICON_16 } from './art.ts'
 import { REST, layers, paint, type Pose } from './compose.ts'
-import { BLUSH, EMPTY, EMPTY_SHADE, INK, TONES, type ToneName } from './palette.ts'
+import { BLUSH, EMPTY, EMPTY_SHADE, INK, INK_SOFT, TONES, type ToneName } from './palette.ts'
 
-export { BLUSH, EMPTY, EMPTY_SHADE, INK, TONES, type ToneName } from './palette.ts'
+export { BLUSH, EMPTY, EMPTY_SHADE, INK, INK_SOFT, TONES, type ToneName } from './palette.ts'
 export { FRAME_H, FRAME_W } from './art.ts'
 export type { Pose } from './compose.ts'
 
@@ -81,6 +81,8 @@ export function iconPixels(tone: ToneName, level: number): Array<[number, number
       if (mark === '.') return
       let color: string
       if (mark === '#' || mark === 'i') color = INK
+      else if (mark === 'h') color = INK_SOFT
+      else if (mark === 'w') color = EMPTY
       else if (mark === 'b') color = BLUSH
       else if (y < cut) color = mark === 's' ? EMPTY_SHADE : EMPTY
       else if (y === cut) color = t.light

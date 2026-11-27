@@ -53,7 +53,7 @@ export function DayStrip() {
               <a className="daystrip__link" href={moment.href} onClick={(event) => go(event, moment)}>
                 <span className="daystrip__time pixel">{moment.time}</span>
                 <span className="daystrip__dot" aria-hidden="true">
-                  <GhostSprite unit={1} level={0.6} mood={moment.mood} />
+                  <GhostSprite unit={2} level={0.6} mood={moment.mood} />
                 </span>
                 <span className="daystrip__what">{moment.what}</span>
                 <span className="daystrip__go small">See it</span>

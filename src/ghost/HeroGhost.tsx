@@ -6,8 +6,8 @@ import './HeroGhost.css'
 
 const Ghost3D = lazy(() => import('./Ghost3D'))
 
-/** The stage is 39 sprite pixels wide: the 29-pixel ghost plus room for its arms, sparkles and turning. */
-const STAGE_UNITS = 39
+/** The stage is 32 sprite pixels wide: the 20-pixel ghost plus room for its arms, sparkles and turning. */
+const STAGE_UNITS = 32
 
 function webglAvailable(): boolean {
   try {

@@ -17,7 +17,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer__in">
         <div className="footer__recap">
-          <GhostSprite unit={2} level={level} tone={tone} />
+          <GhostSprite unit={3} level={level} tone={tone} />
           <div>
             <p className="footer__line pixel">
               You've been here {short(visitRecap.totalSec)}.

@@ -39,6 +39,22 @@ export interface Animation {
 
 const f = (hold: number, pose: Partial<Pose> = {}): Frame => ({ hold, pose })
 
+/** Idle's frames, also used by the app's long idle below. */
+const IDLE_FRAMES: Frame[] = [
+  f(5),
+  f(2, { stretch: 1 }),
+  f(3, { dy: -1, tail: 'swayL' }),
+  f(5, { dy: -2, tail: 'swayL' }),
+  f(3, { dy: -2 }),
+  f(2, { dy: -2, stretch: -1 }),
+  f(3, { dy: -1, tail: 'swayR' }),
+  f(4, { tail: 'swayR' }),
+]
+
+/** Idle's frames with some parts changed on the frames from `first` to `last`: an overlay, baked in. */
+const over = (first: number, last: number, pose: Partial<Pose>): Frame[] =>
+  IDLE_FRAMES.map((frame, i) => (i >= first && i <= last ? { hold: frame.hold, pose: { ...frame.pose, ...pose } } : frame))
+
 const HAPPY = { eyes: 'happy', mouth: 'open' } as const
 const BLANK_FACE = { eyes: 'none', mouth: 'none', blush: false } as const
 
@@ -48,30 +64,30 @@ const BLANK_FACE = { eyes: 'none', mouth: 'none', blush: false } as const
  * ghost stop above its head, so they never cover the face.
  */
 const CONFETTI: ReadonlyArray<readonly [FxPlace[0], number, number, number]> = [
-  ['confettiMint', -5, -10, 1],
-  ['confettiPeach', -1, -14, -1],
-  ['confettiLilac', 33, -9, -1],
-  ['confettiBlush', 36, -13, 1],
-  ['confettiPeach', 31, -17, 1],
-  ['confettiLilac', -3, -18, 1],
-  ['confettiBlush', 8, -11, -1],
-  ['confettiMint', 15, -15, 1],
-  ['confettiPeach', 22, -12, -1],
+  ['confettiMint', -2, -10, 1],
+  ['confettiPeach', 2, -14, -1],
+  ['confettiLilac', 30, -9, -1],
+  ['confettiBlush', 33, -13, 1],
+  ['confettiPeach', 28, -17, 1],
+  ['confettiLilac', 0, -18, 1],
+  ['confettiBlush', 11, -11, -1],
+  ['confettiMint', 18, -15, 1],
+  ['confettiPeach', 19, -12, -1],
 ]
 
 function confetti(step: number): FxPlace[] {
   return CONFETTI.flatMap(([name, x, y, drift]) => {
     const fy = y + step * 3
     const fx = x + (step % 2 === 0 ? 0 : drift)
-    const overHead = fx > 0 && fx < 31
+    const overHead = fx > 4 && fx < 27
     return fy >= -12 && fy < (overHead ? -4 : 33) ? [[name, fx, fy] as const] : []
   })
 }
 
 /** The thinking dots, rising up and to the right of the head. */
-const DOT_1: FxPlace = ['speck', 27, 7]
-const DOT_2: FxPlace = ['dot', 29, 4]
-const DOT_3: FxPlace = ['dot', 32, 0]
+const DOT_1: FxPlace = ['speck', 24, 10]
+const DOT_2: FxPlace = ['dot', 26, 7]
+const DOT_3: FxPlace = ['dot', 29, 3]
 
 export const ANIMATIONS = {
   /**
@@ -83,16 +99,7 @@ export const ANIMATIONS = {
   idle: {
     play: 'loop',
     overlay: false,
-    frames: [
-      f(5),
-      f(2, { stretch: 1 }),
-      f(3, { dy: -1, tail: 'swayL' }),
-      f(5, { dy: -2, tail: 'swayL' }),
-      f(3, { dy: -2 }),
-      f(2, { dy: -2, stretch: -1 }),
-      f(3, { dy: -1, tail: 'swayR' }),
-      f(4, { tail: 'swayR' }),
-    ],
+    frames: IDLE_FRAMES,
     still: {},
   },
 
@@ -217,20 +224,20 @@ export const ANIMATIONS = {
     play: 'once',
     overlay: false,
     frames: [
-      f(6, { dy: 38 }),
-      f(1, { dy: 28, stretch: 1 }),
-      f(2, { dy: 20, stretch: 1 }),
-      f(2, { dy: 15, stretch: -1 }),
-      f(6, { dy: 16 }),
-      f(8, { dy: 16, eyeDx: -1 }),
-      f(8, { dy: 16, eyeDx: 1 }),
-      f(4, { dy: 16, eyes: 'happy' }),
-      f(2, { dy: 15, eyes: 'happy', stretch: 1 }),
-      f(1, { dy: 22, stretch: 2, eyes: 'shut' }),
-      f(1, { dy: 32, stretch: 1, eyes: 'shut' }),
-      f(6, { dy: 38 }),
+      f(6, { dy: 36 }),
+      f(1, { dy: 26, stretch: 1 }),
+      f(2, { dy: 18, stretch: 1 }),
+      f(2, { dy: 13, stretch: -1 }),
+      f(6, { dy: 14 }),
+      f(8, { dy: 14, eyeDx: -1 }),
+      f(8, { dy: 14, eyeDx: 1 }),
+      f(4, { dy: 14, eyes: 'happy' }),
+      f(2, { dy: 13, eyes: 'happy', stretch: 1 }),
+      f(1, { dy: 20, stretch: 2, eyes: 'shut' }),
+      f(1, { dy: 30, stretch: 1, eyes: 'shut' }),
+      f(6, { dy: 36 }),
     ],
-    still: { dy: 16 },
+    still: { dy: 14 },
   },
 
   /** Asleep: eyes closed, a slow one-pixel breath, a z that rises and grows. */
@@ -238,13 +245,13 @@ export const ANIMATIONS = {
     play: 'loop',
     overlay: false,
     frames: [
-      f(9, { eyes: 'sleepy', mouth: 'small', dy: 1, fx: [['speck', 27, 11]] }),
-      f(9, { eyes: 'sleepy', mouth: 'small', dy: 1, stretch: -1, fx: [['zSmall', 28, 7]] }),
-      f(9, { eyes: 'sleepy', mouth: 'small', dy: 1, stretch: -1, fx: [['zSmall', 30, 4]] }),
-      f(9, { eyes: 'sleepy', mouth: 'small', dy: 1, fx: [['zBig', 32, -1]] }),
+      f(9, { eyes: 'sleepy', mouth: 'small', dy: 1, fx: [['speck', 24, 14]] }),
+      f(9, { eyes: 'sleepy', mouth: 'small', dy: 1, stretch: -1, fx: [['zSmall', 25, 10]] }),
+      f(9, { eyes: 'sleepy', mouth: 'small', dy: 1, stretch: -1, fx: [['zSmall', 27, 7]] }),
+      f(9, { eyes: 'sleepy', mouth: 'small', dy: 1, fx: [['zBig', 29, 2]] }),
       f(6, { eyes: 'sleepy', mouth: 'small', dy: 1 }),
     ],
-    still: { eyes: 'sleepy', mouth: 'small', dy: 1, fx: [['zSmall', 28, 7]] },
+    still: { eyes: 'sleepy', mouth: 'small', dy: 1, fx: [['zSmall', 25, 10]] },
   },
 
   /** Small win: a happy squint and one hop, with a crouch before and a squash after. */
@@ -270,15 +277,15 @@ export const ANIMATIONS = {
     frames: [
       f(3, { ...HAPPY, stretch: -1, width: 1 }),
       f(1, { ...HAPPY, dy: -3, stretch: 2 }),
-      f(1, { ...BLANK_FACE, dy: -5, width: -1, fx: [['twinkle', -2, 12]] }),
-      f(1, { ...BLANK_FACE, dy: -6, tail: 'swayR', fx: [['sparkle', -3, 10]] }),
-      f(1, { ...BLANK_FACE, dy: -6, width: -1, fx: [['sparkle', -3, 10], ['twinkle', 33, 6]] }),
-      f(3, { ...HAPPY, dy: -6, fx: [['sparkleBig', -5, 7], ['sparkle', 32, 5]] }),
-      f(1, { ...HAPPY, dy: -3, stretch: 1, fx: [['sparkle', -4, 8], ['sparkleBig', 31, 3]] }),
-      f(2, { ...HAPPY, stretch: -1, width: 1, fx: [['twinkle', -3, 9], ['sparkle', 33, 4]] }),
-      f(5, { ...HAPPY, fx: [['twinkle', 34, 5]] }),
+      f(1, { ...BLANK_FACE, dy: -5, width: -1, fx: [['twinkle', 1, 15]] }),
+      f(1, { ...BLANK_FACE, dy: -6, tail: 'swayR', fx: [['sparkle', 0, 13]] }),
+      f(1, { ...BLANK_FACE, dy: -6, width: -1, fx: [['sparkle', 0, 13], ['twinkle', 30, 9]] }),
+      f(3, { ...HAPPY, dy: -6, fx: [['sparkleBig', -2, 10], ['sparkle', 29, 8]] }),
+      f(1, { ...HAPPY, dy: -3, stretch: 1, fx: [['sparkle', -1, 11], ['sparkleBig', 28, 6]] }),
+      f(2, { ...HAPPY, stretch: -1, width: 1, fx: [['twinkle', 0, 12], ['sparkle', 30, 7]] }),
+      f(5, { ...HAPPY, fx: [['twinkle', 31, 8]] }),
     ],
-    still: { ...HAPPY, fx: [['sparkle', -3, 10], ['sparkle', 32, 5]] },
+    still: { ...HAPPY, fx: [['sparkle', 0, 13], ['sparkle', 29, 8]] },
   },
 
   /**
@@ -370,6 +377,112 @@ export const ANIMATIONS = {
       f(8, { eyes: 'happy', mouth: 'smile' }),
     ],
     still: { eyes: 'sadSoft', mouth: 'smile' },
+  },
+
+  // ---------- for the Windows app ----------
+  // The desktop ghost plays fixed sequences (it rests on a still frame after ten seconds), and
+  // it needs a few moves the site does not: being dragged, landing, waking up, talking.
+
+  /** Nine seconds of idle with a blink in the second float and a glance in the third, baked in. */
+  idleLong: {
+    play: 'loop',
+    overlay: false,
+    frames: [...IDLE_FRAMES, ...over(1, 1, { eyes: 'shut' }), ...over(3, 5, { eyeDx: -1 }), ...IDLE_FRAMES],
+    still: {},
+  },
+
+  /** The app's peeking state: half hidden at the bottom of its window, looking left and right. */
+  peekLoop: {
+    play: 'loop',
+    overlay: false,
+    frames: [
+      f(8, { dy: 14, eyeDx: -1 }),
+      f(8, { dy: 14, eyeDx: 1 }),
+      f(2, { dy: 14, eyes: 'shut' }),
+      f(10, { dy: 14 }),
+    ],
+    still: { dy: 14 },
+  },
+
+  /** Dangling while dragged: stretched, wide-eyed, the hem fluttering. Loops. */
+  held: {
+    play: 'loop',
+    overlay: false,
+    frames: [
+      f(2, { stretch: 1, eyes: 'surprised', mouth: 'o', tail: 'rippleA' }),
+      f(2, { stretch: 2, eyes: 'surprised', mouth: 'o', tail: 'swayL' }),
+      f(2, { stretch: 1, eyes: 'surprised', mouth: 'o', tail: 'rippleB' }),
+      f(2, { stretch: 2, eyes: 'surprised', mouth: 'o', tail: 'swayR' }),
+    ],
+    still: { stretch: 1, eyes: 'surprised', mouth: 'o' },
+  },
+
+  /** Let go: a wide squash, a little rebound, settled. */
+  land: {
+    play: 'once',
+    overlay: false,
+    frames: [
+      f(1, { stretch: -2, width: 1, eyes: 'shut', mouth: 'flat' }),
+      f(2, { stretch: -1, eyes: 'half', mouth: 'flat' }),
+      f(2, { stretch: 1, tail: 'rippleA' }),
+      f(3, { tail: 'rippleB' }),
+    ],
+    still: {},
+  },
+
+  /** Waking from a snooze: a long stretch with a big yawn, a blink, a smile. */
+  yawn: {
+    play: 'once',
+    overlay: false,
+    frames: [
+      f(3, { eyes: 'shut', mouth: 'small' }),
+      f(3, { eyes: 'shut', mouth: 'o', stretch: 1 }),
+      f(9, { eyes: 'shut', mouth: 'talkWide', stretch: 2 }),
+      f(3, { eyes: 'shut', mouth: 'o', stretch: 1 }),
+      f(3, { eyes: 'half', mouth: 'small', stretch: -1 }),
+      f(3, { eyes: 'half' }),
+      f(5, {}),
+    ],
+    still: {},
+  },
+
+  /** The mouse over a sleeping ghost: an eye half opens, then back to sleep. */
+  stir: {
+    play: 'once',
+    overlay: false,
+    frames: [
+      f(6, { eyes: 'half', mouth: 'small' }),
+      f(6, { eyes: 'sleepy', mouth: 'small' }),
+      f(5, { eyes: 'sleepy', mouth: 'small', stretch: -1 }),
+    ],
+    still: { eyes: 'sleepy', mouth: 'small' },
+  },
+
+  /** The mouse over a focused ghost: it looks up, blinks, and goes back to work. */
+  glanceUp: {
+    play: 'once',
+    overlay: false,
+    frames: [
+      f(7, { eyes: 'focused', mouth: 'flat', eyeDy: -1 }),
+      f(1, { eyes: 'half', mouth: 'flat' }),
+      f(6, { eyes: 'focused', mouth: 'flat' }),
+    ],
+    still: { eyes: 'focused', mouth: 'flat' },
+  },
+
+  /** Talking as a fixed loop of mouths, for when no voice level is known. */
+  talkLoop: {
+    play: 'loop',
+    overlay: false,
+    frames: [
+      f(2, { mouth: 'talkSmall' }),
+      f(2, { mouth: 'open' }),
+      f(1, { mouth: 'smile' }),
+      f(2, { mouth: 'talkWide' }),
+      f(2, { mouth: 'talkSmall', eyes: 'half' }),
+      f(1, { mouth: 'smile' }),
+    ],
+    still: { mouth: 'smile' },
   },
 } as const satisfies Record<string, Animation>
 

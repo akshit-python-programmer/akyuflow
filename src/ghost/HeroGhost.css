@@ -1,26 +1,26 @@
 .heroghost {
   /* One sprite pixel. Stepped so the ghost always lands on whole pixels. */
-  --unit: 5px;
-  width: calc(var(--unit) * 39);
+  --unit: 7px;
+  width: calc(var(--unit) * 32);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
 @media (min-width: 30rem) {
   .heroghost {
-    --unit: 6px;
+    --unit: 8px;
   }
 }
 
 @media (min-width: 56rem) {
   .heroghost {
-    --unit: 8px;
+    --unit: 11px;
   }
 }
 
 @media (min-width: 72rem) {
   .heroghost {
-    --unit: 9px;
+    --unit: 13px;
   }
 }
 
@@ -28,14 +28,14 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: calc(var(--unit) * 39);
-  height: calc(var(--unit) * 36);
+  width: calc(var(--unit) * 32);
+  height: calc(var(--unit) * 30);
 }
 
-/* The ghost at rest is 29 x 25 sprite pixels (REST_BOX in sprite.ts). */
+/* The ghost at rest is 20 x 21 sprite pixels (REST_BOX in sprite.ts). */
 .heroghost__flat {
-  width: calc(var(--unit) * 29);
-  height: calc(var(--unit) * 25);
+  width: calc(var(--unit) * 20);
+  height: calc(var(--unit) * 21);
 }
 
 .heroghost__flat--hidden {
@@ -50,7 +50,7 @@
 /* A flat pixel shadow on the "floor", breathing with the float. */
 .heroghost__shadow {
   --px: calc(var(--unit) / 2);
-  width: calc(var(--unit) * 16);
+  width: calc(var(--unit) * 13);
   height: calc(var(--unit) * 1.5);
   margin: calc(var(--unit) * -0.5) auto 0;
   background: var(--line);

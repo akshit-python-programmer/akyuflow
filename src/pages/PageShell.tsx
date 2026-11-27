@@ -22,7 +22,7 @@ export function PageShell({ current, children }: { current: PageSlug; children: 
       <header className="header">
         <div className="wrap header__in">
           <a className="header__brand" href={audienceHref(`${HOME}landing/`)} aria-label="Akyu, back to the home page">
-            <GhostSprite unit={1} level={0.6} />
+            <GhostSprite unit={2} level={0.6} />
             <span className="pixel">akyu</span>
           </a>
           <nav className="header__nav" aria-label="Get Akyu">

@@ -205,7 +205,7 @@ export function Companion() {
         </span>
         <span className="companion__sprite">
           <GhostSprite
-            unit={2}
+            unit={3}
             level={level}
             tone={tone}
             mood={akyuMood === 'celebrating' ? 'happy' : 'idle'}

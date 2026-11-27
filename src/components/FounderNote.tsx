@@ -54,7 +54,7 @@ export function FounderNote() {
               )}
             </span>
             <span className="founder__ghost" aria-hidden="true">
-              <GhostSprite unit={2} mood="happy" />
+              <GhostSprite unit={3} mood="happy" />
             </span>
           </figcaption>
         </figure>

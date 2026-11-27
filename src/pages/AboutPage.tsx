@@ -80,7 +80,7 @@ export function AboutPage() {
       <section>
         <h2>Who makes it</h2>
         <div className="doc__maker">
-          <GhostSprite unit={3} mood="happy" />
+          <GhostSprite unit={4} mood="happy" />
           <div>
             <p>
               Akyu is built by one person, <strong>{site.founder.name}</strong>, a college student writing it by hand
