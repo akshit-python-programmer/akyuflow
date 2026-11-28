@@ -14,7 +14,7 @@ import { HOME } from './PageShell'
 const BELIEFS = [
   [
     'It asks. It never scolds.',
-    'When you drift, Akyu checks in with a question and three buttons. No streaks to break, no red warnings, no guilt.',
+    'When you drift, Akyu checks in with one question and two equal buttons. No streaks to break, no red warnings, no guilt.',
   ],
   [
     'Nothing to maintain.',
@@ -26,7 +26,7 @@ const BELIEFS = [
   ],
   [
     'It looks only when you ask.',
-    'On its own, Akyu knows the name of the app in front and its window title. It reads what is in a window only when you ask for help.',
+    'If you turn on the activity log, Akyu notes the app in front and its window title, on your PC. It reads text only when you select it and press a shortcut, and it takes no screenshots.',
   ],
 ] as const
 
@@ -88,7 +88,7 @@ export function AboutPage() {
               this site all come from the same desk.
             </p>
             <p>
-              <a className="link" href={audienceHref(`${HOME}landing/#founder`)}>
+              <a className="link" href={audienceHref(`${HOME}#founder`)}>
                 Read the founder's note
               </a>
               {website && (

@@ -2,15 +2,15 @@
 
 /**
  * What Akyu can do, and when. Every demo on the page reads its tag from here:
- *   'launch' shows "At launch"
- *   'later'  shows "Coming after launch"
+ *   'launch' shows "In the app"
+ *   'later'  shows "Coming later" (and belongs on the What's next page)
  */
 export type Availability = 'launch' | 'later'
 
 export const capabilities = {
   /** The ghost timer that sits on top of the screen. */
   focusGhost: 'launch',
-  /** The three-button nudge when you drift. */
+  /** The two-button nudge when you drift. */
   nudge: 'launch',
   /** Type your day in one line and get a timed plan. */
   planDay: 'launch',
@@ -22,12 +22,12 @@ export const capabilities = {
   replan: 'launch',
   /** The end-of-day recap of where the time went. */
   dayRecap: 'launch',
-  /** Akyu reads the email in front and drafts a reply. */
-  emailReply: 'launch',
+  /** Akyu reads the email in front (no selecting) and drafts a reply. Not in the app yet. */
+  emailReply: 'later',
   /** Akyu fixes typos and wording in a message you are writing. */
   fixMessage: 'launch',
-  /** Akyu explains an error or dialog in plain words. */
-  explainThis: 'launch',
+  /** Akyu reads an error or dialog on screen and explains it. Not in the app yet. */
+  explainThis: 'later',
 } satisfies Record<string, Availability>
 
 export type Capability = keyof typeof capabilities

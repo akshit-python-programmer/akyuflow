@@ -14,6 +14,7 @@ export default defineConfig({
     // /about/ and /contact/ directly, with no server-side routing.
     rollupOptions: {
       input: {
+        // The home page is the marketing page; landing/ only redirects old links to it.
         main: 'index.html',
         landing: 'landing/index.html',
         login: 'login/index.html',
@@ -25,6 +26,7 @@ export default defineConfig({
         terms: 'terms/index.html',
         about: 'about/index.html',
         contact: 'contact/index.html',
+        future: 'future/index.html',
       },
     },
   },

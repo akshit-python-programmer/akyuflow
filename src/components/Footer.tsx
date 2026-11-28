@@ -1,4 +1,5 @@
 import { GhostSprite } from '../ghost/GhostSprite'
+import { SITE_ROOT } from '../lib/audience'
 import { short } from '../lib/format'
 import { ghostLook, recap, setGhostHidden, useVisit } from '../lib/visit'
 import { site } from '../site.config'
@@ -42,7 +43,7 @@ export function Footer() {
         </div>
 
         <div className="footer__meta small soft">
-          <SiteLinks root="../" />
+          <SiteLinks root={SITE_ROOT} />
           <p>Akyu for Windows. Built by {site.founder.name}.</p>
           {email && (
             <p>

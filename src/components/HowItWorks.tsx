@@ -1,26 +1,38 @@
 import type { ReactNode } from 'react'
 import { GhostSprite } from '../ghost/GhostSprite'
-import { copy, type Copy } from '../lib/copy'
+import { plans } from '../launch/config'
 import './HowItWorks.css'
 
+/** Getting started, in three steps, each with a small drawing. */
+
 function PlanArt() {
+  const yearly = plans.find((p) => p.period === 'year')
   return (
-    <div className="planart">
-      <p className="planart__said pixel notch">Report first, then emails. Gym at 6.</p>
-      <ul className="planart__list">
-        <li>
-          <span>Report</span>
-          <b className="pixel">1h 30m</b>
-        </li>
-        <li>
-          <span>Emails</span>
-          <b className="pixel">25m</b>
-        </li>
-        <li>
-          <span>Gym</span>
-          <b className="pixel">6:00 pm</b>
-        </li>
-      </ul>
+    <div className="startart startart--plan">
+      <span className="startart__card">
+        <b className="pixel">Yearly</b>
+        <span>
+          <strong>${yearly?.amount ?? 69}</strong> / year
+        </span>
+        <i className="startart__btn">Choose yearly</i>
+      </span>
+      <span className="startart__google">
+        <i>G</i> Continue with Google
+      </span>
+    </div>
+  )
+}
+
+function InstallArt() {
+  return (
+    <div className="startart startart--install">
+      <span className="startart__win">
+        <span className="startart__bar pixel">Akyu setup</span>
+        <span className="startart__progress">
+          <i />
+        </span>
+        <span className="small">Installing for Windows…</span>
+      </span>
     </div>
   )
 }
@@ -28,75 +40,47 @@ function PlanArt() {
 function TimerArt() {
   return (
     <div className="timerart">
-      <GhostSprite unit={4} level={0.55} />
+      <GhostSprite unit={4} level={0.62} anim="focused" />
       <p className="timerart__read">
-        <span className="small soft">Report</span>
+        <span className="small soft">First task</span>
         <span className="timerart__time pixel">24:12</span>
       </p>
     </div>
   )
 }
 
-function ReadArt() {
-  return (
-    <div className="askart">
-      <div className="askart__win" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
-      <div className="askart__say">
-        <p className="askart__bubble pixel">Want a draft?</p>
-        <GhostSprite unit={3} level={0.55} mood="happy" />
-      </div>
-    </div>
-  )
-}
-
-function AskArt() {
-  return (
-    <div className="driftart">
-      <p className="driftart__bubble pixel">“What should I reply?”</p>
-      <GhostSprite unit={4} level={0.5} mood="right" />
-    </div>
-  )
-}
-
-function steps(c: Copy): ReadonlyArray<{ title: string; body: string; art: ReactNode }> {
-  return [
-    {
-      title: 'Talk to Akyu',
-      body: 'Press the mic and say what you need, or type it. Akyu answers in a few words.',
-      art: <AskArt />,
-    },
-    {
-      title: 'It plans your day and your week',
-      body: 'Say what today holds. Akyu turns it into a timed plan and a to-do list, and replans when something runs over.',
-      art: <PlanArt />,
-    },
-    {
-      title: 'It stays beside you and keeps time',
-      body: c.how.stepThree,
-      art: <TimerArt />,
-    },
-    {
-      title: "Stuck? It helps with what's on your screen",
-      body: 'Stuck on an email, a message or an error? Akyu looks at the window in front and works from what it sees. Only when you ask.',
-      art: <ReadArt />,
-    },
-  ]
-}
+const STEPS: ReadonlyArray<{ title: string; body: string; art: ReactNode }> = [
+  {
+    title: 'Choose your plan',
+    body: 'Monthly or yearly. Sign in with Google, and check out securely.',
+    art: <PlanArt />,
+  },
+  {
+    title: 'Install it on Windows',
+    body: 'Download Akyu from your account and sign in with the same Google account.',
+    art: <InstallArt />,
+  },
+  {
+    title: 'Tell it your day',
+    body: 'A few short screens, then your first focus timer is running. That’s the whole setup.',
+    art: <TimerArt />,
+  },
+]
 
 export function HowItWorks() {
-  const c = copy()
-
   return (
-    <section className="section how" id="how" data-recap="How it works">
+    <section className="section how" id="how" data-recap="Getting started">
       <div className="wrap">
-        <h2>How it works</h2>
+        <header className="sechead sechead--center" data-reveal>
+          <p className="kicker pixel">
+            <b>09</b>
+            <span>Getting started</span>
+          </p>
+          <h2>Up and running in a couple of minutes.</h2>
+        </header>
         <ol className="how__steps">
-          {steps(c).map((step, i) => (
-            <li className="how__step" key={step.title}>
+          {STEPS.map((step, i) => (
+            <li className="how__step" key={step.title} data-reveal>
               <div className="how__art" aria-hidden="true">
                 {step.art}
               </div>

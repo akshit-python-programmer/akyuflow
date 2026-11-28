@@ -3,6 +3,7 @@ import './SiteLinks.css'
 
 /** The site's other pages. Each is its own folder with an index.html, so plain relative links work anywhere it is hosted. */
 export const PAGES = [
+  ['future', 'What’s next'],
   ['about', 'About'],
   ['contact', 'Contact'],
   ['privacy', 'Privacy'],

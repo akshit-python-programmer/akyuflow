@@ -13,8 +13,8 @@ import { track } from './track'
  *   demo_action    something done inside a finished demo   { demo, action }
  */
 
-export type DemoId = 'plan' | 'replan' | 'reply' | 'fix' | 'explain' | 'nudge'
-export type Target = 'plan' | 'lost' | 'reply' | 'fix' | 'explain'
+export type DemoId = 'plan' | 'replan' | 'talk' | 'fix' | 'nudge'
+export type Target = 'plan' | 'lost' | 'talk' | 'fix'
 export type AkyuMood = 'focused' | 'peeking' | 'asleep' | 'celebrating'
 
 interface Reaction {
@@ -71,9 +71,8 @@ export function react(line: string, mood: AkyuMood = 'celebrating', ms = 4200) {
 const ANCHOR: Record<Target, string> = {
   plan: 'plan-demo',
   lost: 'plan-demo',
-  reply: 'screen-demo',
-  fix: 'screen-demo',
-  explain: 'screen-demo',
+  talk: 'talk-demo',
+  fix: 'write-demo',
 }
 
 /** Scrolls to a demo and asks it to open (and, with start, to run). */

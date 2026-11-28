@@ -23,7 +23,7 @@ import './Companion.css'
 /** What you can ask the ghost for. Each one opens its demo further down and runs it. */
 const ASKS: ReadonlyArray<{ id: Target; label: string; capability: Capability }> = [
   { id: 'plan', label: 'Plan my day', capability: 'planDay' },
-  { id: 'reply', label: 'Reply to this email', capability: 'emailReply' },
+  { id: 'talk', label: 'Move gym to tomorrow', capability: 'planDay' },
   { id: 'fix', label: 'Fix my message', capability: 'fixMessage' },
   { id: 'lost', label: 'I lost an hour', capability: 'replan' },
 ]
@@ -32,15 +32,20 @@ const ASKS: ReadonlyArray<{ id: Target; label: string; capability: Capability }>
 const SECTION_MOOD: Record<string, AkyuMood> = {
   top: 'focused',
   adhd: 'focused',
-  how: 'focused',
-  day: 'focused',
-  nudge: 'peeking',
+  meet: 'celebrating',
+  talk: 'peeking',
   slips: 'focused',
-  screen: 'peeking',
+  time: 'focused',
+  nudge: 'peeking',
+  write: 'focused',
+  recap: 'focused',
+  toolkit: 'focused',
+  how: 'focused',
   privacy: 'asleep',
   founder: 'focused',
   plans: 'celebrating',
   faq: 'asleep',
+  start: 'celebrating',
 }
 
 /** The ghost's animation for each mood. A celebration plays once, then the ghost idles with a smile. */
@@ -235,7 +240,7 @@ export function Companion() {
                   {choice.label}
                   {!isLaunch(choice.capability) && (
                     <span className="companion__later">
-                      <span className="sr-only">, </span>after launch
+                      <span className="sr-only">, </span>coming later
                     </span>
                   )}
                 </button>

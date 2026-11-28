@@ -73,3 +73,34 @@ button.nudge__btn:active,
     transition: none;
   }
 }
+
+/* The quiet links under the two answers: a break, Why?, Not now. */
+.nudge__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 1em;
+  margin-top: 0.7em;
+  font-size: 0.85em;
+  color: var(--ink-soft);
+}
+
+.nudge__links > * {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.nudge__links button:hover {
+  color: var(--ink);
+}
+
+.nudge__why {
+  max-width: 30ch;
+  margin-top: 0.5em;
+  color: var(--ink-soft);
+}

@@ -66,3 +66,29 @@
     display: none;
   }
 }
+
+/* The page's chapters, between the name and the buttons. */
+.header__links {
+  display: none;
+  gap: 1.6rem;
+  margin-right: auto;
+  margin-left: 2.5rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.header__links a {
+  text-decoration: none;
+  padding-block: 0.2rem;
+  border-bottom: 2px solid transparent;
+}
+
+.header__links a:hover {
+  border-bottom-color: var(--mint-deep);
+}
+
+@media (min-width: 58rem) {
+  .header__links {
+    display: flex;
+  }
+}

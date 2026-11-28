@@ -4,16 +4,11 @@
   margin-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 
-@media (min-width: 40rem) {
-  .how__steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 
-@media (min-width: 68rem) {
+@media (min-width: 60rem) {
   .how__steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4rem 2.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4rem 3rem;
   }
 }
 
@@ -211,4 +206,115 @@
   position: relative;
   z-index: 1;
   margin-bottom: 1.8rem;
+}
+
+/* Getting started: the plan card and the installer */
+
+.how .sechead {
+  margin-bottom: 0.5rem;
+}
+
+.startart {
+  display: grid;
+  gap: 0.6rem;
+  width: min(100%, 15rem);
+  font-size: var(--step--1);
+}
+
+.startart__card {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--ink);
+  background: var(--mint-wash);
+  box-shadow: 4px 4px 0 var(--mint);
+}
+
+.startart__card b {
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.startart__card strong {
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+}
+
+.startart__btn {
+  justify-self: start;
+  margin-top: 0.3rem;
+  padding: 0.2rem 0.7rem;
+  background: var(--ink);
+  color: #fff;
+  font-style: normal;
+  font-weight: 650;
+  font-size: 0.85rem;
+}
+
+.startart__google {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.startart__google i {
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--mist);
+  font-style: normal;
+  font-weight: 700;
+  color: #4285f4;
+}
+
+.startart__win {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0 0.9rem 0.9rem;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--lilac);
+}
+
+.startart__bar {
+  margin: 0 -0.9rem;
+  padding: 0.2rem 0.7rem;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.startart__progress {
+  height: 0.9rem;
+  border: 2px solid var(--ink);
+  background: var(--mist);
+}
+
+.startart__progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(90deg, var(--mint) 0 10px, var(--mint-deep) 10px 12px);
+  animation: start-install 3.2s steps(16, end) infinite;
+}
+
+@keyframes start-install {
+  80%,
+  100% {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .startart__progress i {
+    width: 70%;
+    animation: none;
+  }
 }

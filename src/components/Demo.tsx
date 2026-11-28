@@ -2,7 +2,6 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { GhostSprite } from '../ghost/GhostSprite'
 import { INK, type Mood } from '../ghost/sprite'
 import { clock } from '../lib/format'
-import { pageNavigationPending, registerPageHold } from '../lib/hold'
 import { setOnStage } from '../lib/visit'
 import { site } from '../site.config'
 import { Glass } from './Glass'
@@ -15,9 +14,10 @@ import './Demo.css'
  * The hero's demo.
  *
  * With site.demoVideo.src set, this is your real screen recording.
- * Until then it is a drawn, looping scene: ask Akyu by voice what to reply,
- * let it read the mail on screen and get a reply, to-dos and a plan; then a short
- * check-in when you drift. The caption says plainly that it is an illustration.
+ * Until then it is a drawn, looping scene of what the app does today: select an
+ * email, press the shortcut and ask Akyu out loud what to reply; it answers and
+ * offers to add the prep to your day, which you Apply. Then a short check-in when
+ * you drift. The caption says plainly that it is an illustration.
  */
 export function Demo({ part = 'all' }: { part?: 'all' | 'drift' }) {
   // The 'drift' part is the same drawn scene, played from the video's distraction to the check-in.
@@ -55,28 +55,28 @@ const START_SEC = 24 * 60 + 12
 
 type Phase =
   | 'work'
+  | 'mail'
+  | 'look'
+  | 'keys'
+  | 'listen'
+  | 'answer'
+  | 'applied'
+  | 'calm'
+  | 'lure'
   | 'drift'
   | 'nudge'
   | 'aim'
   | 'click'
   | 'back'
-  | 'calm'
-  | 'micAim'
-  | 'micClick'
-  | 'listen'
-  | 'mail'
-  | 'look'
-  | 'answer'
-  | 'lure'
 
 const CUES: ReadonlyArray<readonly [number, Phase]> = [
   [0, 'work'],
-  [1_000, 'micAim'],
-  [1_800, 'micClick'],
-  [2_200, 'listen'],
-  [4_000, 'mail'],
-  [5_000, 'look'],
-  [6_300, 'answer'],
+  [900, 'mail'],
+  [1_900, 'look'],
+  [2_900, 'keys'],
+  [3_700, 'listen'],
+  [5_800, 'answer'],
+  [7_900, 'applied'],
   [9_500, 'calm'],
   [9_900, 'lure'],
   [11_100, 'drift'],
@@ -89,11 +89,6 @@ const CUES: ReadonlyArray<readonly [number, Phase]> = [
 
 const DRIFT_STARTS = 11_100
 const WORK_RESUMES = 16_700
-
-/** The scene holds the page still until Akyu's first answer has had its moment. */
-const HOLD_UNTIL = 9_500
-/** How much scrolling (in wheel pixels) lets go of the hold early. */
-const SKIP_AT = 900
 
 function phaseAt(t: number): Phase {
   let phase: Phase = 'work'
@@ -109,28 +104,27 @@ function typedAt(t: number): number {
 
 const MOOD: Record<Phase, Mood> = {
   work: 'idle',
+  mail: 'left',
+  look: 'left',
+  keys: 'idle',
+  listen: 'idle',
+  answer: 'happy',
+  applied: 'happy',
+  calm: 'idle',
+  lure: 'right',
   drift: 'left',
   nudge: 'idle',
   aim: 'idle',
   click: 'happy',
   back: 'happy',
-  calm: 'idle',
-  micAim: 'idle',
-  micClick: 'idle',
-  listen: 'idle',
-  mail: 'left',
-  look: 'right',
-  answer: 'happy',
-  lure: 'right',
 }
 
-/** Where the cursor rests, as percentages of the scene, when it is not heading for a button. */
+/** Where the cursor rests, as percentages of the scene, when it is not following something. */
 const CURSOR_REST: Partial<Record<Phase, readonly [number, number]>> = {
   work: [38, 60],
   calm: [38, 60],
-  mail: [40, 50],
-  look: [40, 50],
-  answer: [30, 40],
+  keys: [52, 46],
+  listen: [52, 46],
   lure: [80, 15],
   drift: [44, 50],
   nudge: [44, 50],
@@ -177,21 +171,24 @@ const MIC_ROWS = [
 const MIC_COLORS = { '#': INK }
 
 const STORY =
-  'Animated illustration. Someone is writing a report with the Akyu ghost and its timer in the corner of the screen. ' +
-  'The microphone button next to the ghost is pressed and the person asks Akyu what to reply. Another screen shows ' +
-  'an email that says “We have a meeting today.” Akyu reads the screen, suggests a short reply, adds to-dos and plans ' +
-  'the day around the meeting: finish the report, prepare, then the meeting. Then a video site takes over the ' +
-  'screen and the ghost asks “Still on the report?” with three buttons: Back to it, 5-min break, and This is part ' +
-  'of the task. Back to it is pressed and the report returns.'
+  'Animated illustration. Someone is writing a report with the Akyu ghost in the corner of the screen; its body is ' +
+  'the timer. An email arrives that says “We have a meeting today at 4.” The person selects the text, presses ' +
+  'Ctrl+Shift+F10 and asks out loud what to reply. Akyu suggests a short reply and offers to add “Prep for the ' +
+  'meeting” at 3:30 pm; Apply is pressed and it is added. Then a video site takes over the screen and the ghost asks ' +
+  '“Still on the report?” with two buttons, Back to task and This is part of the task, and quiet links for a break, ' +
+  'Why? and Not now. Back to task is pressed and the report returns.'
 
 /** Where the loop restarts for the 'drift' part: just before the notification arrives. */
 const DRIFT_PART_FROM = 9_500
 
 const DRIFT_STORY =
-  'Animated illustration. Someone is writing a report with the Akyu ghost and its timer in the corner of the screen. ' +
-  'A notification about funny cat videos arrives and a video player takes over the screen. The ghost timer turns red ' +
-  'and says Off task, then the ghost asks “Still on the report?” with three buttons: Back to it, 5-min break, and This ' +
-  'is part of the task. Back to it is pressed and the report returns.'
+  'Animated illustration. Someone is writing a report with the Akyu ghost in the corner of the screen. A notification ' +
+  'about funny cat videos arrives and a video player takes over the screen. After a few minutes the ghost asks “Still ' +
+  'on the report?” with two buttons, Back to task and This is part of the task. Back to task is pressed and the report ' +
+  'returns.'
+
+/** The phases in which the email is on screen, and in which its text is selected. */
+const MAIL_UP: ReadonlySet<Phase> = new Set(['mail', 'look', 'keys', 'listen', 'answer', 'applied'])
 
 function DemoScene({ part }: { part: 'all' | 'drift' }) {
   const from = part === 'drift' ? DRIFT_PART_FROM : 0
@@ -201,16 +198,13 @@ function DemoScene({ part }: { part: 'all' | 'drift' }) {
   const time = useRef<HTMLElement>(null)
   const played = useRef<HTMLSpanElement>(null)
   // With reduced motion the scene opens paused on its most telling frame: Akyu's answer (or, for the drift part, the check-in).
-  const t = useRef(calm ? (part === 'drift' ? 14_500 : 8_000) : from)
+  const t = useRef(calm ? (part === 'drift' ? 14_500 : 7_000) : from)
   const phaseNow = useRef<Phase>(phaseAt(t.current))
   const [phase, setPhase] = useState<Phase>(phaseNow.current)
   const [loop, setLoop] = useState(0)
   const [playing, setPlaying] = useState(!calm)
   const [onScreen, setOnScreen] = useState(false)
   const [cursor, setCursor] = useState<readonly [number, number]>(CURSOR_REST.work!)
-  // The page hold, shown so a still page reads as a choice, not a bug: 'on' while held, 'done' for a moment after.
-  const [held, setHeld] = useState<'off' | 'on' | 'done'>('off')
-  const holdNote = useRef<HTMLDivElement>(null)
 
   const offTask = phase === 'drift' || phase === 'nudge' || phase === 'aim' || phase === 'click'
 
@@ -224,7 +218,6 @@ function DemoScene({ part }: { part: 'all' | 'drift' }) {
     if (time.current) time.current.textContent = clock(START_SEC - Math.floor(now / 1000))
     scene.current?.style.setProperty('--typed', typedAt(now).toFixed(3))
     played.current?.style.setProperty('--played', String(Math.min(1, (Math.floor(now / 1000) + 1) / (LOOP_MS / 1000))))
-    holdNote.current?.style.setProperty('--held', Math.min(1, now / HOLD_UNTIL).toFixed(3))
   }, [])
 
   useLayoutEffect(paint, [paint])
@@ -247,116 +240,6 @@ function DemoScene({ part }: { part: 'all' | 'drift' }) {
     }
   }, [])
 
-  // The first time the scene is properly in view, centre it and keep the page still until the first
-  // story (the question and Akyu's answer) has played. Scrolling hard, or Escape, lets go at once.
-  useEffect(() => {
-    const el = frame.current
-    if (!el || calm || part !== 'all') return
-    let state: 'waiting' | 'holding' | 'done' = 'waiting'
-    let intent = 0
-    let poll = 0
-    let lockY = 0
-    let unregisterPageHold = () => {}
-    // Where the page must sit so the whole scene is in view, clear of the sticky header.
-    const target = () => {
-      const header = document.querySelector('header')?.getBoundingClientRect().height ?? 0
-      const box = el.getBoundingClientRect()
-      const room = window.innerHeight - header
-      const gap = Math.max(8, (room - box.height) / 2)
-      return Math.max(0, Math.round(window.scrollY + box.top - header - gap))
-    }
-    // Hold the page exactly there, however it was moved (scrollbar, momentum, layout shifting).
-    const keep = () => {
-      if (Math.abs(window.scrollY - lockY) > 1) window.scrollTo({ top: lockY, behavior: 'instant' })
-    }
-    const refit = () => {
-      lockY = target()
-      keep()
-    }
-    // Every push against the hold fills the "keep scrolling to skip" bar, so it answers instead of feeling stuck.
-    let nudgeTimer = 0
-    const push = (amount: number) => {
-      intent += amount
-      const note = holdNote.current
-      if (note) {
-        note.style.setProperty('--skip', Math.min(1, intent / SKIP_AT).toFixed(3))
-        note.dataset.nudged = ''
-        window.clearTimeout(nudgeTimer)
-        nudgeTimer = window.setTimeout(() => delete note.dataset.nudged, 450)
-      }
-      if (intent > SKIP_AT) release()
-    }
-    let touchY: number | null = null
-    const touchStart = (event: TouchEvent) => {
-      touchY = event.touches[0]?.clientY ?? null
-    }
-    const stop = (event: TouchEvent) => {
-      event.preventDefault()
-      const y = event.touches[0]?.clientY
-      if (y === undefined) return
-      if (touchY !== null) push(Math.abs(y - touchY) * 3)
-      touchY = y
-    }
-    const keys = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') return release()
-      if ([' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'End', 'Home'].includes(event.key)) {
-        event.preventDefault()
-        push(300)
-      }
-    }
-    const wheel = (event: WheelEvent) => {
-      event.preventDefault()
-      push(Math.abs(event.deltaY))
-    }
-    function release() {
-      if (state !== 'holding') return
-      state = 'done'
-      unregisterPageHold()
-      window.clearInterval(poll)
-      window.clearTimeout(nudgeTimer)
-      setHeld('done')
-      window.setTimeout(() => setHeld((h) => (h === 'done' ? 'off' : h)), 1800)
-      window.removeEventListener('wheel', wheel)
-      window.removeEventListener('touchstart', touchStart)
-      window.removeEventListener('scroll', keep)
-      window.removeEventListener('resize', refit)
-      window.removeEventListener('touchmove', stop)
-      window.removeEventListener('keydown', keys)
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (state !== 'waiting' || entry.intersectionRatio < 0.6 || pageNavigationPending()) return
-        state = 'holding'
-        observer.disconnect()
-        // 'instant' beats any smooth-scroll setting, so the page lands in one step.
-        lockY = target()
-        window.scrollTo({ top: lockY, behavior: 'instant' })
-        // Layout can settle a moment later (fonts, images): measure again once it has.
-        window.requestAnimationFrame(refit)
-        window.addEventListener('scroll', keep, { passive: true })
-        window.addEventListener('resize', refit)
-        t.current = 0
-        setHeld('on')
-        paint()
-        window.addEventListener('wheel', wheel, { passive: false })
-        window.addEventListener('touchstart', touchStart, { passive: true })
-        window.addEventListener('touchmove', stop, { passive: false })
-        window.addEventListener('keydown', keys)
-        unregisterPageHold = registerPageHold(release)
-        poll = window.setInterval(() => {
-          if (t.current >= HOLD_UNTIL) release()
-        }, 100)
-      },
-      { threshold: [0.6] },
-    )
-    observer.observe(el)
-    return () => {
-      observer.disconnect()
-      if (state === 'holding') release()
-      setHeld('off')
-    }
-  }, [calm, paint, part])
-
   useEffect(() => {
     if (!playing || !onScreen) return
     let raf = 0
@@ -376,24 +259,35 @@ function DemoScene({ part }: { part: 'all' | 'drift' }) {
     }
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
-  }, [playing, onScreen, paint])
+  }, [playing, onScreen, paint, from])
 
-  // Send the cursor to the "Back to it" button when it is time to press it.
+  // The cursor follows the story: across the email's line to select it, onto Apply, onto "Back to task".
   useLayoutEffect(() => {
     const rest = CURSOR_REST[phase]
     if (rest) {
       setCursor(rest)
       return
     }
-    if (phase !== 'aim' && phase !== 'micAim' && phase !== 'micClick' && phase !== 'listen') return
     const root = scene.current
-    const target = root?.querySelector<HTMLElement>(phase === 'aim' ? '[data-choice="back"]' : '[data-mic]')
-    if (!root || !target) return
+    if (!root) return
+    const pick: Partial<Record<Phase, readonly [string, number, number]>> = {
+      mail: ['.mail__text', 0.04, 0.7],
+      look: ['.mail__text', 0.98, 0.7],
+      answer: ['[data-apply]', 0.6, 0.55],
+      applied: ['[data-apply]', 0.6, 0.55],
+      aim: ['[data-choice="back"]', 0.62, 0.5],
+      click: ['[data-choice="back"]', 0.62, 0.5],
+      back: ['[data-choice="back"]', 0.62, 0.5],
+    }
+    const aim = pick[phase]
+    const target = aim && root.querySelector<HTMLElement>(aim[0])
+    if (!aim || !target) return
     const a = root.getBoundingClientRect()
     const b = target.getBoundingClientRect()
+    if (a.width === 0 || a.height === 0) return
     setCursor([
-      ((b.left + b.width * (phase === 'aim' ? 0.62 : 0.55) - a.left) / a.width) * 100,
-      ((b.top + b.height * 0.5 - a.top) / a.height) * 100,
+      ((b.left + b.width * aim[1] - a.left) / a.width) * 100,
+      ((b.top + b.height * aim[2] - a.top) / a.height) * 100,
     ])
   }, [phase])
 
@@ -401,7 +295,14 @@ function DemoScene({ part }: { part: 'all' | 'drift' }) {
     <figure className="demo">
       <div ref={frame} className="demo__stage">
         <PixelBox shadow className="demo__frame">
-          <div className="scene" ref={scene} data-phase={phase} role="img" aria-label={part === 'drift' ? DRIFT_STORY : STORY}>
+          <div
+            className="scene"
+            ref={scene}
+            data-phase={phase}
+            data-mail={MAIL_UP.has(phase) ? '' : undefined}
+            role="img"
+            aria-label={part === 'drift' ? DRIFT_STORY : STORY}
+          >
             <div className="scene__all" aria-hidden="true">
               <div className="win win--task">
                 <div className="win__bar">
@@ -496,14 +397,21 @@ function DemoScene({ part }: { part: 'all' | 'drift' }) {
                     <small>3:12 PM</small>
                   </span>
                   <span className="mail__subject pixel">Today</span>
-                  <p className="mail__text pixel">We have a meeting today.</p>
+                  <p className="mail__text pixel">
+                    <span className="mail__sel">We have a meeting today at 4.</span>
+                  </p>
                   <span className="mail__line" />
                   <span className="mail__line mail__line--short" />
                 </div>
               </div>
 
-              <div className="scene__scan">
-                <span className="scene__scantag pixel">Akyu is reading your screen</span>
+              <div className="scene__keys">
+                <span className="scene__keycaps">
+                  <kbd className="pixel">Ctrl</kbd>
+                  <kbd className="pixel">Shift</kbd>
+                  <kbd className="pixel">F10</kbd>
+                </span>
+                <span className="scene__keyline pixel">Ask about this</span>
               </div>
 
               <div className="scene__taskbar">
@@ -518,10 +426,10 @@ function DemoScene({ part }: { part: 'all' | 'drift' }) {
               <div className="scene__dock">
                 <span className="scene__hello pixel">Welcome back.</span>
                 <span className="scene__pill pixel" data-off={offTask ? '' : undefined}>
-                  <span>{offTask ? 'Off task' : 'Report'}</span>
+                  <span>{offTask ? 'Off task?' : 'Report'}</span>
                   <b ref={time}>{clock(START_SEC)}</b>
                 </span>
-                <span className="scene__mic" data-mic data-pressed={phase === 'micClick' || phase === 'listen' ? '' : undefined}>
+                <span className="scene__mic" data-mic data-pressed={phase === 'listen' ? '' : undefined}>
                   <PixelArt rows={MIC_ROWS} colors={MIC_COLORS} />
                 </span>
                 <GhostSprite className="scene__ghost" level={0.54} mood={MOOD[phase]} bob={!calm} />
@@ -539,23 +447,26 @@ function DemoScene({ part }: { part: 'all' | 'drift' }) {
                   <i />
                   <i />
                 </span>
-                <span className="scene__heard">“Akyu, what should I reply?”</span>
+                <span className="scene__heard">“What should I reply?”</span>
               </div>
 
               <div className="scene__answer">
                 <Glass className="answer" radius={24}>
                   <div className="nudge__say">
                     <GhostSprite className="nudge__ghost" level={0.55} mood="happy" bob />
-                    <p className="nudge__line pixel">Meeting today. Try this:</p>
+                    <p className="nudge__line pixel">Meeting at 4. Try this:</p>
                   </div>
-                  <p className="answer__reply pixel">“Got it, see you there.”</p>
-                  <p className="answer__todo pixel">Added to your to-dos</p>
-                  <div className="answer__plan">
-                    <span className="answer__step pixel">Finish report</span>
-                    <span className="answer__arrow" />
-                    <span className="answer__step pixel">Prep for meeting</span>
-                    <span className="answer__arrow" />
-                    <span className="answer__step pixel answer__step--fixed">Meeting</span>
+                  <p className="answer__reply pixel">“Got it, see you at 4!”</p>
+                  <p className="answer__todo pixel">And for your day:</p>
+                  <p className="answer__change pixel">
+                    <span>+ Prep for the meeting</span>
+                    <b>3:30 pm</b>
+                  </p>
+                  <div className="answer__actions">
+                    <span className="answer__apply" data-apply data-pressed={phase === 'applied' ? '' : undefined}>
+                      {phase === 'applied' ? 'Added ✓' : 'Apply'}
+                    </span>
+                    <span className="answer__cancel">{phase === 'applied' ? 'Undo' : 'Cancel'}</span>
                   </div>
                 </Glass>
               </div>
@@ -566,33 +477,13 @@ function DemoScene({ part }: { part: 'all' | 'drift' }) {
             </div>
           </div>
         </PixelBox>
-        {held !== 'off' && (
-          <div className="holdnote" ref={holdNote} data-state={held} role="status">
-            {held === 'on' ? (
-              <>
-                <span className="holdnote__line pixel">
-                  <span className="holdnote__dot" aria-hidden="true" />
-                  Akyu paused the page for a few seconds so you can watch this
-                </span>
-                <span className="holdnote__skip">
-                  <span className="holdnote__bar" aria-hidden="true">
-                    <i />
-                  </span>
-                  <span className="small">Keep scrolling to skip</span>
-                </span>
-              </>
-            ) : (
-              <span className="holdnote__line pixel">Page is all yours again</span>
-            )}
-          </div>
-        )}
       </div>
 
       <figcaption className="demo__meta">
         <p className="small soft">
           {part === 'drift'
             ? 'Akyu checking in when you drift. This is a drawn illustration, not a screen recording.'
-            : 'Akyu at work: ask it out loud about an email and it reads your screen, replies and plans, and it checks in when you drift. This is a drawn illustration, not a screen recording.'}
+            : 'Akyu at work: select an email, press the shortcut and ask out loud. Akyu answers, offers a change you can Apply, and checks in when you drift. A drawn illustration of the app, not a screen recording.'}
         </p>
         <div className="demo__ctl">
           <span className="demo__played" ref={played} aria-hidden="true" />

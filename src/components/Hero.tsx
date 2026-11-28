@@ -1,14 +1,18 @@
 import { HeroGhost } from '../ghost/HeroGhost'
-
+import { siteHref } from '../lib/audience'
 import { copy } from '../lib/copy'
-
-import { PlanLink, LoginLink } from './Cta'
+import { shipDateLabel } from '../lib/format'
+import { downloadUrl } from '../launch/config'
+import { YEARLY_PER_MONTH } from '../launch/Plans'
+import { PlanLink } from './Cta'
 import { Demo } from './Demo'
-import { isLaunch } from './DemoTag'
 import { Pronounce } from './Pronounce'
 import windowsLogo from '../../windows.png'
 import macOSLogo from '../../mac-os-logo.png'
 import './Hero.css'
+
+/** Short promises under the buttons. Each one is true of the app today. */
+const TRUST = ['Works offline', 'Nothing changes without your OK', 'No streaks, no guilt']
 
 export function Hero() {
   const c = copy()
@@ -24,33 +28,40 @@ export function Hero() {
             <span className="hero__mark">{c.hero.headline.mark}</span>
             {c.hero.headline.tail}
           </h1>
-          <p className="hero__sub">
-            {c.hero.sub} Ask, and it fixes your writing{isLaunch('emailReply') ? ' and drafts replies' : ''} too.
-            {!isLaunch('emailReply') && ' After launch it will draft replies.'}
-          </p>
+          <p className="hero__sub">{c.hero.sub}</p>
           <div className="hero__actions">
             <PlanLink placement="hero" />
-            <LoginLink />
+            <a className="link" href="#meet">
+              See what it does
+            </a>
           </div>
-          <div className="hero__platforms-wrap">
-            <p className="hero__platform-label pixel small soft">Platform availability</p>
-            <ul className="hero__platforms" aria-label="Platform availability">
-              <li className="hero__platform">
-                <img src={windowsLogo} alt="" />
-                <span>
-                  <strong>Windows</strong>
-                  <small>Desktop app</small>
-                </span>
-              </li>
-              <li className="hero__platform">
-                <img src={macOSLogo} alt="" />
-                <span>
-                  <strong>macOS</strong>
-                  <small>Planned</small>
-                </span>
-              </li>
-            </ul>
-          </div>
+          <p className="hero__price small soft">
+            From ${YEARLY_PER_MONTH} a month, billed yearly. Cancel anytime.
+            {!downloadUrl && <> Windows launch: {shipDateLabel()}.</>}
+          </p>
+          <ul className="hero__trust" aria-label="Promises">
+            {TRUST.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+          <ul className="hero__platforms" aria-label="Platform availability">
+            <li className="hero__platform">
+              <img src={windowsLogo} alt="" />
+              <span>
+                <strong>Windows</strong>
+                <small>Desktop app</small>
+              </span>
+            </li>
+            <li className="hero__platform hero__platform--later">
+              <img src={macOSLogo} alt="" />
+              <span>
+                <strong>macOS</strong>
+                <small>
+                  Planned · <a href={siteHref('future/')}>what’s next</a>
+                </small>
+              </span>
+            </li>
+          </ul>
         </div>
 
         <div className="hero__ghost">
@@ -61,7 +72,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="wrap hero__demo">
+      <div className="wrap hero__demo" id="demo">
         <Demo />
       </div>
     </section>

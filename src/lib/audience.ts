@@ -71,3 +71,15 @@ export function audienceHref(href: string): string {
   const separator = path.includes('?') ? '&' : '?'
   return `${path}${separator}for=productivity${hash}`
 }
+
+/**
+ * Path from this page to the site root, read from #root's data-root: './' on the
+ * home page, '../' one folder down (the default). Relative paths keep the site
+ * working on a custom domain and under a GitHub Pages repository path alike.
+ */
+export const SITE_ROOT = document.getElementById('root')?.dataset.root || '../'
+
+/** A link to another page of the site (e.g. 'login/', 'future/', '#plans' for the home page). */
+export function siteHref(path: string): string {
+  return audienceHref(SITE_ROOT + path)
+}
