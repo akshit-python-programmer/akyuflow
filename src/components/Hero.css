@@ -136,3 +136,39 @@
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
+
+.hero__price {
+  margin-top: 1rem;
+}
+
+.hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: 1rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.hero__trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hero__trust li::before {
+  content: '';
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--mint);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.hero__copy > .hero__platforms {
+  margin-top: 1.6rem;
+}
+
+.hero__platform--later {
+  border-style: dashed;
+  box-shadow: none;
+}

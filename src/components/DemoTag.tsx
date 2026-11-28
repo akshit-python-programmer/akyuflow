@@ -1,14 +1,14 @@
 import { capabilities, type Capability } from '../site.config'
 import './DemoTag.css'
 
-export const LAUNCH_LABEL = 'At launch'
-export const LATER_LABEL = 'Coming after launch'
+export const LAUNCH_LABEL = 'In the app'
+export const LATER_LABEL = 'Coming later'
 
 export function isLaunch(capability: Capability): boolean {
   return capabilities[capability] === 'launch'
 }
 
-/** "At launch" or "Coming after launch", read from `capabilities` in site.config.ts. */
+/** "In the app" or "Coming later", read from `capabilities` in site.config.ts. */
 export function CapTag({ capability, className = '' }: { capability: Capability; className?: string }) {
   const launch = isLaunch(capability)
   return (

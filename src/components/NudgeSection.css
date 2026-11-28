@@ -1,6 +1,6 @@
-/* A small feature, so a compact band: copy on one side, a short window on the other. */
+/* A chapter of its own: copy on one side, the drawn check-in on the other. */
 .nudgesec {
-  padding-block: clamp(2.5rem, 6vw, 4rem);
+  background: linear-gradient(to bottom, var(--paper), #f6f5ff 50%, var(--paper));
 }
 
 .nudgesec__grid {
@@ -17,12 +17,14 @@
 }
 
 .nudgesec__title {
-  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.75rem);
+  max-width: 18ch;
 }
 
 .nudgesec__lede {
-  margin-top: 0.6rem;
-  max-width: 40ch;
+  margin-top: 1.1rem;
+  max-width: 42ch;
+  font-size: var(--step-1);
+  line-height: 1.5;
 }
 
 .nudgesec__meanings {
@@ -159,4 +161,13 @@
 
 .driftwin__bar .osbar__ctl {
   background: var(--line);
+}
+
+.nudgesec__copy .kicker {
+  margin-bottom: 0.6rem;
+}
+
+.nudgesec__smart {
+  margin-top: 1.4rem;
+  font-size: var(--step--1);
 }

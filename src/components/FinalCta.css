@@ -1,0 +1,48 @@
+.finalcta {
+  padding-block: clamp(3.5rem, 8vw, 5.5rem);
+  background-color: var(--ink);
+  background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+  color: #fff;
+}
+
+.finalcta__in {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: center;
+  text-align: center;
+}
+
+@media (min-width: 56rem) {
+  .finalcta__in {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    justify-items: start;
+    align-items: center;
+    text-align: left;
+    gap: 2.5rem;
+  }
+}
+
+.finalcta__ghost .ghost {
+  width: 7rem;
+  height: auto;
+  filter: drop-shadow(4px 5px 0 rgb(0 0 0 / 0.3));
+}
+
+.finalcta__copy {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.finalcta__copy p {
+  color: rgb(255 255 255 / 0.78);
+}
+
+/* On ink, the key keeps its mint base but takes a paper face. */
+.finalcta__btn .btn__face {
+  background: #fff;
+  color: var(--ink);
+  min-height: 3.6rem;
+  padding-inline: 1.8em;
+  font-size: var(--step-1);
+}

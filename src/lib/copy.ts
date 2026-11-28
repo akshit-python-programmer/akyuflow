@@ -12,7 +12,7 @@ export interface Copy {
   hero: {
     kicker: string
     headline: { lead: string; mark: string; tail: string }
-    /** The opening sentences. The "Ask, and it fixes your writing" line is added by the hero. */
+    /** The opening sentences under the headline. */
     sub: string
   }
   familiar: {
@@ -23,10 +23,8 @@ export interface Copy {
     /** What the footer's recap calls this section. */
     recap: string
   }
-  how: { stepThree: string }
   plan: { title: string; lede: string }
   nudge: { title: string; lede: string }
-  privacy: { always: string }
   faq: { otherQuestion: string; otherAnswer: string }
   pages: {
     aboutHeadline: { lead: string; mark: string }
@@ -39,31 +37,24 @@ export interface Copy {
 const COPY: Record<Audience, Copy> = {
   adhd: {
     hero: {
-      kicker: 'A personal assistant, built for ADHD brains',
+      kicker: 'The desktop assistant built for ADHD brains',
       headline: { lead: 'Built for ', mark: 'ADHD brains', tail: ' that lose track of time.' },
-      sub: "Akyu is a tiny ghost that lives on your screen. Tell it your day in plain words and it plans it, then replans it when things change. It stays beside you, keeping time in view so the plan actually happens.",
+      sub: 'Akyu is a tiny ghost that lives on your screen. Tell it your day out loud and it plans it. It keeps time where you can see it, gently brings you back when you drift, and tidies your messages in any app.',
     },
     familiar: {
       title: 'Sound familiar?',
       soft: 'Akyu was made for exactly this.',
-      lede: "Plans that fall apart, tasks that won't start, messages that take forever. Akyu is a personal assistant that takes the managing off your plate and works with an ADHD brain instead of against it.",
+      lede: "Plans that fall apart, tasks that won't start, messages that take forever. Akyu takes the managing off your plate and works with an ADHD brain instead of against it.",
       fine: 'Akyu is a productivity tool, not a treatment for ADHD. Plenty of people without a diagnosis lose time too.',
       recap: 'Sound familiar?',
     },
-    how: {
-      stepThree: 'It stays on your screen showing your time, and asks if you are still on task when you drift.',
-    },
     plan: {
-      title: 'Say it in plain words. Akyu plans your day, and replans it when it slips.',
-      lede: 'Akyu turns what you tell it into a timed plan. Something ran long, or something came up? One click, and it replans the rest of your day.',
+      title: 'Tell it your day. Get a calm, timed plan, and a new one when it slips.',
+      lede: 'Say or type what today holds. Akyu fits it around your fixed events and deadlines, puts the first step first, and shows you the plan before anything changes.',
     },
     nudge: {
-      title: 'And while you work, Akyu keeps you company.',
-      lede: 'If you drift, Akyu just asks. Three buttons, all the same size. None of them is the wrong answer. No guilt, no streaks.',
-    },
-    privacy: {
-      always:
-        'To notice drift, Akyu reads the name of the app you have in front and the title of its window. It keeps them in an activity log that is stored only on your PC.',
+      title: 'Drift off? Akyu notices, kindly.',
+      lede: 'During a focus session, Akyu checks whether the window in front fits your task. Wander for a few minutes and it simply asks. Two buttons, same size. Neither is the wrong answer.',
     },
     faq: {
       otherQuestion: 'Is Akyu a treatment for ADHD?',
@@ -84,7 +75,7 @@ const COPY: Record<Audience, Copy> = {
     hero: {
       kicker: 'An AI assistant for the workday you actually have',
       headline: { lead: "You don't need another productivity system. You need ", mark: 'an assistant', tail: '.' },
-      sub: 'Akyu is a tiny ghost that lives on your screen. Tell it your day in plain words and it builds the plan, then rebuilds it when things change. It stays beside you, keeping time visible so the plan actually gets done.',
+      sub: 'Akyu is a tiny ghost that lives on your screen. Tell it your day out loud and it builds the plan. It keeps time visible, checks in when you lose the thread, and polishes your messages in any app.',
     },
     familiar: {
       title: 'Sound like your week?',
@@ -93,20 +84,13 @@ const COPY: Record<Audience, Copy> = {
       fine: 'Akyu is a productivity tool, not another system to maintain. If it does not save you time, it is not doing its job.',
       recap: 'Sound like your week?',
     },
-    how: {
-      stepThree: 'It stays on your screen showing your time, and checks in when you lose the thread.',
-    },
     plan: {
-      title: 'Say it in plain words. Akyu plans your day, and replans it when it changes.',
-      lede: 'Akyu turns what you tell it into a timed plan. Something ran long, or something came up? One click, and it replans the rest of your day.',
+      title: 'Tell it your day. Get a timed plan, and a new one when things change.',
+      lede: 'Say or type what today holds. Akyu fits it around your meetings and deadlines, puts the first step first, and shows you the plan before anything changes.',
     },
     nudge: {
-      title: 'And while you work, Akyu keeps you on track.',
-      lede: 'If you lose the thread, Akyu just asks. Three buttons, all the same size. None of them is the wrong answer. No nagging, no streaks.',
-    },
-    privacy: {
-      always:
-        'To notice when you switch tasks, Akyu reads the name of the app you have in front and the title of its window. It keeps them in an activity log that is stored only on your PC.',
+      title: 'Lose the thread? Akyu checks in.',
+      lede: 'During a focus session, Akyu checks whether the window in front fits your task. Wander for a few minutes and it simply asks. Two buttons, same size. No nagging.',
     },
     faq: {
       otherQuestion: 'Is Akyu just another productivity app?',

@@ -1,0 +1,332 @@
+.future {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4rem);
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+.future__head {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 44rem) {
+  .future__head {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.future__ghost .ghost {
+  width: 7rem;
+  height: auto;
+}
+
+.future__head h1 {
+  margin-top: 0.4rem;
+}
+
+.future__lede {
+  margin-top: 1rem;
+  font-size: var(--step-1);
+  line-height: 1.5;
+  max-width: 44ch;
+}
+
+.future__list {
+  display: grid;
+  gap: 2rem;
+}
+
+.future__item {
+  display: grid;
+  overflow: hidden;
+}
+
+.future__item:nth-child(2) {
+  --shade: var(--lilac);
+}
+
+.future__item:nth-child(3) {
+  --shade: var(--peach);
+}
+
+@media (min-width: 46rem) {
+  .future__item {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
+.future__art {
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  padding: 1.5rem;
+  border-bottom: 3px solid var(--ink);
+  background-color: var(--mist);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+@media (min-width: 46rem) {
+  .future__art {
+    border-bottom: 0;
+    border-right: 3px solid var(--ink);
+  }
+}
+
+.future__words {
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.future__words .captag {
+  justify-self: start;
+}
+
+.future__words .ticks {
+  font-size: var(--step--1);
+  gap: 0.45rem;
+}
+
+.future__ask {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: #f6f5ff;
+}
+
+@media (min-width: 44rem) {
+  .future__ask {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.future__ask h2 {
+  font-size: var(--step-1);
+  margin-bottom: 0.4rem;
+}
+
+.future__back {
+  color: var(--ink-soft);
+}
+
+/* ---------- the drawings ---------- */
+
+.fart {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+/* A laptop with the ghost on its screen. */
+.fart__screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 11rem;
+  height: 7.2rem;
+  border: 3px solid var(--ink);
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(160deg, #e6fbf5, #f1efff);
+}
+
+.fart__menubar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  gap: 4px;
+  padding: 4px 6px;
+  background: rgb(255 255 255 / 0.8);
+  border-bottom: 1px solid var(--line);
+}
+
+.fart__menubar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blush);
+}
+
+.fart__menubar i:nth-child(2) {
+  background: #ffd66e;
+}
+
+.fart__menubar i:nth-child(3) {
+  background: var(--mint);
+}
+
+.fart__ghost {
+  width: 3.4rem;
+  height: auto;
+  margin-top: 0.8rem;
+}
+
+.fart__base {
+  width: 13.5rem;
+  height: 0.7rem;
+  border: 3px solid var(--ink);
+  border-radius: 0 0 8px 8px;
+  background: var(--paper);
+}
+
+/* A window being looked at. */
+.fart__win {
+  position: relative;
+  display: grid;
+  width: 13rem;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.fart__bar {
+  padding: 0.15rem 0.5rem;
+  border-bottom: 3px solid var(--ink);
+  background: var(--mist);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.fart__mail {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.7rem;
+}
+
+.fart__mail b {
+  font-weight: 400;
+  font-size: 1.1rem;
+  line-height: 1.15;
+}
+
+.fart__mail i {
+  height: 0.45rem;
+  background: var(--line);
+}
+
+.fart__mail i:last-child {
+  width: 60%;
+}
+
+.fart__scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30%;
+  background: linear-gradient(to bottom, transparent, rgb(95 227 192 / 0.45));
+  border-bottom: 2px solid var(--mint-deep);
+  animation: fart-scan 2.2s steps(14, end) infinite;
+}
+
+@keyframes fart-scan {
+  from {
+    translate: 0 -100%;
+  }
+  to {
+    translate: 0 340%;
+  }
+}
+
+.fart__tag {
+  margin-top: 0.6rem;
+  padding: 0.1rem 0.6rem;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1rem;
+}
+
+/* A speaker, its waves, and a little rain. */
+.fart--sound {
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0.6rem;
+  width: 11rem;
+  height: 8rem;
+}
+
+.fart__speaker {
+  width: 3.4rem;
+  height: auto;
+}
+
+.fart__waves {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fart__waves i {
+  width: 6px;
+  border: 3px solid var(--ink);
+  border-left: 0;
+  border-radius: 0 50% 50% 0;
+  height: 1.2rem;
+  animation: fart-wave 1.4s steps(3, end) infinite;
+}
+
+.fart__waves i:nth-child(2) {
+  height: 2.1rem;
+  animation-delay: 0.2s;
+}
+
+.fart__waves i:nth-child(3) {
+  height: 3rem;
+  animation-delay: 0.4s;
+}
+
+@keyframes fart-wave {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.fart__rain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fart__rain i {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 10px;
+  background: #9fd8ff;
+  animation: fart-rain 1.2s steps(8, end) infinite;
+}
+
+.fart__rain i:nth-child(1) { left: 10%; animation-delay: 0s; }
+.fart__rain i:nth-child(2) { left: 32%; animation-delay: 0.45s; }
+.fart__rain i:nth-child(3) { left: 55%; animation-delay: 0.2s; }
+.fart__rain i:nth-child(4) { left: 76%; animation-delay: 0.7s; }
+.fart__rain i:nth-child(5) { left: 92%; animation-delay: 0.95s; }
+
+@keyframes fart-rain {
+  from {
+    translate: 0 -10px;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 7.5rem;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fart__scan,
+  .fart__waves i,
+  .fart__rain i {
+    animation: none;
+  }
+
+  .fart__rain {
+    display: none;
+  }
+}

@@ -8,13 +8,14 @@ import { initAnalytics } from '../lib/track'
 import { visitorSource } from '../lib/utm'
 import { AboutPage } from './AboutPage'
 import { ContactPage } from './ContactPage'
+import { FuturePage } from './FuturePage'
 import { PageShell } from './PageShell'
 import { PrivacyPage } from './PrivacyPage'
 import { TermsPage } from './TermsPage'
 
 /*
-  One entry for the four plain pages. Each has its own index.html (privacy/,
-  terms/, about/, contact/) that names itself in data-page, so every page is a
+  One entry for the plain pages. Each has its own index.html (privacy/,
+  terms/, about/, contact/, future/) that names itself in data-page, so every page is a
   real file GitHub Pages can serve and a search engine can read the title of.
 */
 
@@ -23,6 +24,7 @@ const PAGE = {
   terms: TermsPage,
   about: AboutPage,
   contact: ContactPage,
+  future: FuturePage,
 } satisfies Record<PageSlug, () => JSX.Element>
 
 visitorSource()

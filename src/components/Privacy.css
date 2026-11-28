@@ -1,21 +1,77 @@
+/* "Kind by design": three promises, then exactly what leaves the PC. */
+
+.privacy__promises {
+  display: grid;
+  gap: 2.5rem 3rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+@media (min-width: 56rem) {
+  .privacy__promises {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.privacy__promise {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding-top: 1.4rem;
+  border-top: 3px solid var(--ink);
+}
+
+.privacy__icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0.4rem;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--mint);
+}
+
+.privacy__promise:nth-child(2) .privacy__icon {
+  box-shadow: 4px 4px 0 var(--lilac);
+}
+
+.privacy__promise:nth-child(3) .privacy__icon {
+  box-shadow: 4px 4px 0 var(--peach);
+}
+
+.privacy__icon svg {
+  width: 62%;
+  height: auto;
+}
+
+.privacy__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
 .privacy__grid {
   display: grid;
-  gap: 3.5rem;
+  gap: 3rem;
   align-items: start;
-  margin-top: clamp(2.5rem, 6vw, 4rem);
+  margin-top: clamp(2rem, 5vw, 3rem);
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border: 3px solid var(--ink);
+  background: var(--mist);
 }
 
 @media (min-width: 60rem) {
   .privacy__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(3rem, 6vw, 5rem);
+    gap: clamp(2.5rem, 5vw, 4rem);
   }
 }
 
 .privacy__part {
   display: grid;
-  gap: 1rem;
+  gap: 1.1rem;
   align-content: start;
+  font-size: var(--step--1);
 }
 
 .privacy__kind {
@@ -31,170 +87,11 @@
   color: var(--ink);
 }
 
-.privacy__pc {
-  margin-top: 0.5rem;
-}
-
-/* The picture is the argument: a box for the PC, and a dotted line for the
-   only two things that cross its edge. */
-
-.privacy__pc {
-  --px: 5px;
-}
-
-.privacy__pc-in {
-  padding: 1.25rem 1.4rem 1.4rem;
-}
-
-.privacy__where {
-  max-width: none;
-  margin-bottom: 0.9rem;
-  font-size: 1.25rem;
-}
-
-.privacy__log {
-  width: 100%;
-  margin-bottom: 1rem;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-.privacy__log th {
-  padding: 0 0.75rem 0.4rem 0;
-  border-bottom: 3px solid var(--ink);
-  font-size: var(--step--1);
-  font-weight: 650;
-}
-
-.privacy__log td {
-  padding: 0.55rem 0.75rem 0.55rem 0;
-  border-bottom: 2px dotted var(--line);
-  font-size: 1.0625rem;
-  vertical-align: top;
-}
-
-.privacy__log td:first-child {
-  white-space: nowrap;
-}
-
-.privacy__out {
-  margin-top: 0.5rem;
-  margin-left: 0.25rem;
-  padding: 0.5rem 0 0.25rem 1.5rem;
-  border-left: 3px dotted var(--ink);
-}
-
-.privacy__out ul {
-  display: grid;
-  gap: 0.9rem;
-}
-
-.privacy__out li {
-  max-width: 46ch;
-}
-
-@media (max-width: 30rem) {
-  .privacy__log th:first-child,
-  .privacy__log td:first-child {
-    display: none;
-  }
-
-  .privacy__out {
-    padding-left: 1.1rem;
-  }
-}
-
-/* ---------- the compact card ---------- */
-
-.privacy__card {
-  display: grid;
-  gap: 1.5rem;
-  align-items: start;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border: 3px solid var(--ink);
-  background: var(--mint-wash);
-  box-shadow: 6px 6px 0 var(--ink);
-}
-
-@media (min-width: 40rem) {
-  .privacy__card {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 2rem;
-  }
-}
-
-.privacy__lock {
-  display: grid;
-  place-items: center;
-  width: 5.5rem;
-  height: 5.5rem;
-  border: 3px solid var(--ink);
-  background: #fff;
-  box-shadow: 4px 4px 0 var(--ink);
-  animation: lock-bob 2.2s steps(2, end) infinite;
-}
-
-.privacy__lock svg {
-  width: 3.4rem;
-  height: auto;
-}
-
-@keyframes lock-bob {
-  50% {
-    translate: 0 -3px;
-  }
-}
-
-.privacy__kicker {
-  margin-bottom: 0.4rem;
-  color: var(--ink-soft);
-  font-size: 1.25rem;
-}
-
-.privacy__head h2 {
-  max-width: 24ch;
-}
-
-/* The promise itself, marked like a highlighter pen. */
-.privacy__mark {
-  padding: 0 0.15em;
-  background: linear-gradient(to bottom, transparent 55%, var(--mint) 55%);
-  color: inherit;
-}
-
-.privacy__brief {
-  display: grid;
-  gap: 0.75rem 2rem;
-  margin-top: 1.25rem;
-}
-
-@media (min-width: 52rem) {
-  .privacy__brief {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.privacy__brief li {
-  padding-left: 1rem;
-  border-left: 4px solid var(--ink);
-}
-
-.privacy__brief strong {
-  display: block;
-  font-size: 1.2rem;
-  font-weight: 400;
-}
-
-.privacy__brief li:has(.privacy__ask) {
-  border-left-color: var(--mint-deep);
-}
-
 .privacy__toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   min-height: 2.75rem;
-  margin-top: 1.25rem;
   padding: 0.3em 1em;
   border: 3px solid var(--ink);
   border-radius: 0;
@@ -226,10 +123,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .privacy__lock {
-    animation: none;
-  }
-
   .privacy__chev {
     transition: none;
   }

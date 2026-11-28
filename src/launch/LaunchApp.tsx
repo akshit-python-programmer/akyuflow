@@ -128,8 +128,8 @@ export function LaunchApp({ page }: { page: Page }) {
   return <div className="launch">
     <a className="skip" href="#main">Skip to content</a>
     <header className="launch-header"><div className="launch-nav">
-      <a className="launch-brand pixel" href={href('landing/')}><GhostSprite unit={2} /> akyu</a>
-      <nav aria-label="Main navigation"><a href={href('landing/')}>Meet Akyu</a><a href={href('pricing/')}>Plans</a>
+      <a className="launch-brand pixel" href={href('')}><GhostSprite unit={2} /> akyu</a>
+      <nav aria-label="Main navigation"><a href={href('')}>Meet Akyu</a><a href={href('pricing/')}>Plans</a>
         {member && <a href={href('account/')}>Account</a>}</nav>
     </div></header>
     <main id="main" className={showLogin ? 'login-layout' : 'account-layout'}>
@@ -138,7 +138,7 @@ export function LaunchApp({ page }: { page: Page }) {
         <p>Sign in with the Google account you’ll use with your little ghost on Windows.</p>
         {signIn}
         <p className="legal-line">By continuing, you agree to the <a href={href('terms/')}>terms</a> and acknowledge the <a href={href('privacy/')}>privacy policy</a>.</p>
-        <div className="login-divider" /><a className="launch-link" href={href('landing/')}>Meet your desktop ghost <span aria-hidden="true">↗</span></a>
+        <div className="login-divider" /><a className="launch-link" href={href('')}>Meet your desktop ghost <span aria-hidden="true">↗</span></a>
       </section></> : <section className="account-panel">
         <GhostSprite unit={3} anim={paid ? 'celebrateSmall' : 'idle'} then="idle" />
         {showPricing ? <>
@@ -146,7 +146,7 @@ export function LaunchApp({ page }: { page: Page }) {
           <p>Both plans include the Windows app, focus timer, day planner and Akyu assistant.</p>
           {selected && member && <p className="small">You selected {selected.name.toLowerCase()}. Confirm your choice below to continue to checkout.</p>}
           {member && !access && !error && <p className="small" role="status">Checking your account…</p>}
-          {member && !downloadUrl && !import.meta.env.DEV && <p className="small">Subscriptions open when the Windows installer is ready. <a href={href('landing/#waitlist')}>Get the launch email</a>.</p>}
+          {member && !downloadUrl && !import.meta.env.DEV && <p className="small">Subscriptions open when the Windows installer is ready. <a href={href('#waitlist')}>Get the launch email</a>.</p>}
           <Plans choose={openBilling} available={available} busy={busy || member === undefined} />
           <p className="small soft">Prices in USD. Each plan renews automatically. Manage or cancel in your account. Taxes are shown at checkout.</p>
         </> : member && <>

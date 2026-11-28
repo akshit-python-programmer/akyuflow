@@ -1,0 +1,413 @@
+.write__stage {
+  display: grid;
+  gap: 2rem;
+}
+
+.write__stage figure {
+  margin: 0;
+}
+
+/* ---------- Fix my message: a chat window ---------- */
+
+.write__chat {
+  position: relative;
+  overflow: hidden;
+  font-size: var(--step--1);
+}
+
+.write__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border-bottom: 3px solid var(--ink);
+  background: var(--mist);
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+
+.write__icon {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--ink);
+  background: var(--lilac);
+}
+
+/* Tall enough for Akyu's card to float over its lower part, under Lee's message. */
+.write__thread {
+  padding: 1rem 1rem 0.5rem;
+  min-height: 15rem;
+}
+
+.write__msg {
+  width: max-content;
+  max-width: 85%;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0 0.9rem 0.9rem 0.9rem;
+  background: var(--mist);
+}
+
+.write__msg b {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.write__compose {
+  position: relative;
+  padding: 0.75rem 1rem 1rem;
+}
+
+.write__box {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  max-width: none;
+  padding: 0.55rem 0.8rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  transition: background-color 300ms;
+}
+
+.write__box[data-done] {
+  background: var(--mint-wash);
+}
+
+.write__text {
+  background-image: linear-gradient(rgb(185 176 255 / 0.6), rgb(185 176 255 / 0.6));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+}
+
+.write__text[data-typing] {
+  animation: write-type 1.6s steps(44, end) both;
+}
+
+.write__text[data-selected] {
+  animation: write-select 0.6s steps(10, end) forwards;
+}
+
+@keyframes write-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes write-select {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+.write__caret {
+  width: 2px;
+  height: 1.2em;
+  margin-left: 2px;
+  background: var(--ink);
+  animation: write-blink 1s steps(2, jump-none) infinite;
+}
+
+@keyframes write-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The keys, pressed. */
+.write__keys {
+  position: absolute;
+  right: 1rem;
+  top: -0.9rem;
+  display: flex;
+  gap: 0.35rem;
+  opacity: 0;
+  translate: 0 0.4rem;
+  transition:
+    opacity 100ms,
+    translate 150ms steps(3, end);
+}
+
+.write__keys[data-shown] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.write__keys kbd {
+  padding: 0.1rem 0.5rem 0;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 0 3px 0 var(--ink);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.write__keys[data-shown] kbd {
+  animation: write-press 500ms steps(2, end) 1;
+}
+
+@keyframes write-press {
+  40% {
+    translate: 0 2px;
+    box-shadow: 0 1px 0 var(--ink);
+  }
+}
+
+/* Akyu's card, floating over the chat like the ghost's card does. */
+.write__card {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 6.6rem;
+  left: 2.5rem;
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem 0.8rem;
+  border-radius: 1.1rem;
+  background: rgb(255 255 255 / 0.96);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 18px 36px -16px rgb(30 27 75 / 0.5);
+  opacity: 0;
+  scale: 0.92;
+  translate: 0 0.6rem;
+  transform-origin: 85% 100%;
+  pointer-events: none;
+  transition:
+    opacity 140ms,
+    scale 240ms cubic-bezier(0.34, 1.7, 0.5, 1),
+    translate 240ms cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+
+.write__card[data-shown] {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+}
+
+.write__say {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.write__ghost {
+  flex: none;
+  width: 2.4rem;
+  height: auto;
+}
+
+.write__rewrite {
+  font-size: 1.3rem;
+  line-height: 1.2;
+  animation: write-fade 260ms steps(4, end);
+}
+
+@keyframes write-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.write__actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.write__insert,
+.write__close {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.1rem;
+  padding: 0.2rem 0.95rem;
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+
+.write__insert {
+  background: var(--ink);
+  color: #fff;
+  transition: scale 120ms;
+}
+
+.write__insert[data-pressed] {
+  scale: 0.92;
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.write__close {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.write__styles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
+  max-width: none;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.write__styles span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.write__styles span[data-on] {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--mint-pale);
+  padding-inline: 0.3em;
+}
+
+.write__note {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.2rem;
+  color: var(--mint-deep);
+  font-weight: 650;
+  opacity: 0;
+  transition: opacity 200ms;
+}
+
+.write__note[data-shown] {
+  opacity: 1;
+}
+
+.write__compose {
+  margin-bottom: 1.2rem;
+}
+
+/* ---------- Ask about a selection: an error dialog ---------- */
+
+.write__ask {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem;
+  font-size: var(--step--1);
+}
+
+@media (min-width: 34rem) {
+  .write__ask {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+}
+
+.write__dialog {
+  position: relative;
+  padding: 0.7rem 0.8rem 0.9rem;
+  border: 2px solid var(--ink);
+  background: var(--mist);
+}
+
+.write__dlgtitle {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.write__error {
+  margin-top: 0.4rem;
+  font-family: var(--font-pixel);
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.write__sel {
+  background-image: linear-gradient(rgb(95 227 192 / 0.6), rgb(95 227 192 / 0.6));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.write__sel[data-sweep] {
+  animation: write-sweep 0.9s steps(12, end) both;
+}
+
+@keyframes write-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+.write__dialog .write__keys {
+  top: auto;
+  bottom: -1rem;
+  right: 0.6rem;
+}
+
+.write__askthread {
+  display: grid;
+  gap: 0.6rem;
+  min-height: 8.5rem;
+  align-content: start;
+}
+
+.write__q,
+.write__a {
+  opacity: 0;
+  translate: 0 0.4rem;
+  transition:
+    opacity 160ms,
+    translate 200ms steps(3, end);
+}
+
+.write__q[data-shown],
+.write__a[data-shown] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.write__q {
+  justify-self: end;
+  padding: 0.4rem 0.8rem;
+  border: 2px solid var(--ink);
+  background: var(--mint-wash);
+  font-weight: 600;
+}
+
+.write__a {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.write__a p {
+  padding: 0.5rem 0.8rem;
+  border-radius: 0 0.9rem 0.9rem 0.9rem;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+@media (max-width: 26rem) {
+  .write__card {
+    left: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .write__text[data-typing],
+  .write__text[data-selected],
+  .write__caret,
+  .write__keys[data-shown] kbd,
+  .write__rewrite,
+  .write__sel[data-sweep] {
+    animation: none;
+  }
+
+  .write__text[data-selected] {
+    background-size: 100% 100%;
+  }
+
+  .write__card,
+  .write__keys,
+  .write__q,
+  .write__a,
+  .write__note {
+    transition: none;
+  }
+}

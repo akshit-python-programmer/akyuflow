@@ -8,7 +8,7 @@ import { CURSOR_COLORS, CURSOR_ROWS } from './Demo'
 import { OsBar, OsTask } from './Os'
 import { PixelArt } from './PixelArt'
 import { PixelBox } from './PixelBox'
-import { holdPage, pageNavigationPending } from '../lib/hold'
+import { pageNavigationPending } from '../lib/hold'
 import './PlanDemo.css'
 
 export const EXAMPLES = [
@@ -103,25 +103,17 @@ export function PlanDemo() {
       const target = centre()
       if (!target) return
 
-      // The demo runs on its own clock so that scrolling can make it faster.
+      // The demo runs on its own clock. It never holds the page: scrolling on past it is always fine.
       c.running = true
       c.v = 0
       c.queue = []
-      let boost = 0
       const began = performance.now()
       let last = began
-      const release = holdPage((el.closest('.plandemo__box') as HTMLElement | null) ?? el, {
-        onNudge: (n) => {
-          boost = Math.min(9, boost + n)
-        },
-        onRelease: () => finishNow?.(),
-      })
       const timer = window.setInterval(() => {
         const now = performance.now()
         const dt = Math.min(now - last, 200)
         last = now
-        boost *= Math.exp(-dt / 600)
-        c.v += dt * (1 + boost)
+        c.v += dt
         c.queue.sort((x, y) => x.at - y.at)
         while (c.queue.length > 0 && c.queue[0].at <= c.v) c.queue.shift()!.fn()
         const played = phaseRef.current === 'planned' && c.v > 2_800
@@ -134,7 +126,6 @@ export function PlanDemo() {
         // Anything still waiting happens now, so the demo always ends fully drawn.
         for (const item of c.queue.sort((x, y) => x.at - y.at)) item.fn()
         c.queue = []
-        release()
         setPointer((p) => ({ ...p, show: false, press: false }))
       }
 

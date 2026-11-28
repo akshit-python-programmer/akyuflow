@@ -19,8 +19,8 @@ interface Moment {
 
 const MOMENTS: readonly Moment[] = [
   { time: '9:00', what: 'Plans your day and makes your to-dos', href: '#plan-demo', target: 'plan', capability: 'planDay', mood: 'happy' },
-  { time: '10:40', what: 'Reads your screen, drafts a reply', href: '#screen-demo', target: 'reply', capability: 'emailReply', mood: 'right' },
-  { time: '1:15', what: 'Fixes your message', href: '#screen-demo', target: 'fix', capability: 'fixMessage', mood: 'happy' },
+  { time: '10:40', what: 'Moves things when you ask', href: '#talk-demo', target: 'talk', capability: 'planDay', mood: 'right' },
+  { time: '1:15', what: 'Fixes your message', href: '#write-demo', target: 'fix', capability: 'fixMessage', mood: 'happy' },
   { time: '3:40', what: 'Replans after an overrun', href: '#plan-demo', target: 'lost', capability: 'replan', mood: 'idle' },
   { time: '5:10', what: 'Checks in if you drift', href: '#nudge', capability: 'nudge', mood: 'left' },
   { time: '6:00', what: 'Shows the recap', href: '#recap', capability: 'dayRecap', mood: 'rest' },

@@ -1,29 +1,23 @@
 import { useId, useState } from 'react'
 import { INK } from '../ghost/sprite'
+import { siteHref } from '../lib/audience'
 import { PixelArt } from './PixelArt'
-import { PixelBox } from './PixelBox'
 import './Privacy.css'
 
 /*
-  Privacy statements on this page, in two parts.
-    Always on:        Akyu reads the active app's name and its window title.
-                      That activity log is stored only on the PC.
-    Only when asked:  Akyu reads the window in front and sends its text to a
-                      cloud AI service to write the answer.
-  Also stated, as confirmed earlier by Akyu's maker: plan text goes to a cloud
-  AI service, and account and licence checks contact a server.
-  Keep this in step with the FAQ. Do not add claims that are merely likely.
-  The dev-mode checklist asks the owner to confirm all of it (site.privacyConfirmed).
+  "Kind by design": the three promises, and exactly what leaves the PC.
 
-  The section is compact: the promise and the two kinds of looking in one card,
-  with the full detail one click away.
+  Every statement here was checked against the app (28 November 2026):
+    - the activity log is off until turned on, kept 30 days, never synced;
+    - Akyu takes no screenshots; it reads text only when you select it and
+      press Fix my message or Ask about this, and puts the clipboard back;
+    - what you ask, with a short snapshot of your day, goes to the cloud AI;
+    - during a focus session, only a window the on-device check can't judge is
+      sent (its title and the task) for an AI check;
+    - voice is transcribed in the cloud, or on the PC in Privacy mode;
+    - tasks, notes, calendar and focus sessions sync to the signed-in account.
+  Keep this in step with the FAQ and the Privacy page.
 */
-
-const EXAMPLE_LOG = [
-  ['2:02 pm', 'Writer', 'Q3 report.docx'],
-  ['2:31 pm', 'Browser', 'Videos: ten hours of rain sounds'],
-  ['2:33 pm', 'Writer', 'Q3 report.docx'],
-] as const
 
 const LOCK_ROWS = [
   '...#####...',
@@ -39,102 +33,112 @@ const LOCK_ROWS = [
 ]
 const LOCK_COLORS = { '#': INK, o: '#5fe3c0' }
 
+const HEART_ROWS = ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...']
+const HEART_COLORS = { '#': '#ff8fa8' }
+
+const HAND_ROWS = ['..#.#.#..', '..#.#.#.#', '#.#.#.#.#', '#########', '#########', '.#######.', '..#####..']
+const HAND_COLORS = { '#': '#b9b0ff' }
+
+const PROMISES = [
+  {
+    title: 'No guilt. No streaks. No red.',
+    body: 'Nothing turns red for being late. Unfinished tasks roll over by themselves. Celebrations come from finishing things, never from just showing up.',
+    art: <PixelArt rows={HEART_ROWS} colors={HEART_COLORS} />,
+  },
+  {
+    title: 'You stay in charge.',
+    body: 'Akyu suggests; you press Apply. It never sends, submits or deletes anything on its own, and one Undo takes back a whole change.',
+    art: <PixelArt rows={HAND_ROWS} colors={HAND_COLORS} />,
+  },
+  {
+    title: 'Your screen stays yours.',
+    body: 'Akyu takes no screenshots. The activity log is off until you turn it on, and it never leaves your PC.',
+    art: <PixelArt rows={LOCK_ROWS} colors={LOCK_COLORS} />,
+  },
+]
+
 export function Privacy() {
   const [open, setOpen] = useState(false)
   const detailId = useId()
 
   return (
-    <section className="section privacy" id="privacy" data-recap="Privacy">
+    <section className="section privacy" id="privacy" data-recap="Kind by design">
       <div className="wrap">
-        <div className="privacy__card">
-          <span className="privacy__lock" aria-hidden="true">
-            <PixelArt rows={LOCK_ROWS} colors={LOCK_COLORS} />
-          </span>
-          <div className="privacy__head">
-            <p className="privacy__kicker pixel">Privacy</p>
-            <h2>
-              <mark className="privacy__mark">Akyu reads your screen only when you ask.</mark>
-            </h2>
-            <ul className="privacy__brief">
-              <li>
-                <strong className="pixel">Always on</strong>
-                Recent app names and window titles in your local log.
-              </li>
-              <li>
-                <strong className="pixel privacy__ask">Only when you ask</strong>
-                The window in front, sent to a cloud AI to write the answer.
-              </li>
-            </ul>
-            <button
-              type="button"
-              className="privacy__toggle"
-              aria-expanded={open}
-              aria-controls={detailId}
-              onClick={() => setOpen((o) => !o)}
-            >
-              {open ? 'Hide the details' : 'See exactly what it reads'}
-              <span className="privacy__chev" aria-hidden="true" />
-            </button>
-          </div>
+        <header className="sechead sechead--center" data-reveal>
+          <p className="kicker pixel">
+            <b>10</b>
+            <span>Kind by design</span>
+          </p>
+          <h2>Built to be on your side.</h2>
+        </header>
+
+        <ul className="privacy__promises">
+          {PROMISES.map((promise) => (
+            <li key={promise.title} className="privacy__promise" data-reveal>
+              <span className="privacy__icon" aria-hidden="true">
+                {promise.art}
+              </span>
+              <h3>{promise.title}</h3>
+              <p className="soft">{promise.body}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="privacy__more" data-reveal>
+          <button
+            type="button"
+            className="privacy__toggle"
+            aria-expanded={open}
+            aria-controls={detailId}
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? 'Hide the details' : 'See exactly what leaves your PC'}
+            <span className="privacy__chev" aria-hidden="true" />
+          </button>
         </div>
 
         <div className="privacy__grid" id={detailId} hidden={!open}>
           <div className="privacy__part">
-            <p className="privacy__kind pixel">Always on</p>
-            <h3>Your local activity log.</h3>
-            <p>Activity tracking records the app and window title. When AI drift checks are enabled, recent titles and task context can also be sent for a check.</p>
-            <PixelBox className="privacy__pc">
-              <div className="privacy__pc-in">
-                <p className="privacy__where pixel">Stays on your PC</p>
-                <table className="privacy__log">
-                  <caption className="sr-only">An example of what the activity log holds</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Time</th>
-                      <th scope="col">App</th>
-                      <th scope="col">Window title</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {EXAMPLE_LOG.map(([time, app, title]) => (
-                      <tr key={time}>
-                        <td className="pixel">{time}</td>
-                        <td className="pixel">{app}</td>
-                        <td className="pixel">{title}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                <p className="small soft">An example of the log. App name and window title: that is all it holds.</p>
-              </div>
-            </PixelBox>
+            <p className="privacy__kind pixel">Stays on your PC</p>
+            <ul className="ticks">
+              <li>
+                <strong>The activity log</strong> (which app and window title were in front), if you turn it on. Kept 30
+                days. Pause it, use private mode, list apps it must never note, or delete it all.
+              </li>
+              <li>
+                <strong>Your clipboard.</strong> Fix my message borrows it for a moment and puts it straight back.
+              </li>
+              <li>
+                <strong>What you teach drift detection,</strong> and which nudges you answered.
+              </li>
+            </ul>
           </div>
 
           <div className="privacy__part">
-            <p className="privacy__kind privacy__kind--ask pixel">Only when you ask</p>
-            <h3>The window in front, read when you ask for help.</h3>
-            <p>
-              When you ask Akyu for help, it reads the window in front and sends its text to a cloud AI service, which
-              writes the answer.
+            <p className="privacy__kind privacy__kind--ask pixel">Leaves your PC, and when</p>
+            <ul className="ticks">
+              <li>
+                <strong>When you ask Akyu something:</strong> your words, with a short picture of your day (open tasks
+                and calendar), go to a cloud AI to write the answer.
+              </li>
+              <li>
+                <strong>When you press a writing shortcut:</strong> only the text you selected.
+              </li>
+              <li>
+                <strong>During a focus session:</strong> if the check on your PC can’t tell whether a window fits your
+                task, its title and the task go for a quick AI check.
+              </li>
+              <li>
+                <strong>When you talk:</strong> your voice is turned into words in the cloud, or on your PC in Privacy
+                mode.
+              </li>
+              <li>
+                <strong>Your tasks, notes and calendar</strong> sync to your account, so every PC stays in step.
+              </li>
+            </ul>
+            <p className="small soft">
+              The <a href={siteHref('privacy/')}>privacy page</a> has the full detail.
             </p>
-            <div className="privacy__out">
-              <p className="privacy__where pixel">Leaves your PC</p>
-              <ul>
-                <li>
-                  <strong>The window's text, when you ask.</strong> Sent to a cloud AI service to write the answer.
-                </li>
-                <li>
-                  <strong>Optional AI drift checks.</strong> Recent titles and task context can be sent when this setting is enabled.
-                </li>
-                <li>
-                  <strong>Your plan.</strong> What you tell Akyu about your day goes to a cloud AI service, which builds
-                  the plan.
-                </li>
-                <li>
-                  <strong>Account and licence checks.</strong> Akyu contacts a server to check your account and licence.
-                </li>
-              </ul>
-            </div>
           </div>
         </div>
       </div>

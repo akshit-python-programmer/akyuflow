@@ -1,0 +1,194 @@
+.time {
+  background: linear-gradient(to bottom, var(--paper), #fff8f3 50%, var(--paper));
+}
+
+/* A small desktop: the site's wallpaper, one window, and the ghost in its corner. */
+.time__desk {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--mint-wash);
+  background-position: center 60%;
+  background-size: cover;
+}
+
+.time__win {
+  position: absolute;
+  left: 7%;
+  top: 9%;
+  width: 56%;
+  height: 52%;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 5px 5px 0 rgb(30 27 75 / 0.25);
+}
+
+.time__winbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  border-bottom: 3px solid var(--ink);
+  background: var(--mist);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.time__winbar span {
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--mint);
+  border: 2px solid var(--ink);
+}
+
+.time__lines {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1rem;
+}
+
+.time__lines i {
+  height: 0.55rem;
+  background: var(--line);
+}
+
+.time__lines i:nth-child(1) {
+  width: 55%;
+  height: 0.9rem;
+  background: var(--ink);
+}
+
+.time__lines i:nth-child(3) {
+  width: 85%;
+}
+
+.time__lines i:nth-child(4) {
+  width: 62%;
+}
+
+/* The ghost, bottom right, with its readout. */
+.time__ghost {
+  position: absolute;
+  right: 5%;
+  bottom: 6%;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.time__sprite {
+  width: clamp(5rem, 13vw, 7.5rem);
+  height: auto;
+  filter: drop-shadow(3px 4px 0 rgb(30 27 75 / 0.22));
+}
+
+.time__read {
+  display: grid;
+  justify-items: end;
+  margin-bottom: 0.9rem;
+  padding: 0.25rem 0.6rem 0.15rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  font-size: 1.05rem;
+  line-height: 1.05;
+}
+
+.time__read b {
+  font-size: 1.9rem;
+  font-weight: 400;
+}
+
+/* Bubbles appear above the ghost, as they do on a real screen. */
+.time__bubbles {
+  position: absolute;
+  right: 5%;
+  bottom: 42%;
+  display: grid;
+  justify-items: end;
+  max-width: 90%;
+}
+
+.time__bubble {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.8rem 0.9rem 0.85rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.9),
+    0 14px 30px -14px rgb(30 27 75 / 0.55),
+    0 2px 6px rgb(30 27 75 / 0.12);
+  animation: time-pop 260ms cubic-bezier(0.34, 1.7, 0.5, 1) both;
+  transform-origin: 90% 100%;
+}
+
+.time__bubble p {
+  font-size: 1.3rem;
+  max-width: none;
+}
+
+.time__bubble--small p {
+  font-size: 1.2rem;
+}
+
+@keyframes time-pop {
+  from {
+    opacity: 0;
+    scale: 0.85;
+    translate: 0 0.5rem;
+  }
+}
+
+.time__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.time__btns span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgb(30 27 75 / 0.2);
+  font-size: 0.85rem;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: scale 120ms;
+}
+
+.time__btns span:first-child {
+  background: var(--ink);
+  color: #fff;
+}
+
+.time__btns span[data-pressed] {
+  scale: 0.92;
+  background: var(--mint);
+  color: var(--ink);
+}
+
+@media (max-width: 30rem) {
+  .time__desk {
+    aspect-ratio: 3 / 4;
+  }
+
+  .time__win {
+    width: 80%;
+    height: 34%;
+  }
+
+  .time__bubbles {
+    bottom: 36%;
+    left: 5%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time__bubble {
+    animation: none;
+  }
+}

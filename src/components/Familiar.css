@@ -67,3 +67,22 @@
 .familiar__fine {
   margin-top: 1.5rem;
 }
+
+.familiar__item {
+  align-content: stretch;
+  grid-template-rows: auto 1fr auto;
+}
+
+a.familiar__tag {
+  text-decoration: none;
+}
+
+a.familiar__tag::after {
+  content: ' ↓';
+  font-family: var(--font-text);
+  font-size: 0.85em;
+}
+
+a.familiar__tag:hover {
+  background: var(--mint);
+}

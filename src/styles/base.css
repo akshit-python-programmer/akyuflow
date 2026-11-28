@@ -377,3 +377,147 @@ button {
   font-family: 'Caveat Variable', 'Segoe Print', 'Bradley Hand', cursive;
   font-weight: 500;
 }
+
+/* ---------- section heads, used by every chapter of the page ---------- */
+
+.sechead {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+}
+
+.sechead--center {
+  margin-inline: auto;
+  justify-items: center;
+  text-align: center;
+}
+
+.sechead .lede {
+  margin-top: 0;
+  max-width: 40ch;
+}
+
+/* "02 · Talk to it": the chapter's number and name, in the ghost's voice. */
+.kicker {
+  display: inline-flex;
+  align-items: stretch;
+  width: max-content;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  font-size: 1.1rem;
+  line-height: 1.1;
+}
+
+.kicker b {
+  display: grid;
+  place-items: center;
+  padding: 0.15em 0.5em 0.05em;
+  background: var(--ink);
+  color: var(--mint);
+  font-weight: 400;
+}
+
+.kicker span {
+  padding: 0.15em 0.6em 0.05em;
+  background: var(--mint-pale);
+}
+
+/* A list whose bullets are the ghost's little mint pixels. */
+.ticks {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ticks li {
+  position: relative;
+  padding-left: 1.6rem;
+  max-width: 54ch;
+}
+
+.ticks li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--mint);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.ticks strong {
+  font-weight: 650;
+}
+
+/* A keyboard key, as the app's shortcuts are written. */
+.key {
+  display: inline-block;
+  padding: 0.05em 0.45em 0;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  box-shadow: 0 2px 0 var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 0.95em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* A card drawn like a window on a desk: ink outline, hard shadow in a page colour. */
+.card {
+  --shade: var(--mint);
+  position: relative;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 6px 6px 0 var(--shade);
+}
+
+.card--lilac {
+  --shade: var(--lilac);
+}
+
+.card--peach {
+  --shade: var(--peach);
+}
+
+.card--blush {
+  --shade: var(--blush);
+}
+
+/* A chapter split in two: words on one side, the picture on the other. */
+.split {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4.5rem);
+  align-items: center;
+}
+
+@media (min-width: 60rem) {
+  .split {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .split--flip > :first-child {
+    order: 2;
+  }
+}
+
+.split__copy {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+/* ---------- arriving gently ---------- */
+
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  translate: 0 1.25rem;
+  transition:
+    opacity 520ms ease-out,
+    translate 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal-ready [data-reveal][data-shown] {
+  opacity: 1;
+  translate: 0 0;
+}
