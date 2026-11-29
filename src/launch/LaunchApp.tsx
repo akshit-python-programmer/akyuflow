@@ -117,11 +117,6 @@ export function LaunchApp({ page }: { page: Page }) {
       </svg>{busy ? 'Opening Google…' : 'Continue with Google'}</span>
   </button>
   const retry = <button className="text-action" onClick={() => { setError(''); setRefresh(n => n + 1) }}>Check again</button>
-  const available = (key: PlanKey) => {
-    if (!member) return true
-    const offered = plans.find(p => p.key === key)!
-    return Boolean(access?.plans.some(p => p.key === key && p.price_usd === offered.amount && p.per === offered.period))
-  }
   const showLogin = page === 'login' || (page !== 'pricing' && !member)
   const showPricing = page === 'pricing' && !paid
   const date = access?.ends_at || access?.renews_at
@@ -145,8 +140,7 @@ export function LaunchApp({ page }: { page: Page }) {
           <h1>Pick your plan.</h1>
           <p>Both plans include the Windows app, focus timer, day planner and Akyu assistant.</p>
           {selected && member && <p className="small">You selected {selected.name.toLowerCase()}. Confirm your choice below to continue to checkout.</p>}
-          {member && !access && !error && <p className="small" role="status">Checking your account…</p>}
-          <Plans choose={openBilling} available={available} busy={busy || member === undefined} />
+          <Plans choose={openBilling} busy={busy} />
           <p className="small soft">Prices in USD. Each plan renews automatically. Manage or cancel in your account. Taxes are shown at checkout.</p>
         </> : member && <>
           <h1>{page === 'download' ? 'Akyu for Windows.' : returned && !paid ? 'Checking your purchase.' : 'Your Akyu account.'}</h1>

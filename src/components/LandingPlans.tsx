@@ -37,7 +37,6 @@ export function LandingPlans() {
         <div className="pricing__layout">
           <div className="pricing__plans" data-reveal>
             <Plans
-              available={() => true}
               choose={(plan) => {
                 track('cta_click', { cta: 'plan', placement: 'pricing', plan })
                 window.location.assign(siteHref('login/?plan=' + plan))

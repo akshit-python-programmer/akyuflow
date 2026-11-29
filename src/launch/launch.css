@@ -49,7 +49,7 @@
 .plan-card h2 { font-size: 1.65rem; }
 .plan-price { margin: .5rem 0; }
 .plan-price strong { font-size: 2.75rem; letter-spacing: -.06em; line-height: 1; }
-.plan-card p:not(.plan-price) { font-size: var(--step--1); color: var(--ink-soft); min-height: 3rem; }
+.plan-card p:not(.plan-price, .plan-badge) { font-size: var(--step--1); color: var(--ink-soft); min-height: 3rem; }
 .plan-card .btn { margin-top: 1rem; }
 .sign-out { display: block; margin-top: 1rem; }
 @media(max-width: 48rem) {
@@ -63,7 +63,7 @@
 }
 @media(max-width: 33rem) {
   .plan-grid { grid-template-columns: 1fr; }
-  .plan-card p:not(.plan-price) { min-height: 0; }
+  .plan-card p:not(.plan-price, .plan-badge) { min-height: 0; }
   .launch-footer > div { align-items: flex-start; flex-direction: column; }
 }
 

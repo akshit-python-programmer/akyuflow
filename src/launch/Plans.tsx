@@ -10,9 +10,8 @@ export const YEARLY_SAVING_PERCENT = monthly && yearly
   ? Math.round(YEARLY_SAVING / (monthly.amount * 12) * 100)
   : 0
 
-export function Plans({ choose, available, busy }: {
+export function Plans({ choose, busy }: {
   choose: (plan: PlanKey) => void
-  available: (plan: PlanKey) => boolean
   busy?: boolean
 }) {
   return <div className="plan-grid">{plans.map(plan => {
@@ -24,8 +23,8 @@ export function Plans({ choose, available, busy }: {
       <p>{best
         ? `$${YEARLY_PER_MONTH} a month, billed yearly. Save $${YEARLY_SAVING}.`
         : 'Month to month. Cancel anytime.'}</p>
-      <button type="button" className="btn" disabled={busy || !available(plan.key)} onClick={() => choose(plan.key)}>
-        <span className="btn__face">{available(plan.key) ? `Choose ${plan.name.toLowerCase()}` : busy ? 'Checking…' : 'Unavailable right now'}</span>
+      <button type="button" className="btn" disabled={busy} onClick={() => choose(plan.key)}>
+        <span className="btn__face">Choose {plan.name.toLowerCase()}</span>
       </button>
     </article>
   })}</div>
