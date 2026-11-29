@@ -120,7 +120,7 @@ export function LaunchApp({ page }: { page: Page }) {
   const available = (key: PlanKey) => {
     if (!member) return true
     const offered = plans.find(p => p.key === key)!
-    return Boolean((downloadUrl || import.meta.env.DEV) && access?.plans.some(p => p.key === key && p.price_usd === offered.amount && p.per === offered.period))
+    return Boolean(access?.plans.some(p => p.key === key && p.price_usd === offered.amount && p.per === offered.period))
   }
   const showLogin = page === 'login' || (page !== 'pricing' && !member)
   const showPricing = page === 'pricing' && !paid
@@ -146,7 +146,6 @@ export function LaunchApp({ page }: { page: Page }) {
           <p>Both plans include the Windows app, focus timer, day planner and Akyu assistant.</p>
           {selected && member && <p className="small">You selected {selected.name.toLowerCase()}. Confirm your choice below to continue to checkout.</p>}
           {member && !access && !error && <p className="small" role="status">Checking your account…</p>}
-          {member && !downloadUrl && !import.meta.env.DEV && <p className="small">Subscriptions open when the Windows installer is ready. <a href={href('#waitlist')}>Get the launch email</a>.</p>}
           <Plans choose={openBilling} available={available} busy={busy || member === undefined} />
           <p className="small soft">Prices in USD. Each plan renews automatically. Manage or cancel in your account. Taxes are shown at checkout.</p>
         </> : member && <>
@@ -157,7 +156,7 @@ export function LaunchApp({ page }: { page: Page }) {
           {paid && date && <p>{access?.ends_at ? 'Access ends' : 'Next renewal'} {new Date(date).toLocaleDateString(undefined, { dateStyle: 'long' })}.</p>}
           {paid && (page !== 'download' ? <a className="btn" href={href('download/')}><span className="btn__face">Get the Windows app</span></a>
             : downloadUrl ? <a className="btn" href={downloadUrl}><span className="btn__face">Download for Windows</span></a>
-            : <p>The Windows installer will appear here when the release is available.</p>)}
+            : <p>Your download link is being prepared. Write to <a href={href('contact/')}>Akyu support</a> and we’ll send it to you right away.</p>)}
           {access && !paid && !returned && <a className="btn" href={href('pricing/')}><span className="btn__face">See plans</span></a>}
           </div>
           <div className="account-actions">{retry}{access?.can_manage && <button disabled={busy} onClick={() => openBilling()} className="text-action">Manage billing</button>}</div>

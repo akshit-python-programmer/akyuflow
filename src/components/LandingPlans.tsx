@@ -1,11 +1,8 @@
 import { GhostSprite } from '../ghost/GhostSprite'
 import { siteHref } from '../lib/audience'
-import { shipDateLabel } from '../lib/format'
 import { track } from '../lib/track'
 import { Plans } from '../launch/Plans'
-import { downloadUrl } from '../launch/config'
 import { site } from '../site.config'
-import { WaitlistForm } from './WaitlistForm'
 import './LandingPlans.css'
 
 /** Everything Akyu Pro includes. Each line is in the app today. */
@@ -70,13 +67,6 @@ export function LandingPlans() {
           </div>
         </div>
 
-        {!downloadUrl && (
-          <div className="launch-waitlist pricing__waitlist" data-reveal>
-            <h3>Windows launch: {shipDateLabel()}</h3>
-            <p className="small soft">Not ready to pick a plan? Get one email when Akyu is ready to install.</p>
-            <WaitlistForm placement="landing" />
-          </div>
-        )}
       </div>
     </section>
   )

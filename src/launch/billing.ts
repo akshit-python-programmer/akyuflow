@@ -44,7 +44,7 @@ export async function billingLink(user: Member, plan?: PlanKey): Promise<string>
   const url = new URL(answer.url)
   if (url.protocol !== 'https:' || !url.hostname.endsWith('.dodopayments.com') ||
       (plan && (answer.website_checkout !== true || (answer.mode !== 'live_mode' && !import.meta.env.DEV)))) {
-    throw new Error('Checkout is not open yet. Please check back soon.')
+    throw new Error('Checkout could not open. Please try again in a moment.')
   }
   return url.href
 }

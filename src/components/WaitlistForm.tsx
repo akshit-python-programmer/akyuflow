@@ -53,7 +53,7 @@ export function WaitlistForm({ placement }: { placement: string }) {
   if (status === 'done') {
     return (
       <div id="waitlist" role="status">
-        <p className="waitlist__done">Successfully submitted. You're on the waitlist; we'll email you when Akyu ships.</p>
+        <p className="waitlist__done">Successfully submitted. You're on the waitlist; we'll keep you posted on new Akyu releases.</p>
         {joined && (
           <div className="plandemo__chips" role="group" aria-label="What would you hand to Akyu first?">
             <span className="small soft">{answer ? 'Thanks, that helps.' : 'What would you hand to Akyu first?'}</span>
