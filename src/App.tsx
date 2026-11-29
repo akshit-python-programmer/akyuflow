@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Companion } from './components/Companion'
 import { DaySlips } from './components/DaySlips'
 import { Faq } from './components/Faq'
-import { Familiar } from './components/Familiar'
+// import { Familiar } from './components/Familiar'
 import { FinalCta } from './components/FinalCta'
 import { Footer } from './components/Footer'
 import { FounderNote } from './components/FounderNote'
@@ -68,7 +68,7 @@ export function App() {
       <Header />
       <main id="main">
         <Hero />
-        <Familiar />
+        {/* <Familiar /> */}
         <MeetAkyu />
         <TalkSection />
         <DaySlips />
