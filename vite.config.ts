@@ -1,6 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+// Canonical links, og:url and structured data read %VITE_SITE_URL%. A build without
+// it (by hand, or a CI run that forgets it) would point them all at "/", which
+// search engines treat as broken, so fall back to the live address.
+const env = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env
+if (!env.VITE_SITE_URL?.trim()) env.VITE_SITE_URL = 'https://akyu.life'
+
 // base: './' keeps every asset URL relative, so the built site works unchanged at
 // https://<user>.github.io/<repo>/, at a user/org root site, or on a custom domain.
 export default defineConfig({
