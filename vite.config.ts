@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { contentSecurityPolicy } from './csp.ts'
 
 // Canonical links, og:url and structured data read %VITE_SITE_URL%. A build without
 // it (by hand, or a CI run that forgets it) would point them all at "/", which
@@ -11,7 +12,7 @@ if (!env.VITE_SITE_URL?.trim()) env.VITE_SITE_URL = 'https://akyu.life'
 // https://<user>.github.io/<repo>/, at a user/org root site, or on a custom domain.
 export default defineConfig({
   base: './',
-  plugins: [react()],
+  plugins: [react(), contentSecurityPolicy()],
   build: {
     // The one big chunk is three.js for the 3D ghost. It is loaded on demand,
     // after the page is already usable, so its size is expected.
