@@ -69,3 +69,18 @@
 
 .launch-waitlist { max-width: 35rem; margin-top: 2.25rem; }
 .launch-waitlist h3 { margin-bottom: .75rem; }
+
+/* Personal messages from Akyu (Inbox.tsx), above the plan. */
+.inbox { display: grid; gap: 1rem; margin: 1.5rem 0 0; }
+.inbox-note { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--lilac); background: var(--paper); padding: 1rem clamp(1.1rem, 3vw, 1.6rem) 1.1rem; }
+.inbox-note.warning, .inbox-note.billing { box-shadow: 4px 4px 0 #f5c35b; }
+.inbox-note.success { box-shadow: 4px 4px 0 var(--mint); }
+.inbox-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.inbox-kind { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); display: inline-flex; align-items: center; gap: .5rem; }
+.inbox-new { background: var(--ink); color: var(--mint); padding: .05em .5em; font-size: .72rem; letter-spacing: .08em; }
+.inbox-close { border: 0; background: none; font-size: 1.5rem; line-height: 1; padding: .1rem .4rem; color: var(--ink-soft); cursor: pointer; }
+.inbox-close:hover { background: var(--mint-wash); color: var(--ink); }
+.inbox-note h2 { font-size: 1.35rem; margin: .35rem 0 .4rem; letter-spacing: -.02em; }
+.inbox-note p { color: var(--ink-soft); white-space: pre-wrap; margin: 0; }
+.inbox-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .8rem; font-size: var(--step--1); color: var(--ink-soft); }
+.inbox-foot time { margin-left: auto; }

@@ -7,7 +7,7 @@ import './WritingSection.css'
 /**
  * "Writes with you": Fix my message and asking about a selection, both drawn.
  *
- * Fix my message (Ctrl+Shift+M): select your words in any app, Akyu rewrites
+ * Fix my message (Ctrl+Shift+;): select your words in any app, Akyu rewrites
  * them, and Insert pastes back into the same box. Ask about a selection
  * (Ctrl+Shift+F10): highlight anything, then ask. Neither reads the screen:
  * only the selected text is used, when you press the shortcut.
@@ -71,7 +71,7 @@ function FixMessage({ beat, round }: { beat: number; round: number }) {
           </span>
           <span className="write__caret" />
         </p>
-        <Keys keys={['Ctrl', 'Shift', 'M']} shown={beat === KEYS} />
+        <Keys keys={['Ctrl', 'Shift', ';']} shown={beat === KEYS} />
       </div>
 
       <div className="write__card" data-shown={card ? '' : undefined}>
@@ -151,7 +151,7 @@ export function WritingSection() {
           </p>
           <h2>Stuck on a message? Fix it right where you’re typing.</h2>
           <p className="lede">
-            Select your words in any app and press <kbd className="key">Ctrl+Shift+M</kbd>. Akyu tidies them in a
+            Select your words in any app and press <kbd className="key">Ctrl+Shift+;</kbd>. Akyu tidies them in a
             second, and Insert puts them back where they were.
           </p>
           <ul className="ticks">
@@ -173,7 +173,7 @@ export function WritingSection() {
         <div className="write__stage" id="write-demo" tabIndex={-1} ref={frame} data-reveal>
           <figure
             role="img"
-            aria-label={`Animated illustration. In a team chat, someone types “${DRAFT}”, selects it and presses Ctrl+Shift+M. Akyu suggests “${POLISHED}”, then the Shorter style gives “${SHORTER}”, and Insert pastes it back into the message box.`}
+            aria-label={`Animated illustration. In a team chat, someone types “${DRAFT}”, selects it and presses Ctrl+Shift+;. Akyu suggests “${POLISHED}”, then the Shorter style gives “${SHORTER}”, and Insert pastes it back into the message box.`}
           >
             <FixMessage beat={fix.beat} round={fix.round} />
           </figure>

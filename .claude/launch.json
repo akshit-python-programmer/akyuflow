@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--", "--port", "5173", "--strictPort"],
       "port": 5173
+    },
+    {
+      "name": "akyu-admin-demo",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../akyu-admin/web", "run", "demo"],
+      "port": 5174
     }
   ]
 }

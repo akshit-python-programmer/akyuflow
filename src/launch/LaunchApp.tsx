@@ -6,6 +6,7 @@ import { googleSession, type GoogleSession, type Member } from './auth'
 import { billingLink, entitlement, type Entitlement } from './billing'
 import { downloadUrl, plans, type PlanKey } from './config'
 import { Plans } from './Plans'
+import { Inbox } from './Inbox'
 import './launch.css'
 
 export type Page = 'login' | 'account' | 'pricing' | 'download' | 'return'
@@ -145,6 +146,7 @@ export function LaunchApp({ page }: { page: Page }) {
         </> : member && <>
           <h1>{page === 'download' ? 'Akyu for Windows.' : returned && !paid ? 'Checking your purchase.' : 'Your Akyu account.'}</h1>
           <p className="member-email">Signed in as <strong>{member.email || 'a Google user'}</strong></p>
+          {page === 'account' && <Inbox member={member} />}
           <div className="account-status" aria-live="polite"><h2 className="pixel">{!access ? 'Checking your plan…' : paid ? 'Your plan is active' : returned ? 'Waiting for confirmation' : 'No active plan'}</h2>
           <p>{paid ? 'Open Akyu on Windows and sign in with this same Google account.' : returned ? 'Payment confirmation can take a moment. You can check again here or return to your account later.' : access ? 'Choose a plan to use Akyu on your desktop.' : 'Connecting to Akyu billing.'}</p>
           {paid && date && <p>{access?.ends_at ? 'Access ends' : 'Next renewal'} {new Date(date).toLocaleDateString(undefined, { dateStyle: 'long' })}.</p>}
