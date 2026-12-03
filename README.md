@@ -11,7 +11,7 @@ The Windows launch site uses React and Vite. Each route has an HTML entry, so di
 | `/pricing/` | Akyu Pro at USD 9 monthly or USD 69 yearly. |
 | `/account/` | Verified plan, renewal or access end date, and billing portal. |
 | `/checkout/return/` | Rechecks the signed-in account while the signed Dodo event is processed. |
-| `/download/` | Windows installer for an account with active access. |
+| `/download/` | Microsoft Store link for an account with active access (Actions variable `VITE_WINDOWS_DOWNLOAD_URL`). |
 | `/about/`, `/contact/`, `/privacy/`, `/terms/` | Product information, support, privacy and subscription terms. |
 
 ## Run locally

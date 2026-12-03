@@ -151,7 +151,7 @@ export function LaunchApp({ page }: { page: Page }) {
           <p>{paid ? 'Open Akyu on Windows and sign in with this same Google account.' : returned ? 'Payment confirmation can take a moment. You can check again here or return to your account later.' : access ? 'Choose a plan to use Akyu on your desktop.' : 'Connecting to Akyu billing.'}</p>
           {paid && date && <p>{access?.ends_at ? 'Access ends' : 'Next renewal'} {new Date(date).toLocaleDateString(undefined, { dateStyle: 'long' })}.</p>}
           {paid && (page !== 'download' ? <a className="btn" href={href('download/')}><span className="btn__face">Get the Windows app</span></a>
-            : downloadUrl ? <a className="btn" href={downloadUrl}><span className="btn__face">Download for Windows</span></a>
+            : downloadUrl ? <a className="btn" href={downloadUrl}><span className="btn__face">Get it from Microsoft Store</span></a>
             : <p>Your download link is being prepared. Write to <a href={href('contact/')}>Akyu support</a> and we’ll send it to you right away.</p>)}
           {access && !paid && !returned && <a className="btn" href={href('pricing/')}><span className="btn__face">See plans</span></a>}
           </div>

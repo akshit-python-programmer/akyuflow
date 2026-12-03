@@ -79,8 +79,8 @@ export function Faq() {
       q: 'How do I get Akyu on my PC?',
       a: (
         <p>
-          Sign in with Google, choose a plan and download the Windows installer from your account. Use the same Google
-          account in the app.
+          Sign in with Google, choose a plan, then install Akyu from the Microsoft Store using the link in your account.
+          Use the same Google account in the app.
         </p>
       ),
     },
