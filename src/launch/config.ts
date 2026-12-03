@@ -23,6 +23,6 @@ export const TRIAL_DAYS = 7
 
 /** Akyu's Microsoft Store listing. `VITE_WINDOWS_DOWNLOAD_URL` (an Actions variable) can point
  * the site somewhere else; anything that is not an https address is ignored. */
-const STORE_LISTING = 'https://apps.microsoft.com/store/detail/9PLHNX3LH8RF?cid=DevShareMCLPCS'
+const STORE_LISTING = 'https://apps.microsoft.com/store/detail/9PLHNX3LH8RF?cid=DevShareMCLPCB'
 const installer = import.meta.env.VITE_WINDOWS_DOWNLOAD_URL?.trim() ?? ''
 export const storeUrl = /^https:\/\//i.test(installer) ? installer : STORE_LISTING
