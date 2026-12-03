@@ -1,6 +1,7 @@
 import { HeroGhost } from '../ghost/HeroGhost'
 import { siteHref } from '../lib/audience'
 import { copy } from '../lib/copy'
+import { track } from '../lib/track'
 import { YEARLY_PER_MONTH } from '../launch/Plans'
 import { PlanLink } from './Cta'
 import { Demo } from './Demo'
@@ -42,12 +43,18 @@ export function Hero() {
             ))}
           </ul>
           <ul className="hero__platforms" aria-label="Platform availability">
-            <li className="hero__platform">
-              <img src={windowsLogo} alt="" />
-              <span>
-                <strong>Windows</strong>
-                <small>Available now</small>
-              </span>
+            <li>
+              <a
+                className="hero__platform hero__platform--buy"
+                href="#plans"
+                onClick={() => track('cta_click', { cta: 'plans', placement: 'hero_windows' })}
+              >
+                <img src={windowsLogo} alt="" />
+                <span>
+                  <strong>Windows</strong>
+                  <small>Available now</small>
+                </span>
+              </a>
             </li>
             <li className="hero__platform hero__platform--later">
               <img src={macOSLogo} alt="" />

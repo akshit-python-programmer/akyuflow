@@ -168,6 +168,19 @@
   margin-top: 1.6rem;
 }
 
+/* The Windows tile is a link to the plans. */
+.hero__platform--buy {
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.hero__platform--buy:hover,
+.hero__platform--buy:focus-visible {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
 .hero__platform--later {
   border-style: dashed;
   box-shadow: none;
