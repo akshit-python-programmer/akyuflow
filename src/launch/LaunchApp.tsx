@@ -1,19 +1,23 @@
+/** The sign-in, account, settings, pricing, download and checkout-return pages. Each is its own
+ * HTML file; `page` (from data-page) says which one this is. */
 import { useEffect, useRef, useState } from 'react'
 import { GhostSprite } from '../ghost/GhostSprite'
 import { SiteLinks } from '../components/SiteLinks'
-import { audienceHref } from '../lib/audience'
+import { siteHref as href, SITE_ROOT as root } from '../lib/audience'
 import { googleSession, type GoogleSession, type Member } from './auth'
-import { billingLink, entitlement, type Entitlement } from './billing'
-import { downloadUrl, plans, type PlanKey } from './config'
+import { ApiError, checkoutLink, entitlement, isPaid, portalLink, type Entitlement } from './billing'
+import { plans, TRIAL_DAYS, type PlanKey } from './config'
 import { Plans } from './Plans'
 import { Inbox } from './Inbox'
+import { PlanCard, StoreButton } from './Account'
+import { Settings } from './Settings'
+import { notice } from './words'
 import './launch.css'
 
-export type Page = 'login' | 'account' | 'pricing' | 'download' | 'return'
-const root = document.getElementById('root')!.dataset.root || '../'
-const href = (path: string) => audienceHref(root + path)
-const selected = plans.find(p => p.key === new URLSearchParams(location.search).get('plan'))
-const nextPage = new URLSearchParams(location.search).get('next') === 'download' ? 'download/' : selected ? 'pricing/?plan=' + selected.key : 'account/'
+export type Page = 'login' | 'account' | 'settings' | 'pricing' | 'download' | 'return'
+const query = new URLSearchParams(location.search)
+const chosen = plans.find(p => p.key === query.get('plan'))?.key
+const nextPage = query.get('next') === 'download' ? 'download/' : chosen ? 'pricing/?plan=' + chosen : 'account/'
 
 function Desk() {
   return <figure className="desk">
@@ -28,9 +32,14 @@ function Desk() {
   </figure>
 }
 
-function notice(error: unknown) {
-  return error instanceof Error && !('code' in error) && error.name === 'Error'
-    ? error.message : 'Connection interrupted. Please try again.'
+/** What to tell the person when something they started did not finish ('' for nothing). */
+function explain(error: unknown): string {
+  const code = (error as { code?: string })?.code
+  if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return ''
+  if (code === 'auth/popup-blocked') return 'Allow pop-ups for this site, then try Google again.'
+  if (code === 'auth/unauthorized-domain') return 'Google sign-in is unavailable on this address. Contact Akyu support.'
+  if (code === 'auth/user-mismatch') return 'Choose the same Google account you are signed in with.'
+  return notice(error)
 }
 
 export function LaunchApp({ page }: { page: Page }) {
@@ -41,11 +50,16 @@ export function LaunchApp({ page }: { page: Page }) {
   const [access, setAccess] = useState<Entitlement>()
   const [refresh, setRefresh] = useState(0)
   const [busy, setBusy] = useState(false)
+  const [leaving, setLeaving] = useState(false) // on the way to Dodo: keep every button off
   const [error, setError] = useState('')
+  const [deleted, setDeleted] = useState(false)
+  // The plan picked on the home page (pricing/?plan=) or on this page before signing in.
+  const [wanted, setWanted] = useState<PlanKey | undefined>(page === 'pricing' ? chosen : undefined)
   const active = useRef<Member | null>(null)
   const lock = useRef(false)
+  const autoCheckout = useRef(false)
   const returned = page === 'return'
-  const paid = access?.plan === 'pro' || access?.plan === 'founding'
+  const paid = isPaid(access)
 
   useEffect(() => {
     let mounted = true
@@ -67,7 +81,7 @@ export function LaunchApp({ page }: { page: Page }) {
   }, [page, authAttempt])
 
   useEffect(() => {
-    if (!member || page === 'login') return
+    if (!member || page === 'login' || deleted) return
     let mounted = true
     let timer: number | undefined
     let tries = 0
@@ -82,91 +96,181 @@ export function LaunchApp({ page }: { page: Page }) {
     }
     void check(member)
     return () => { mounted = false; clearTimeout(timer) }
-  }, [member, refresh, returned, page])
+  }, [member, refresh, returned, page, deleted])
 
   async function act(job: () => Promise<void>) {
     if (lock.current) return
     lock.current = true
     setBusy(true)
     setError('')
-    try { await job() } catch (e) {
-      const code = (e as {code?: string})?.code
-      if (code === 'auth/popup-blocked') setError('Allow pop-ups for this site, then try Google again.')
-      else if (code === 'auth/unauthorized-domain') setError('Google sign-in is unavailable on this address. Contact Akyu support.')
-      else if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') setError(notice(e))
-    } finally { lock.current = false; setBusy(false) }
+    try { await job() } catch (e) { setError(explain(e)) } finally { lock.current = false; setBusy(false) }
   }
 
-  function openBilling(plan?: PlanKey) {
+  /** Opens Dodo's checkout. `trial` is what this page showed; the function refuses if it decided
+   * otherwise, and the page then reads the plan again so its buttons tell the truth. */
+  function checkout(user: Member, plan: PlanKey, trial: boolean) {
+    void act(async () => {
+      try {
+        const url = await checkoutLink(user, plan, trial)
+        if (active.current?.uid !== user.uid) return
+        setLeaving(true)
+        window.location.assign(url)
+      } catch (e) {
+        if (e instanceof ApiError && e.code === 'already_paid') { window.location.replace(href('account/')); return }
+        if (e instanceof ApiError && e.code === 'trial_changed') {
+          setRefresh(n => n + 1)
+          throw new Error(trial
+            ? 'This Google account has already had a free trial or a plan, so the plans below start today. Choose one to continue.'
+            : 'This account can start with the free trial after all. Choose a plan again to begin it.')
+        }
+        throw e
+      }
+    })
+  }
+
+  function choose(plan: PlanKey) {
     if (!member) {
-      window.location.assign(href('login/' + (plan ? '?plan=' + plan : '')))
+      // The Google pop-up has to open straight from the click; checkout follows once the plan is read.
+      setWanted(plan)
+      autoCheckout.current = false
+      void act(async () => { await session!.signIn() })
       return
     }
+    if (access) checkout(member, plan, access.trial_available)
+  }
+
+  // Pricing, signed in, with a plan already picked: go straight to Dodo when that starts the
+  // free trial the page offered. A checkout that charges today always waits for a click.
+  useEffect(() => {
+    if (page !== 'pricing' || !member || !access || busy || autoCheckout.current) return
+    if (isPaid(access)) { window.location.replace(href('account/')); return }
+    if (!wanted) return
+    autoCheckout.current = true
+    if (!access.trial_available) return
+    // Without ?plan= in the address, coming back from Dodo with the Back button stays here.
+    const address = new URL(location.href)
+    address.searchParams.delete('plan')
+    history.replaceState(null, '', address)
+    checkout(member, wanted, true)
+  }, [page, member, access, wanted, busy])
+
+  // Back from Dodo, the browser may show this page as it was left: buttons off, "Opening…".
+  useEffect(() => {
+    const back = (event: PageTransitionEvent) => { if (event.persisted) setLeaving(false) }
+    window.addEventListener('pageshow', back)
+    return () => window.removeEventListener('pageshow', back)
+  }, [])
+
+  function manageBilling() {
+    if (!member) return
     void act(async () => {
-      const url = await billingLink(member, plan)
+      const url = await portalLink(member)
       if (active.current?.uid === member.uid) window.location.assign(url)
     })
   }
 
-  const signIn = <button className="btn google" type="button" disabled={!session || busy || authFailed || member === undefined}
+  const off = busy || leaving
+  const signInButton = (label = 'Continue with Google') => <button className="btn google" type="button"
+    disabled={!session || off || authFailed || member === undefined}
     onClick={() => void act(async () => { await session!.signIn() })}>
     <span className="btn__face"><svg className="google-icon" viewBox="0 0 18 18" aria-hidden="true">
         <path fill="#4285F4" d="M17.64 9.205c0-.638-.057-1.252-.164-1.841H9v3.482h4.844a4.14 4.14 0 0 1-1.796 2.716v2.258h2.909c1.702-1.567 2.683-3.875 2.683-6.615Z" />
         <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.957-2.18l-2.91-2.258c-.806.54-1.836.86-3.047.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A9 9 0 0 0 9 18Z" />
         <path fill="#FBBC05" d="M3.964 10.711a5.4 5.4 0 0 1 0-3.422V4.957H.957a9 9 0 0 0 0 8.086l3.007-2.332Z" />
         <path fill="#EA4335" d="M9 3.58c1.322 0 2.508.454 3.44 1.345l2.581-2.58C13.464.89 11.43 0 9 0A9 9 0 0 0 .957 4.957L3.964 7.29C4.672 5.162 6.656 3.58 9 3.58Z" />
-      </svg>{busy ? 'Opening Google…' : 'Continue with Google'}</span>
+      </svg>{busy && !member ? 'Opening Google…' : label}</span>
   </button>
   const retry = <button className="text-action" onClick={() => { setError(''); setRefresh(n => n + 1) }}>Check again</button>
-  const showLogin = page === 'login' || (page !== 'pricing' && !member)
-  const showPricing = page === 'pricing' && !paid
-  const date = access?.ends_at || access?.renews_at
+  // Account, settings and the checkout return need a sign-in; pricing and download do not.
+  const showLogin = !deleted && (page === 'login' || (['account', 'settings', 'return'].includes(page) && !member))
+  const offerTrial = member ? access?.trial_available ?? true : true // signed out: the offer; the function decides
+  const wantedName = plans.find(p => p.key === wanted)?.name.toLowerCase()
+
+  function pricing() {
+    const ineligible = member && access && !paid && !access.trial_available
+    return <>
+      <h1>{offerTrial ? `Try Akyu free for ${TRIAL_DAYS} days.` : 'Pick your plan.'}</h1>
+      <p>{offerTrial
+        ? 'Add a card at checkout: you are only charged when the trial ends. Cancel before then and you pay nothing.'
+        : 'Both plans include the Windows app, focus timer, day planner and Akyu assistant.'}</p>
+      {leaving ? <p className="pricing-note" aria-live="polite">Opening secure checkout…</p>
+        : !member && wanted ? <div className="pricing-note">
+            <p>You chose {wantedName}. Continue with Google to {offerTrial ? 'start your free trial' : 'check out'}.</p>
+            {signInButton()}
+          </div>
+        : ineligible ? <p className="pricing-note">This Google account has already had a free trial or a plan, so checkout starts the plan today.{wantedName ? ` You chose ${wantedName}: confirm below.` : ''}</p>
+        : member && !access ? <p className="pricing-note soft">Checking your account…</p>
+        : null}
+      <Plans choose={choose} busy={off || (member != null && !access) || member === undefined} trial={offerTrial} selected={wanted} />
+      <p className="small soft">{offerTrial
+        ? 'Prices in USD. After the trial the plan renews automatically until you cancel, any time, in your account. One free trial per person. Taxes are shown at checkout.'
+        : 'Prices in USD. Each plan renews automatically. Manage or cancel in your account. Taxes are shown at checkout.'}</p>
+    </>
+  }
+
+  function download() {
+    return <>
+      <h1>Akyu for Windows.</h1>
+      <p>Install Akyu from the Microsoft Store, then sign in inside the app with your Google account.</p>
+      <div className="account-status">
+        <h2 className="pixel">Windows 10 and 11</h2>
+        <p>{member ? <>Sign in to the app as <strong>{member.email || 'this Google account'}</strong> to use your plan.</>
+          : `New here? Akyu Pro is free for ${TRIAL_DAYS} days.`}</p>
+        <StoreButton />
+      </div>
+      {!member && <a className="launch-link" href={href('pricing/')}>See plans and the free trial</a>}
+    </>
+  }
+
+  function account() {
+    if (!member) return null
+    const title = page === 'settings' ? 'Settings.' : returned && !paid ? 'Checking your purchase.' : 'Your Akyu account.'
+    return <>
+      <h1>{title}</h1>
+      <p className="member-email">Signed in as <strong>{member.email || 'a Google user'}</strong></p>
+      {page === 'settings' ? <Settings member={member} session={session!} act={act} busy={off} deleted={() => setDeleted(true)} /> : <>
+        {page === 'account' && <Inbox member={member} />}
+        <PlanCard access={access} returned={returned} />
+        <div className="account-actions">
+          {access?.can_manage && <button disabled={off} onClick={manageBilling} className="text-action">Manage billing</button>}
+          <a className="text-action" href={href('account/settings/')}>Settings</a>
+          {retry}
+        </div>
+      </>}
+    </>
+  }
+
   return <div className="launch">
     <a className="skip" href="#main">Skip to content</a>
     <header className="launch-header"><div className="launch-nav">
       <a className="launch-brand pixel" href={href('')}><GhostSprite unit={2} /> akyu</a>
       <nav aria-label="Main navigation"><a href={href('')}>Meet Akyu</a><a href={href('pricing/')}>Plans</a>
-        {member && <a href={href('account/')}>Account</a>}</nav>
+        {member && <><a href={href('account/')}>Account</a><a href={href('account/settings/')}>Settings</a></>}</nav>
     </div></header>
     <main id="main" className={showLogin ? 'login-layout' : 'account-layout'}>
       {showLogin ? <><Desk /><section className="login-copy">
-        <h1>{page === 'return' ? 'Check your purchase.' : 'Welcome to Akyu.'}</h1>
+        <h1>{returned ? 'Check your purchase.' : 'Welcome to Akyu.'}</h1>
         <p>Sign in with the Google account you’ll use with your little ghost on Windows.</p>
-        {signIn}
+        {signInButton()}
         <p className="legal-line">By continuing, you agree to the <a href={href('terms/')}>terms</a> and acknowledge the <a href={href('privacy/')}>privacy policy</a>.</p>
         <div className="login-divider" /><a className="launch-link" href={href('')}>Meet your desktop ghost <span aria-hidden="true">↗</span></a>
       </section></> : <section className="account-panel">
         <GhostSprite unit={3} anim={paid ? 'celebrateSmall' : 'idle'} then="idle" />
-        {showPricing ? <>
-          <h1>Pick your plan.</h1>
-          <p>Both plans include the Windows app, focus timer, day planner and Akyu assistant.</p>
-          {selected && member && <p className="small">You selected {selected.name.toLowerCase()}. Confirm your choice below to continue to checkout.</p>}
-          <Plans choose={openBilling} busy={busy} />
-          <p className="small soft">Prices in USD. Each plan renews automatically. Manage or cancel in your account. Taxes are shown at checkout.</p>
-        </> : member && <>
-          <h1>{page === 'download' ? 'Akyu for Windows.' : returned && !paid ? 'Checking your purchase.' : 'Your Akyu account.'}</h1>
-          <p className="member-email">Signed in as <strong>{member.email || 'a Google user'}</strong></p>
-          {page === 'account' && <Inbox member={member} />}
-          <div className="account-status" aria-live="polite"><h2 className="pixel">{!access ? 'Checking your plan…' : paid ? 'Your plan is active' : returned ? 'Waiting for confirmation' : 'No active plan'}</h2>
-          <p>{paid ? 'Open Akyu on Windows and sign in with this same Google account.' : returned ? 'Payment confirmation can take a moment. You can check again here or return to your account later.' : access ? 'Choose a plan to use Akyu on your desktop.' : 'Connecting to Akyu billing.'}</p>
-          {paid && date && <p>{access?.ends_at ? 'Access ends' : 'Next renewal'} {new Date(date).toLocaleDateString(undefined, { dateStyle: 'long' })}.</p>}
-          {paid && (page !== 'download' ? <a className="btn" href={href('download/')}><span className="btn__face">Get the Windows app</span></a>
-            : downloadUrl ? <a className="btn" href={downloadUrl}><span className="btn__face">Get it from Microsoft Store</span></a>
-            : <p>Your download link is being prepared. Write to <a href={href('contact/')}>Akyu support</a> and we’ll send it to you right away.</p>)}
-          {access && !paid && !returned && <a className="btn" href={href('pricing/')}><span className="btn__face">See plans</span></a>}
-          </div>
-          <div className="account-actions">{retry}{access?.can_manage && <button disabled={busy} onClick={() => openBilling()} className="text-action">Manage billing</button>}</div>
-        </>}
+        {deleted ? <>
+          <h1>Your account is deleted.</h1>
+          <p>Your Akyu data is erased and any subscription is cancelled. Thank you for trying Akyu.</p>
+          <a className="btn" href={href('')}><span className="btn__face">Back to the home page</span></a>
+        </> : page === 'pricing' ? pricing() : page === 'download' ? download() : account()}
       </section>}
       <div className="launch-feedback" aria-live="polite">
         {authFailed && <>Google sign-in could not connect. <button className="text-action" onClick={() => { setAuthFailed(false); setAuthAttempt(n => n + 1) }}>Retry Google sign-in</button></>}
-        {error && <>{error} {member && page === 'pricing' && retry} <a href={href('contact/')}>Contact support</a></>}
+        {error && <>{error} {member && page === 'pricing' && !access && retry} <a href={href('contact/')}>Contact support</a></>}
       </div>
-      {member && page !== 'login' && <button className="text-action sign-out" disabled={busy} onClick={() => void act(async () => {
+      {member && page !== 'login' && !deleted && <button className="text-action sign-out" disabled={off} onClick={() => void act(async () => {
         await session!.signOut()
         window.location.replace(href('login/'))
       })}>Sign out</button>}
-      {!member && !showLogin && <a className="launch-link" href={href('login/')}>Already have Akyu? Sign in</a>}
+      {!member && !showLogin && !deleted && page !== 'download' && <a className="launch-link" href={href('login/')}>Already have Akyu? Sign in</a>}
     </main>
     <footer className="launch-footer"><div><span className="pixel">akyu</span><SiteLinks root={root} /></div></footer>
   </div>

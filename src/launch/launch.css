@@ -49,7 +49,7 @@
 .plan-card h2 { font-size: 1.65rem; }
 .plan-price { margin: .5rem 0; }
 .plan-price strong { font-size: 2.75rem; letter-spacing: -.06em; line-height: 1; }
-.plan-card p:not(.plan-price, .plan-badge) { font-size: var(--step--1); color: var(--ink-soft); min-height: 3rem; }
+.plan-card p:not(.plan-price, .plan-badge, .plan-trial) { font-size: var(--step--1); color: var(--ink-soft); min-height: 3rem; }
 .plan-card .btn { margin-top: 1rem; }
 .sign-out { display: block; margin-top: 1rem; }
 @media(max-width: 48rem) {
@@ -63,7 +63,7 @@
 }
 @media(max-width: 33rem) {
   .plan-grid { grid-template-columns: 1fr; }
-  .plan-card p:not(.plan-price, .plan-badge) { min-height: 0; }
+  .plan-card p:not(.plan-price, .plan-badge, .plan-trial) { min-height: 0; }
   .launch-footer > div { align-items: flex-start; flex-direction: column; }
 }
 
@@ -84,3 +84,33 @@
 .inbox-note p { color: var(--ink-soft); white-space: pre-wrap; margin: 0; }
 .inbox-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .8rem; font-size: var(--step--1); color: var(--ink-soft); }
 .inbox-foot time { margin-left: auto; }
+
+/* The free trial on the plan cards, and the note above them on the pricing page. */
+.plan-trial { font-weight: 700; font-size: var(--step--1); margin-top: .4rem; }
+.plan-card[data-selected] { outline: 3px solid var(--lilac); outline-offset: 4px; }
+.pricing-note { margin-top: 1.1rem; padding: .75rem 1rem; border-left: 3px solid var(--mint-deep); background: var(--mint-wash); }
+.pricing-note .google { margin: .9rem 0 .2rem; }
+.account-status[data-trial] { box-shadow: 4px 4px 0 var(--mint); }
+
+/* Settings (Settings.tsx). */
+.settings-block { border-top: 1px solid var(--line); padding-block: 1.6rem; }
+.settings-block:first-of-type { margin-top: 1.2rem; }
+.settings-block h2 { font-size: 1.65rem; margin-bottom: .6rem; }
+.settings-block > p + p, .settings-block > p + .btn, .settings-block .confirm { margin-top: .8rem; }
+.profile { display: flex; align-items: center; gap: 1rem; margin-bottom: .8rem; }
+.profile-photo { width: 4rem; height: 4rem; border: 2px solid var(--ink); flex-shrink: 0; object-fit: cover; }
+.profile-letter { display: grid; place-items: center; background: var(--mint-wash); font: 1.9rem var(--font-pixel); }
+.profile-name { font-weight: 700; }
+.profile-email { color: var(--ink-soft); }
+.table-scroll { overflow-x: auto; }
+.payments { overflow-wrap: normal; width: 100%; border-collapse: collapse; font-size: var(--step--1); margin-bottom: .8rem; }
+.payments th { text-align: left; font-weight: 700; color: var(--ink-soft); border-bottom: 2px solid var(--ink); padding: .45rem .6rem .45rem 0; }
+.payments td { border-bottom: 1px solid var(--line); padding: .55rem .6rem .55rem 0; white-space: nowrap; }
+.payments .text-action { padding: 0; }
+.payments :is(th, td):last-child { padding-right: 0; text-align: right; }
+.confirm { padding: .9rem 1rem; border-left: 3px solid var(--lilac); background: var(--mist); }
+.confirm-actions { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; margin-top: .8rem; }
+.confirm-label { display: block; margin: 1rem 0 .4rem; font-size: var(--step--1); }
+.danger-zone .field { max-width: 26rem; }
+.danger-zone .btn { margin-top: .9rem; }
+.btn.danger::before { background: var(--blush); }

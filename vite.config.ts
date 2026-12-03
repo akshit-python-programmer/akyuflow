@@ -27,6 +27,7 @@ export default defineConfig({
         login: 'login/index.html',
         pricing: 'pricing/index.html',
         account: 'account/index.html',
+        settings: 'account/settings/index.html',
         return: 'checkout/return/index.html',
         download: 'download/index.html',
         privacy: 'privacy/index.html',

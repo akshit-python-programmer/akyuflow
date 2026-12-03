@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { copy } from '../lib/copy'
 import { siteHref } from '../lib/audience'
 import { YEARLY_PER_MONTH } from '../launch/Plans'
-import { plans } from '../launch/config'
+import { plans, storeUrl, TRIAL_DAYS } from '../launch/config'
 import { site } from '../site.config'
 import './Faq.css'
 
@@ -29,8 +29,9 @@ export function Faq() {
       q: 'Is there a free trial?',
       a: (
         <p>
-          Not right now. The monthly plan is the easiest way to try Akyu: one month at a time, and you can cancel from
-          your account whenever you like.
+          Yes: {TRIAL_DAYS} days of Akyu Pro, free. You add a card at checkout and nothing is charged until the trial
+          ends. Cancel from your account before then and you pay nothing. There is one free trial per person, so an
+          account that has had a trial or a plan before starts paying straight away.
         </p>
       ),
     },
@@ -79,8 +80,11 @@ export function Faq() {
       q: 'How do I get Akyu on my PC?',
       a: (
         <p>
-          Sign in with Google, choose a plan, then install Akyu from the Microsoft Store using the link in your account.
-          Use the same Google account in the app.
+          Get it from the{' '}
+          <a href={storeUrl} target="_blank" rel="noopener">
+            Microsoft Store
+          </a>{' '}
+          and sign in with Google. Start your free trial here or from the app, with the same Google account.
         </p>
       ),
     },

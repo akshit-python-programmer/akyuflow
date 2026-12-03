@@ -2,6 +2,7 @@ import { GhostSprite } from '../ghost/GhostSprite'
 import { siteHref } from '../lib/audience'
 import { track } from '../lib/track'
 import { Plans } from '../launch/Plans'
+import { TRIAL_DAYS } from '../launch/config'
 import { site } from '../site.config'
 import './LandingPlans.css'
 
@@ -29,21 +30,25 @@ export function LandingPlans() {
           </p>
           <h2>One plan. Everything in it.</h2>
           <p className="lede">
-            Akyu Pro is the whole app: the ghost, the planner, voice, nudges, writing help and recaps. Pay monthly, or
-            save with a year.
+            Akyu Pro is the whole app: the ghost, the planner, voice, nudges, writing help and recaps. Try it free for
+            {TRIAL_DAYS} days, then pay monthly, or save with a year.
           </p>
         </header>
 
         <div className="pricing__layout">
           <div className="pricing__plans" data-reveal>
+            {/* Signed in already, the pricing page goes straight on to Dodo's checkout. */}
             <Plans
+              trial
               choose={(plan) => {
                 track('cta_click', { cta: 'plan', placement: 'pricing', plan })
-                window.location.assign(siteHref('login/?plan=' + plan))
+                window.location.assign(siteHref('pricing/?plan=' + plan))
               }}
             />
             <ul className="pricing__assure small">
-              <li>Cancel anytime from your account</li>
+              <li>Card at checkout, nothing charged for {TRIAL_DAYS} days</li>
+              <li>Cancel before the trial ends and pay nothing</li>
+              <li>One free trial per person. Cancel anytime from your account</li>
               <li>Secure checkout by {site.legal.paymentProvider}</li>
               <li>Prices in USD, taxes shown at checkout</li>
             </ul>

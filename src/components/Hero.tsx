@@ -3,6 +3,7 @@ import { siteHref } from '../lib/audience'
 import { copy } from '../lib/copy'
 import { track } from '../lib/track'
 import { YEARLY_PER_MONTH } from '../launch/Plans'
+import { storeUrl, TRIAL_DAYS } from '../launch/config'
 import { PlanLink } from './Cta'
 import { Demo } from './Demo'
 import { Pronounce } from './Pronounce'
@@ -29,13 +30,13 @@ export function Hero() {
           </h1>
           <p className="hero__sub">{c.hero.sub}</p>
           <div className="hero__actions">
-            <PlanLink placement="hero" />
+            <PlanLink placement="hero" label="Start your free trial" />
             <a className="link" href="#meet">
               See what it does
             </a>
           </div>
           <p className="hero__price small soft">
-            Out now on Windows. From ${YEARLY_PER_MONTH} a month, billed yearly. Cancel anytime.
+            Out now on Windows. {TRIAL_DAYS} days free, then from ${YEARLY_PER_MONTH} a month, billed yearly. Cancel anytime.
           </p>
           <ul className="hero__trust" aria-label="Promises">
             {TRUST.map((line) => (
@@ -46,13 +47,15 @@ export function Hero() {
             <li>
               <a
                 className="hero__platform hero__platform--buy"
-                href="#plans"
-                onClick={() => track('cta_click', { cta: 'plans', placement: 'hero_windows' })}
+                href={storeUrl}
+                target="_blank"
+                rel="noopener"
+                onClick={() => track('cta_click', { cta: 'store', placement: 'hero_windows' })}
               >
                 <img src={windowsLogo} alt="" />
                 <span>
                   <strong>Windows</strong>
-                  <small>Available now</small>
+                  <small>Get it from Microsoft Store<span className="sr-only"> (opens in a new tab)</span></small>
                 </span>
               </a>
             </li>

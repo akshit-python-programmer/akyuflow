@@ -1,5 +1,5 @@
 import { site } from '../site.config'
-import { plans } from '../launch/config'
+import { plans, TRIAL_DAYS } from '../launch/config'
 import { audienceHref } from '../lib/audience'
 
 export function TermsPage() {
@@ -8,10 +8,12 @@ export function TermsPage() {
     <p className="doc__updated small soft">Updated {site.legal.updated}</p>
     <section><h2>Your subscription</h2>
       <p>Akyu is a Windows productivity app made by {site.founder.name}. Akyu Pro costs ${plans[0].amount} each month or ${plans[1].amount} each year, in USD. Both subscriptions include the same features. Dodo Payments shows the final amount, applicable taxes and renewal terms before you pay.</p>
+      <p>New accounts can try Akyu Pro free for {TRIAL_DAYS} days. You add a payment method at checkout, and the first payment is taken when the trial ends. Cancel before then and you are not charged. There is one free trial per person: an account or email that has had a trial or a plan before starts paying at checkout.</p>
       <p>Your plan renews each billing period until you cancel. To review your subscription, update your payment method or cancel, open <a href={audienceHref('../account/')}>your account</a> and select Manage billing. Your account shows your access end date once cancellation takes effect.</p>
     </section>
-    <section><h2>Getting the app</h2><p>Sign in with Google when you subscribe. Once payment is confirmed, use the same account to open Akyu on Windows. The website demos are scripted examples you can try before subscribing.</p></section>
+    <section><h2>Getting the app</h2><p>Sign in with Google when you start your trial or subscribe. Once checkout is confirmed, install Akyu from the Microsoft Store and sign in with the same account. The website demos are scripted examples you can try before subscribing.</p></section>
     <section><h2>Billing questions and refunds</h2><p>For a charge you don’t recognise, a duplicate payment or a refund request, contact Akyu with your receipt reference and checkout email. The terms presented at checkout and your applicable consumer rights govern the request.</p></section>
+    <section><h2>Closing your account</h2><p>You can delete your account in <a href={audienceHref('../account/settings/')}>Settings</a>. Deleting it cancels any subscription first, so nothing more is charged, then erases the account and what Akyu keeps for it online. Payments already made are handled as described above.</p></section>
     <section><h2>Using the assistant</h2><p>Akyu helps you organise tasks and time. Review suggested plans and drafts before using them. Akyu is a productivity tool and does not provide medical care.</p></section>
     <section><h2>Questions</h2><p><a href={audienceHref('../contact/')}>Contact {site.founder.name}</a> for help with these terms, your purchase or your account.</p></section>
   </article>

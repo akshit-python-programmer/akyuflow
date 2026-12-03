@@ -6,6 +6,7 @@ import { Faq } from './components/Faq'
 import { FinalCta } from './components/FinalCta'
 import { Footer } from './components/Footer'
 import { FounderNote } from './components/FounderNote'
+import { FromApp } from './components/FromApp'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
@@ -67,6 +68,7 @@ export function App() {
       </a>
       <Header />
       <main id="main">
+        <FromApp />
         <Hero />
         {/* <Familiar /> */}
         <MeetAkyu />

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { GhostSprite } from '../ghost/GhostSprite'
-import { plans } from '../launch/config'
+import { plans, TRIAL_DAYS } from '../launch/config'
 import './HowItWorks.css'
 
 /** Getting started, in three steps, each with a small drawing. */
@@ -14,7 +14,7 @@ function PlanArt() {
         <span>
           <strong>${yearly?.amount ?? 69}</strong> / year
         </span>
-        <i className="startart__btn">Choose yearly</i>
+        <i className="startart__btn">Start free trial</i>
       </span>
       <span className="startart__google">
         <i>G</i> Continue with Google
@@ -51,13 +51,13 @@ function TimerArt() {
 
 const STEPS: ReadonlyArray<{ title: string; body: string; art: ReactNode }> = [
   {
-    title: 'Choose your plan',
-    body: 'Monthly or yearly. Sign in with Google, and check out securely.',
+    title: 'Start your free trial',
+    body: `Monthly or yearly. Sign in with Google and add a card: nothing is charged for ${TRIAL_DAYS} days.`,
     art: <PlanArt />,
   },
   {
     title: 'Install it on Windows',
-    body: 'Download Akyu from your account and sign in with the same Google account.',
+    body: 'Get Akyu from the Microsoft Store and sign in with the same Google account.',
     art: <InstallArt />,
   },
   {

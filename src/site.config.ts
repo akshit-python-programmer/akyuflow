@@ -97,7 +97,7 @@ export const site = {
    */
   legal: {
     /** Shown as "Last updated" on both pages. */
-    updated: '27 November 2026',
+    updated: '3 December 2026',
     /** Who takes the payment at checkout. */
     paymentProvider: 'Dodo Payments',
     /** Who delivers the waitlist form to your inbox. */

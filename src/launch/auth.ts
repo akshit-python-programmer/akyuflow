@@ -4,14 +4,17 @@ import { firebaseConfig } from './config'
 export interface Member {
   uid: string
   email: string | null
+  displayName: string | null
+  photoURL: string | null
   getIdToken(forceRefresh?: boolean): Promise<string>
 }
 
 interface AuthSdk {
-  getAuth(app: unknown): unknown
+  getAuth(app: unknown): { currentUser: Member | null }
   GoogleAuthProvider: new () => { setCustomParameters(parameters: Record<string, string>): void }
   onAuthStateChanged(auth: unknown, next: (user: Member | null) => void, error: () => void): () => void
   signInWithPopup(auth: unknown, provider: unknown): Promise<unknown>
+  reauthenticateWithPopup(user: Member, provider: unknown): Promise<unknown>
   signOut(auth: unknown): Promise<void>
 }
 
@@ -28,6 +31,12 @@ async function initialize() {
   return {
     watch: (next: (user: Member | null) => void, error: () => void) => sdk.onAuthStateChanged(auth, next, error),
     signIn: () => sdk.signInWithPopup(auth, provider),
+    /** Asks Google again (a fresh sign-in), before deleting the account. */
+    reauthenticate: () => {
+      const user = auth.currentUser
+      if (!user) throw new Error('Sign in again first.')
+      return sdk.reauthenticateWithPopup(user, provider)
+    },
     signOut: () => sdk.signOut(auth),
   }
 }

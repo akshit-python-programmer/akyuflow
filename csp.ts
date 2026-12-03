@@ -12,13 +12,14 @@ import type { Plugin } from 'vite'
 const SHARED = [
   "default-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
   "font-src 'self' data:",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'self'",
 ]
 const LAUNCH = {
+  // The Google profile photo on the settings page.
+  img: 'https://lh3.googleusercontent.com',
   script: 'https://www.gstatic.com/firebasejs/ https://apis.google.com',
   connect:
     'https://us-central1-akyuflow-3dc04.cloudfunctions.net https://identitytoolkit.googleapis.com ' +
@@ -26,6 +27,7 @@ const LAUNCH = {
   frame: 'https://akyuflow-3dc04.firebaseapp.com https://accounts.google.com https://apis.google.com',
 }
 const PUBLIC = {
+  img: '',
   script: 'https://cloud.umami.is',
   connect: 'https://cloud.umami.is https://gateway.umami.is https://api.web3forms.com',
   frame: "'none'",
@@ -50,10 +52,11 @@ export function contentSecurityPolicy(): Plugin {
     transformIndexHtml: {
       order: 'post',
       async handler(html) {
-        const sources = /<div id="root" data-page="(login|account|pricing|download|return)"/.test(html) ? LAUNCH : PUBLIC
+        const sources = /<div id="root" data-page="(login|account|settings|pricing|download|return)"/.test(html) ? LAUNCH : PUBLIC
         const scripts = ["'self'", ...(await inlineHashes(html)), sources.script].join(' ')
         const policy = [
           ...SHARED,
+          `img-src 'self' data: blob: ${sources.img}`.trim(),
           `script-src ${scripts}`,
           `connect-src 'self' ${sources.connect}`,
           `frame-src ${sources.frame}`,
