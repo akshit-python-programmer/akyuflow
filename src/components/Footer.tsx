@@ -81,6 +81,15 @@ export function Footer() {
                   loading="lazy"
                 />
               </a>
+              <a href="https://startupfa.me/s/akyu" target="_blank" rel="noopener">
+                <img
+                  src="https://startupfa.me/badges/featured-badge-small.webp"
+                  alt="Akyu - Featured on Startup Fame"
+                  width="224"
+                  height="36"
+                  loading="lazy"
+                />
+              </a>
               <a href="https://fazier.com" target="_blank" rel="noopener">
                 <img
                   src="https://fazier.com/api/v1//public/badges/launch_badges.svg"
