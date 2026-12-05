@@ -69,17 +69,38 @@ export function Footer() {
               </>
             )}
           </p>
-          <p>
-            <a href="https://twelve.tools" target="_blank" rel="noopener">
-              <img
-                src="https://twelve.tools/badge1-light.svg"
-                alt="Featured on Twelve Tools"
-                width="148"
-                height="40"
-                loading="lazy"
-              />
-            </a>
-          </p>
+          <div className="footer__featured">
+            <p>Featured on</p>
+            <p className="footer__badges">
+              <a href="https://twelve.tools" target="_blank" rel="noopener">
+                <img
+                  src="https://twelve.tools/badge1-light.svg"
+                  alt="Featured on Twelve Tools"
+                  width="148"
+                  height="40"
+                  loading="lazy"
+                />
+              </a>
+              <a href="https://fazier.com" target="_blank" rel="noopener">
+                <img
+                  src="https://fazier.com/api/v1//public/badges/launch_badges.svg"
+                  alt="Launched on Fazier"
+                  width="148"
+                  height="40"
+                  loading="lazy"
+                />
+              </a>
+            </p>
+            <p>
+              <a href="https://www.toolpilot.ai" target="_blank" rel="noopener">
+                Toolpilot
+              </a>
+              {' · '}
+              <a href="https://dang.ai" target="_blank" rel="noopener">
+                Dang.ai
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

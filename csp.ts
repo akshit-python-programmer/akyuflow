@@ -27,7 +27,8 @@ const LAUNCH = {
   frame: 'https://akyuflow-3dc04.firebaseapp.com https://accounts.google.com https://apis.google.com',
 }
 const PUBLIC = {
-  img: '',
+  // Directory badges in the footer (Twelve Tools, Fazier).
+  img: 'https://twelve.tools https://fazier.com',
   script: 'https://cloud.umami.is',
   connect: 'https://cloud.umami.is https://gateway.umami.is https://api.web3forms.com',
   frame: "'none'",
