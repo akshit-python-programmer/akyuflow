@@ -81,12 +81,12 @@ export function Footer() {
                   loading="lazy"
                 />
               </a>
-              <a href="https://startupfa.me/s/akyu" target="_blank" rel="noopener">
+              <a href="https://startupfa.me/s/akyu?utm_source=akyu.life" target="_blank" rel="noopener">
                 <img
-                  src="https://startupfa.me/badges/featured-badge-small.webp"
+                  src="https://startupfa.me/badges/featured-badge.webp"
                   alt="Akyu - Featured on Startup Fame"
-                  width="224"
-                  height="36"
+                  width="171"
+                  height="54"
                   loading="lazy"
                 />
               </a>
