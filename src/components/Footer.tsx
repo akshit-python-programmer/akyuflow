@@ -69,6 +69,17 @@ export function Footer() {
               </>
             )}
           </p>
+          <p>
+            <a href="https://twelve.tools" target="_blank" rel="noopener">
+              <img
+                src="https://twelve.tools/badge1-light.svg"
+                alt="Featured on Twelve Tools"
+                width="148"
+                height="40"
+                loading="lazy"
+              />
+            </a>
+          </p>
         </div>
       </div>
     </footer>
