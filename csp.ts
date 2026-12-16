@@ -5,8 +5,9 @@ import type { Plugin } from 'vite'
  * so it goes in a <meta> tag, first in <head>.
  *
  * Only what each kind of page uses is allowed. The sign-in and account pages (src/launch) talk to
- * Google sign-in and Akyu's functions and load no analytics; every other page has the analytics
- * script and the contact form, and cannot reach sign-in. Add a new outside address here when the
+ * Google sign-in and Akyu's functions and load no analytics; the web app (src/app) reaches nothing
+ * outside the site; every other page has the analytics script and the contact form, and cannot
+ * reach sign-in. Add a new outside address here when the
  * site starts using one: the browser console names whatever was blocked.
  */
 const SHARED = [
@@ -25,6 +26,13 @@ const LAUNCH = {
     'https://us-central1-akyuflow-3dc04.cloudfunctions.net https://identitytoolkit.googleapis.com ' +
     'https://securetoken.googleapis.com https://www.googleapis.com https://apis.google.com',
   frame: 'https://akyuflow-3dc04.firebaseapp.com https://accounts.google.com https://apis.google.com',
+}
+// Akyu on the web keeps everything in the browser: it loads nothing from elsewhere and sends nothing.
+const APP = {
+  img: '',
+  script: '',
+  connect: '',
+  frame: "'none'",
 }
 const PUBLIC = {
   // Directory badges in the footer (Twelve Tools, Startup Fame, Fazier).
@@ -53,13 +61,15 @@ export function contentSecurityPolicy(): Plugin {
     transformIndexHtml: {
       order: 'post',
       async handler(html) {
-        const sources = /<div id="root" data-page="(login|account|settings|pricing|download|return)"/.test(html) ? LAUNCH : PUBLIC
-        const scripts = ["'self'", ...(await inlineHashes(html)), sources.script].join(' ')
+        const sources = /<div id="root" data-page="app"/.test(html)
+          ? APP
+          : /<div id="root" data-page="(login|account|settings|pricing|download|return)"/.test(html) ? LAUNCH : PUBLIC
+        const scripts = ["'self'", ...(await inlineHashes(html)), sources.script].join(' ').trim()
         const policy = [
           ...SHARED,
           `img-src 'self' data: blob: ${sources.img}`.trim(),
           `script-src ${scripts}`,
-          `connect-src 'self' ${sources.connect}`,
+          `connect-src 'self' ${sources.connect}`.trim(),
           `frame-src ${sources.frame}`,
         ].join('; ')
         // Straight after the charset, which browsers look for in the first 1024 bytes, and before any script.

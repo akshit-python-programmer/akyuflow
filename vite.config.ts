@@ -35,6 +35,8 @@ export default defineConfig({
         about: 'about/index.html',
         contact: 'contact/index.html',
         future: 'future/index.html',
+        // Akyu itself, in the browser: the planner, the ghost and the timer, saved in localStorage.
+        app: 'app/index.html',
       },
     },
   },
