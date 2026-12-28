@@ -11,6 +11,8 @@ export const billingApi = `${functions}/api/billing`
 export const accountApi = `${functions}/api/account`
 /** Personal messages from the admin panel (the `inbox` function in the akyu-admin repository). */
 export const inboxApi = `${functions}/inbox`
+/** Emails someone on a phone the link to open on their PC (`pclink`, also in akyu-admin). */
+export const pcLinkApi = `${functions}/pclink`
 export const plans = [
   { key: 'pro_monthly', name: 'Monthly', amount: 9, period: 'month' },
   { key: 'pro_yearly', name: 'Yearly', amount: 69, period: 'year' },

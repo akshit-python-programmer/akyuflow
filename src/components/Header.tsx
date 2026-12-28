@@ -1,6 +1,7 @@
 import { GhostSprite } from '../ghost/GhostSprite'
 import { siteHref } from '../lib/audience'
-import { PlanLink, LoginLink } from './Cta'
+import { onPhone } from '../lib/device'
+import { LoginLink, PcLinkJump, PlanLink } from './Cta'
 import './Header.css'
 
 export function Header() {
@@ -22,7 +23,7 @@ export function Header() {
         </nav>
         <nav className="header__nav" aria-label="Get Akyu">
           <LoginLink />
-          <PlanLink placement="header" small label="Get Akyu" />
+          {onPhone ? <PcLinkJump placement="header" /> : <PlanLink placement="header" small label="Get Akyu" />}
         </nav>
       </div>
     </header>

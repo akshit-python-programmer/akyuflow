@@ -185,3 +185,34 @@
   border-style: dashed;
   box-shadow: none;
 }
+
+/* The phone's hero (Hero.tsx): the ghost and the form both fit on the first screen. */
+.hero__phone {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.hero__phone .hero__ghost {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  justify-self: start;
+  gap: 0.25rem 1rem;
+}
+
+.hero__phone .hero__timing {
+  justify-items: start;
+  text-align: left;
+}
+
+.hero__phone .heroghost {
+  --unit: 5px;
+}
+
+.hero__trial {
+  justify-self: start;
+  padding-block: 0.6rem;
+}
+
+.hero__phone .hero__sub {
+  margin-top: 0.75rem;
+}

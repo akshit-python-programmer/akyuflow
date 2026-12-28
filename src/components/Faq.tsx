@@ -3,6 +3,7 @@ import { copy } from '../lib/copy'
 import { siteHref } from '../lib/audience'
 import { YEARLY_PER_MONTH } from '../launch/Plans'
 import { plans, storeUrl, TRIAL_DAYS } from '../launch/config'
+import { onPhone } from '../lib/device'
 import { site } from '../site.config'
 import './Faq.css'
 
@@ -78,7 +79,12 @@ export function Faq() {
     },
     {
       q: 'How do I get Akyu on my PC?',
-      a: (
+      a: onPhone ? (
+        <p>
+          <a href="#pc-link">Email yourself the link</a> and open it on your PC. It takes you to the app and the
+          free trial. Sign in there with Google.
+        </p>
+      ) : (
         <p>
           Get it from the{' '}
           <a href={storeUrl} target="_blank" rel="noopener">

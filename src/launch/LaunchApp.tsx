@@ -2,8 +2,10 @@
  * HTML file; `page` (from data-page) says which one this is. */
 import { useEffect, useRef, useState } from 'react'
 import { GhostSprite } from '../ghost/GhostSprite'
+import { CopyLink } from '../components/CopyLink'
 import { SiteLinks } from '../components/SiteLinks'
 import { siteHref as href, SITE_ROOT as root } from '../lib/audience'
+import { inAppBrowser, onPhone } from '../lib/device'
 import { googleSession, type GoogleSession, type Member } from './auth'
 import { ApiError, checkoutLink, entitlement, isPaid, portalLink, type Entitlement } from './billing'
 import { plans, TRIAL_DAYS, type PlanKey } from './config'
@@ -211,12 +213,13 @@ export function LaunchApp({ page }: { page: Page }) {
   function download() {
     return <>
       <h1>Akyu for Windows.</h1>
-      <p>Install Akyu from the Microsoft Store, then sign in inside the app with your Google account.</p>
+      <p>{onPhone ? 'Open this page on your PC to install Akyu, then sign in inside the app with your Google account.'
+        : 'Install Akyu from the Microsoft Store, then sign in inside the app with your Google account.'}</p>
       <div className="account-status">
         <h2 className="pixel">Windows 10 and 11</h2>
         <p>{member ? <>Sign in to the app as <strong>{member.email || 'this Google account'}</strong> to use your plan.</>
           : `New here? Akyu Pro is free for ${TRIAL_DAYS} days.`}</p>
-        <StoreButton />
+        <StoreButton key={member?.uid ?? ''} placement="download" email={member?.email} />
       </div>
       {!member && <a className="launch-link" href={href('pricing/')}>See plans and the free trial</a>}
     </>
@@ -230,7 +233,7 @@ export function LaunchApp({ page }: { page: Page }) {
       <p className="member-email">Signed in as <strong>{member.email || 'a Google user'}</strong></p>
       {page === 'settings' ? <Settings member={member} session={session!} act={act} busy={off} deleted={() => setDeleted(true)} /> : <>
         {page === 'account' && <Inbox member={member} />}
-        <PlanCard access={access} returned={returned} />
+        <PlanCard access={access} returned={returned} email={member.email} />
         <div className="account-actions">
           {access?.can_manage && <button disabled={off} onClick={manageBilling} className="text-action">Manage billing</button>}
           <a className="text-action" href={href('account/settings/')}>Settings</a>
@@ -247,6 +250,10 @@ export function LaunchApp({ page }: { page: Page }) {
       <nav aria-label="Main navigation"><a href={href('')}>Meet Akyu</a><a href={href('pricing/')}>Plans</a>
         {member && <><a href={href('account/')}>Account</a><a href={href('account/settings/')}>Settings</a></>}</nav>
     </div></header>
+    {inAppBrowser && !member && (showLogin || page === 'pricing') && <aside className="open-outside" aria-label="Before you sign in">
+      <p><strong>Open this page in your normal browser to sign in.</strong> Google may block sign-in inside this app. Use the app’s menu to open it in Chrome or Safari, or copy the link.</p>
+      <CopyLink url={location.href} />
+    </aside>}
     <main id="main" className={showLogin ? 'login-layout' : 'account-layout'}>
       {showLogin ? <><Desk /><section className="login-copy">
         <h1>{returned ? 'Check your purchase.' : 'Welcome to Akyu.'}</h1>

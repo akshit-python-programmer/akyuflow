@@ -30,7 +30,7 @@ export function LandingPlans() {
           </p>
           <h2>One plan. Everything in it.</h2>
           <p className="lede">
-            Akyu Pro is the whole app: the ghost, the planner, voice, nudges, writing help and recaps. Try it free for
+            Akyu Pro is the whole app: the ghost, the planner, voice, nudges, writing help and recaps. Try it free for{' '}
             {TRIAL_DAYS} days, then pay monthly, or save with a year.
           </p>
         </header>

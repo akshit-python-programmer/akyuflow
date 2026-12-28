@@ -1,0 +1,81 @@
+.pclink {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 28rem;
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+.pclink__label {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pclink .btn {
+  width: 100%;
+  margin-top: 0;
+}
+
+.pclink__problem {
+  display: grid;
+  gap: 0.25rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.pclink__problem:empty {
+  display: none;
+}
+
+.pclink__news {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  font-size: var(--step--1);
+}
+
+.pclink__news input {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.pclink__quiet {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.pclink__trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.pclink--sent {
+  gap: 0.35rem;
+  padding: 1rem 1.1rem 0.4rem;
+  border-left: 4px solid var(--mint-deep);
+  background: var(--mint-wash);
+  overflow-wrap: anywhere;
+}
+
+.account-status .pclink {
+  margin-top: 1rem;
+}

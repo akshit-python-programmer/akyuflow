@@ -6,7 +6,7 @@ import type { Plugin } from 'vite'
  *
  * Only what each kind of page uses is allowed. The sign-in and account pages (src/launch) talk to
  * Google sign-in and Akyu's functions and load no analytics; every other page has the analytics
- * script and the contact form, and cannot reach sign-in. Add a new outside address here when the
+ * script, the contact form and the "email me the link" form, and cannot reach sign-in. Add a new outside address here when the
  * site starts using one: the browser console names whatever was blocked.
  */
 const SHARED = [
@@ -30,7 +30,8 @@ const PUBLIC = {
   // Directory badges in the footer (Twelve Tools, Startup Fame, Fazier).
   img: 'https://twelve.tools https://startupfa.me https://fazier.com',
   script: 'https://cloud.umami.is',
-  connect: 'https://cloud.umami.is https://gateway.umami.is https://api.web3forms.com',
+  connect: 'https://cloud.umami.is https://gateway.umami.is https://api.web3forms.com ' +
+    'https://us-central1-akyuflow-3dc04.cloudfunctions.net/pclink',
   frame: "'none'",
 }
 

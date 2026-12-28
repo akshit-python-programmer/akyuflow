@@ -53,7 +53,7 @@
 .plan-card .btn { margin-top: 1rem; }
 .sign-out { display: block; margin-top: 1rem; }
 @media(max-width: 48rem) {
-  .login-layout { grid-template-columns: 1fr; gap: 1.6rem; max-width: 29rem; }
+  .login-layout { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; max-width: 29rem; }
   .desk { aspect-ratio: auto; padding: 1rem 2rem; }
   .desk-view { aspect-ratio: 2.8; min-height: 6.4rem; }
   .desk-status { padding-block: .1rem; }
@@ -114,3 +114,6 @@
 .danger-zone .field { max-width: 26rem; }
 .danger-zone .btn { margin-top: .9rem; }
 .btn.danger::before { background: var(--blush); }
+
+/* Inside Instagram, TikTok or Facebook: Google sign-in needs a normal browser. */
+.open-outside { width: min(100% - 2 * var(--gutter), 49rem); margin: 1rem auto 0; padding: .85rem 1rem .3rem; border-left: 4px solid var(--peach); background: var(--mist); font-size: var(--step--1); overflow-wrap: anywhere; }

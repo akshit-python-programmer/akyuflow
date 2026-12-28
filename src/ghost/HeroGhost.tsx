@@ -1,4 +1,5 @@
 import { Component, Suspense, lazy, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { onPhone } from '../lib/device'
 import { ghostLook, setOnStage, useVisit } from '../lib/visit'
 import { ANIMATIONS, type AnimationName } from './anims'
 import { GhostSprite, useGhostPose } from './GhostSprite'
@@ -85,9 +86,9 @@ export function HeroGhost() {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } })
       .connection
-    // The 3D ghost costs about 250 kB of three.js. Skip it for anyone saving data or on a slow link.
+    // The 3D ghost costs about 250 kB of three.js. Skip it on phones and for anyone saving data or on a slow link.
     const frugal = connection?.saveData || /(^|-)2g$|^3g$/.test(connection?.effectiveType ?? '')
-    if (calm || frugal || !webglAvailable()) return
+    if (onPhone || calm || frugal || !webglAvailable()) return
     const timer = window.setTimeout(() => setUse3d(true), 300)
     return () => window.clearTimeout(timer)
   }, [])

@@ -1,6 +1,8 @@
 /** The plan card on the account page and after checkout: what the plan is, what happens next,
  * and when money moves. Every sentence comes from the function's answer (billing.ts). */
+import { PcLinkForm } from '../components/PcLinkForm'
 import { siteHref } from '../lib/audience'
+import { onPhone } from '../lib/device'
 import type { Entitlement } from './billing'
 import { storeUrl } from './config'
 import { days, daysLeft, longDate, planName, planPrice } from './words'
@@ -80,13 +82,15 @@ export function planStatus(access: Entitlement, returned: boolean): Status {
   }
 }
 
-export function StoreButton() {
+/** The way to the app: the Microsoft Store on a computer, a link by email on a phone. */
+export function StoreButton({ placement, email }: { placement: string; email?: string | null }) {
+  if (onPhone) return <PcLinkForm placement={placement} email={email ?? undefined} />
   return <a className="btn" href={storeUrl} target="_blank" rel="noopener">
     <span className="btn__face">Get it from Microsoft Store <span aria-hidden="true">&nbsp;↗</span></span>
   </a>
 }
 
-export function PlanCard({ access, returned }: { access?: Entitlement; returned: boolean }) {
+export function PlanCard({ access, returned, email }: { access?: Entitlement; returned: boolean; email?: string | null }) {
   if (!access) {
     return <div className="account-status" aria-live="polite">
       <h2 className="pixel">Checking your plan…</h2><p>Connecting to Akyu billing.</p>
@@ -98,7 +102,7 @@ export function PlanCard({ access, returned }: { access?: Entitlement; returned:
     {status.lines.map(line => <p key={line}>{line}</p>)}
     {status.next === 'app' && <>
       <p>Open Akyu on Windows and sign in with this same Google account.</p>
-      <StoreButton />
+      <StoreButton placement={returned ? 'checkout_return' : 'account'} email={email} />
     </>}
     {status.next === 'trial' && <a className="btn" href={siteHref('pricing/')}><span className="btn__face">Start your free trial</span></a>}
     {status.next === 'plans' && <a className="btn" href={siteHref('pricing/')}><span className="btn__face">See plans</span></a>}
