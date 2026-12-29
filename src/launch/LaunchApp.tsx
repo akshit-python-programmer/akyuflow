@@ -8,7 +8,7 @@ import { siteHref as href, SITE_ROOT as root } from '../lib/audience'
 import { inAppBrowser, onPhone } from '../lib/device'
 import { googleSession, type GoogleSession, type Member } from './auth'
 import { ApiError, checkoutLink, entitlement, isPaid, portalLink, type Entitlement } from './billing'
-import { plans, TRIAL_DAYS, type PlanKey } from './config'
+import { billingApi, plans, TRIAL_DAYS, type PlanKey } from './config'
 import { Plans } from './Plans'
 import { Inbox } from './Inbox'
 import { PlanCard, StoreButton } from './Account'
@@ -19,6 +19,8 @@ import './launch.css'
 export type Page = 'login' | 'account' | 'settings' | 'pricing' | 'download' | 'return'
 const query = new URLSearchParams(location.search)
 const chosen = plans.find(p => p.key === query.get('plan'))?.key
+// Dodo adds ?status= to the address it sends the buyer back to.
+const paymentFailed = ['failed', 'cancelled'].includes(query.get('status') ?? '')
 const nextPage = query.get('next') === 'download' ? 'download/' : chosen ? 'pricing/?plan=' + chosen : 'account/'
 
 function Desk() {
@@ -93,7 +95,8 @@ export function LaunchApp({ page }: { page: Page }) {
         if (!mounted) return
         setAccess(state)
         setError('')
-        if (returned && state.plan === 'free' && ++tries < 12) timer = window.setTimeout(() => void check(user), 5000)
+        // Quickly at first (the confirmation is usually seconds away), then every 5 seconds.
+        if (returned && state.plan === 'free' && ++tries < 14) timer = window.setTimeout(() => void check(user), tries < 5 ? 2000 : 5000)
       } catch (e) { if (mounted) setError(notice(e)) }
     }
     void check(member)
@@ -140,6 +143,11 @@ export function LaunchApp({ page }: { page: Page }) {
     }
     if (access) checkout(member, plan, access.trial_available)
   }
+
+  // The checkout function sleeps when unused: wake it while a visitor reads the prices.
+  useEffect(() => {
+    if (page === 'pricing') fetch(`${billingApi}/entitlement/`, { mode: 'no-cors' }).catch(() => {})
+  }, [page])
 
   // Pricing, signed in, with a plan already picked: go straight to Dodo when that starts the
   // free trial the page offered. A checkout that charges today always waits for a click.
@@ -195,6 +203,7 @@ export function LaunchApp({ page }: { page: Page }) {
       <p>{offerTrial
         ? 'Add a card at checkout: you are only charged when the trial ends. Cancel before then and you pay nothing.'
         : 'Both plans include the Windows app, focus timer, day planner and Akyu assistant.'}</p>
+      {onPhone && <p className="small soft">Akyu runs on Windows PCs. You can start here and install it on your PC later.</p>}
       {leaving ? <p className="pricing-note" aria-live="polite">Opening secure checkout…</p>
         : !member && wanted ? <div className="pricing-note">
             <p>You chose {wantedName}. Continue with Google to {offerTrial ? 'start your free trial' : 'check out'}.</p>
@@ -227,13 +236,18 @@ export function LaunchApp({ page }: { page: Page }) {
 
   function account() {
     if (!member) return null
-    const title = page === 'settings' ? 'Settings.' : returned && !paid ? 'Checking your purchase.' : 'Your Akyu account.'
+    const failed = returned && paymentFailed && access != null && !paid
+    const title = page === 'settings' ? 'Settings.' : failed ? 'Payment didn’t go through.'
+      : returned ? (paid ? 'You’re in!' : 'Checking your purchase.') : 'Your Akyu account.'
     return <>
       <h1>{title}</h1>
       <p className="member-email">Signed in as <strong>{member.email || 'a Google user'}</strong></p>
       {page === 'settings' ? <Settings member={member} session={session!} act={act} busy={off} deleted={() => setDeleted(true)} /> : <>
         {page === 'account' && <Inbox member={member} />}
-        <PlanCard access={access} returned={returned} email={member.email} />
+        {failed ? <div className="account-status">
+          <p>You have not been charged. Try again, or use another card.</p>
+          <a className="btn" href={href('pricing/')}><span className="btn__face">Try again</span></a>
+        </div> : <PlanCard access={access} returned={returned} email={member.email} />}
         <div className="account-actions">
           {access?.can_manage && <button disabled={off} onClick={manageBilling} className="text-action">Manage billing</button>}
           <a className="text-action" href={href('account/settings/')}>Settings</a>
@@ -262,7 +276,7 @@ export function LaunchApp({ page }: { page: Page }) {
         <p className="legal-line">By continuing, you agree to the <a href={href('terms/')}>terms</a> and acknowledge the <a href={href('privacy/')}>privacy policy</a>.</p>
         <div className="login-divider" /><a className="launch-link" href={href('')}>Meet your desktop ghost <span aria-hidden="true">↗</span></a>
       </section></> : <section className="account-panel">
-        <GhostSprite unit={3} anim={paid ? 'celebrateSmall' : 'idle'} then="idle" />
+        <GhostSprite unit={3} anim={paid ? (returned ? 'celebrateBig' : 'celebrateSmall') : 'idle'} then="idle" />
         {deleted ? <>
           <h1>Your account is deleted.</h1>
           <p>Your Akyu data is erased and any subscription is cancelled. Thank you for trying Akyu.</p>

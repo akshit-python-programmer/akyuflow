@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
-import { PC_PAGE, requestPcLink } from '../lib/pclink'
+import { PC_PAGE, requestPcLink, warmPcLink } from '../lib/pclink'
 import { track } from '../lib/track'
 import { CopyLink } from './CopyLink'
 import './PcLinkForm.css'
@@ -16,6 +16,7 @@ export function PcLinkForm({ placement, id, email: known = '' }: { placement: st
   const [trap, setTrap] = useState('')
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'invalid' | 'failed'>('idle')
   const [problem, setProblem] = useState('')
+  const [saved, setSaved] = useState(false)
   const [sentTo, setSentTo] = useState('')
 
   async function onSubmit(event: FormEvent) {
@@ -35,9 +36,10 @@ export function PcLinkForm({ placement, id, email: known = '' }: { placement: st
       setStatus('sent')
       track('pc_link_sent', { placement, news })
     } else {
-      setProblem(result.message)
+      setProblem(result.saved ? "Our email is having trouble. We saved your address and will send the link by hand." : result.message)
+      setSaved(result.saved === true)
       setStatus('failed')
-      track('pc_link_failed', { placement })
+      track('pc_link_failed', { placement, saved: result.saved === true })
     }
   }
 
@@ -56,6 +58,7 @@ export function PcLinkForm({ placement, id, email: known = '' }: { placement: st
   }
 
   const wrong = status === 'invalid' || status === 'failed'
+  const mailSelf = `mailto:${encodeURIComponent(email.trim()).replace('%40', '@')}?subject=${encodeURIComponent('Akyu: open on my PC')}&body=${encodeURIComponent(PC_PAGE)}`
   return (
     <form className="pclink" id={id} onSubmit={(event) => void onSubmit(event)} noValidate>
       <label className="pclink__label" htmlFor={field}>
@@ -73,6 +76,7 @@ export function PcLinkForm({ placement, id, email: known = '' }: { placement: st
         spellCheck={false}
         placeholder="you@example.com"
         value={email}
+        onFocus={warmPcLink}
         onChange={(e) => {
           setEmail(e.target.value)
           if (wrong) setStatus('idle')
@@ -86,7 +90,13 @@ export function PcLinkForm({ placement, id, email: known = '' }: { placement: st
       <div className="pclink__problem" id={`${field}-problem`} role="alert">
         {wrong && <p>{problem}</p>}
         {status === 'failed' && (
-          <CopyLink url={PC_PAGE} onCopy={() => track('pc_link_copied', { placement })} />
+          <>
+            <CopyLink url={PC_PAGE} onCopy={() => track('pc_link_copied', { placement })} />
+            {/* Their own mail app: works even when every service of ours is down. */}
+            <a className="pclink__quiet" href={mailSelf} onClick={() => track('pc_link_self', { placement, saved })}>
+              Or email it to yourself
+            </a>
+          </>
         )}
       </div>
       <label className="pclink__news">

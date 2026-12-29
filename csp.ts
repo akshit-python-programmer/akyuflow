@@ -23,7 +23,8 @@ const LAUNCH = {
   script: 'https://www.gstatic.com/firebasejs/ https://apis.google.com',
   connect:
     'https://us-central1-akyuflow-3dc04.cloudfunctions.net https://identitytoolkit.googleapis.com ' +
-    'https://securetoken.googleapis.com https://www.googleapis.com https://apis.google.com',
+    'https://securetoken.googleapis.com https://www.googleapis.com https://apis.google.com ' +
+    'https://api.web3forms.com',
   frame: 'https://akyuflow-3dc04.firebaseapp.com https://accounts.google.com https://apis.google.com',
 }
 const PUBLIC = {
