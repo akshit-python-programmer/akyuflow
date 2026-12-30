@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { GhostSprite } from '../ghost/GhostSprite'
 import { CopyLink } from '../components/CopyLink'
+import { CurrencySwitch } from '../components/CurrencySwitch'
 import { SiteLinks } from '../components/SiteLinks'
 import { siteHref as href, SITE_ROOT as root } from '../lib/audience'
+import { useCurrency } from '../lib/currency'
 import { inAppBrowser, onPhone } from '../lib/device'
 import { googleSession, type GoogleSession, type Member } from './auth'
 import { ApiError, checkoutLink, entitlement, isPaid, portalLink, type Entitlement } from './billing'
@@ -63,6 +65,7 @@ export function LaunchApp({ page }: { page: Page }) {
   const active = useRef<Member | null>(null)
   const lock = useRef(false)
   const autoCheckout = useRef(false)
+  const currency = useCurrency()
   const returned = page === 'return'
   const paid = isPaid(access)
 
@@ -113,11 +116,12 @@ export function LaunchApp({ page }: { page: Page }) {
   }
 
   /** Opens Dodo's checkout. `trial` is what this page showed; the function refuses if it decided
-   * otherwise, and the page then reads the plan again so its buttons tell the truth. */
+   * otherwise, and the page then reads the plan again so its buttons tell the truth. The currency
+   * on the page goes along too, so a price in rupees never opens a checkout in dollars. */
   function checkout(user: Member, plan: PlanKey, trial: boolean) {
     void act(async () => {
       try {
-        const url = await checkoutLink(user, plan, trial)
+        const url = await checkoutLink(user, plan, trial, currency)
         if (active.current?.uid !== user.uid) return
         setLeaving(true)
         window.location.assign(url)
@@ -214,10 +218,11 @@ export function LaunchApp({ page }: { page: Page }) {
         : member && !access ? <p className="pricing-note soft">Checking your account…</p>
         : null}
       <Plans choose={choose} busy={off || (member != null && !access) || member === undefined} trial={offerTrial} selected={wanted} />
+      <CurrencySwitch />
       {offerTrial && <TrialSteps />}
       <p className="small soft">{offerTrial
-        ? 'Prices in USD. After the trial the plan renews automatically until you cancel, any time, in your account. One free trial per person. Taxes are shown at checkout.'
-        : 'Prices in USD. Each plan renews automatically. Manage or cancel in your account. Taxes are shown at checkout.'}</p>
+        ? 'After the trial the plan renews automatically until you cancel, any time, in your account. One free trial per person. Any tax is added at checkout.'
+        : 'Each plan renews automatically. Manage or cancel in your account. Any tax is added at checkout.'}</p>
     </>
   }
 

@@ -1,13 +1,16 @@
 import { site } from '../site.config'
 import { plans, TRIAL_DAYS } from '../launch/config'
 import { audienceHref } from '../lib/audience'
+import { price } from '../lib/currency'
+
+const [monthly, yearly] = plans
 
 export function TermsPage() {
   return <article className="doc">
     <p className="doc__kicker pixel">Terms</p><h1>Using Akyu.</h1>
     <p className="doc__updated small soft">Updated {site.legal.updated}</p>
     <section><h2>Your subscription</h2>
-      <p>Akyu is a Windows productivity app made by {site.founder.name}. Akyu Pro costs ${plans[0].amount} each month or ${plans[1].amount} each year, in USD. Both subscriptions include the same features. Dodo Payments shows the final amount, applicable taxes and renewal terms before you pay.</p>
+      <p>Akyu is a Windows productivity app made by {site.founder.name}. Akyu Pro costs {price(monthly.amount.USD, 'USD')} each month or {price(yearly.amount.USD, 'USD')} each year, in US dollars. With a billing address in India it costs {price(monthly.amount.INR, 'INR')} each month or {price(yearly.amount.INR, 'INR')} each year, in Indian rupees. Both subscriptions include the same features. Dodo Payments shows the final amount, applicable taxes and renewal terms before you pay.</p>
       <p>New accounts can try Akyu Pro free for {TRIAL_DAYS} days. You add a payment method at checkout, and the first payment is taken when the trial ends. Cancel before then and you are not charged. There is one free trial per person: an account or email that has had a trial or a plan before starts paying at checkout.</p>
       <p>Your plan renews each billing period until you cancel. To review your subscription, update your payment method or cancel, open <a href={audienceHref('../account/')}>your account</a> and select Manage billing. Your account shows your access end date once cancellation takes effect.</p>
     </section>

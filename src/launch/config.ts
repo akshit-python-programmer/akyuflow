@@ -13,9 +13,12 @@ export const accountApi = `${functions}/api/account`
 export const inboxApi = `${functions}/inbox`
 /** Emails someone on a phone the link to open on their PC (`pclink`, also in akyu-admin). */
 export const pcLinkApi = `${functions}/pclink`
+/** What each plan costs, before tax. India pays the rupee price. Keep in step with PRICES_USD and
+ * PRICES_INR in the app repository's functions/akyu_ai/config.py and with the prices in Dodo:
+ * checkout refuses to open when they differ. */
 export const plans = [
-  { key: 'pro_monthly', name: 'Monthly', amount: 9, period: 'month' },
-  { key: 'pro_yearly', name: 'Yearly', amount: 69, period: 'year' },
+  { key: 'pro_monthly', name: 'Monthly', amount: { USD: 9, INR: 199 }, period: 'month' },
+  { key: 'pro_yearly', name: 'Yearly', amount: { USD: 69, INR: 1499 }, period: 'year' },
 ] as const
 export type PlanKey = (typeof plans)[number]['key']
 

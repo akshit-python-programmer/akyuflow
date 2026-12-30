@@ -1,0 +1,21 @@
+.currency {
+  margin-bottom: 1rem;
+  color: var(--ink-soft);
+}
+
+.currency__switch {
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.currency__switch:hover {
+  background: var(--mint-wash);
+}

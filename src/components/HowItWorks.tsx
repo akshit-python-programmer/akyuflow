@@ -1,18 +1,19 @@
 import type { ReactNode } from 'react'
 import { GhostSprite } from '../ghost/GhostSprite'
 import { plans, TRIAL_DAYS } from '../launch/config'
+import { price, useCurrency } from '../lib/currency'
 import './HowItWorks.css'
 
 /** Getting started, in three steps, each with a small drawing. */
 
 function PlanArt() {
-  const yearly = plans.find((p) => p.period === 'year')
+  const currency = useCurrency()
   return (
     <div className="startart startart--plan">
       <span className="startart__card">
         <b className="pixel">Yearly</b>
         <span>
-          <strong>${yearly?.amount ?? 69}</strong> / year
+          <strong>{price(plans[1].amount[currency], currency)}</strong> / year
         </span>
         <i className="startart__btn">Start free trial</i>
       </span>

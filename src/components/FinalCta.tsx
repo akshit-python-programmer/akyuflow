@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { GhostSprite } from '../ghost/GhostSprite'
 import { useInView } from '../lib/inview'
+import { useCurrency } from '../lib/currency'
 import { onPhone } from '../lib/device'
-import { YEARLY_PER_MONTH } from '../launch/Plans'
+import { yearly } from '../launch/Plans'
 import { TRIAL_DAYS } from '../launch/config'
 import { PcLinkJump, TrialLink } from './Cta'
 import './FinalCta.css'
@@ -11,6 +12,7 @@ import './FinalCta.css'
 export function FinalCta() {
   const [ref, live] = useInView<HTMLDivElement>(0.4)
   const [cheers, setCheers] = useState(0)
+  const currency = useCurrency()
 
   return (
     <section className="finalcta" id="start" data-recap="the end">
@@ -26,7 +28,7 @@ export function FinalCta() {
         <div className="finalcta__copy">
           <h2>Give your day a little ghost.</h2>
           <p>
-            {TRIAL_DAYS} days free, then from ${YEARLY_PER_MONTH} a month, billed yearly. Cancel anytime.
+            {TRIAL_DAYS} days free, then from {yearly(currency).perMonth} a month, billed yearly. Cancel anytime.
           </p>
         </div>
         {onPhone ? <PcLinkJump placement="final" className="btn finalcta__btn" /> : <TrialLink

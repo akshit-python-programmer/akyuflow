@@ -2,6 +2,7 @@
  * The function checks the Firebase ID token on every call and only ever answers about this
  * account. A checkout return only triggers a fresh read: nothing on this side grants access. */
 import type { Member } from './auth'
+import type { Currency } from '../lib/currency'
 import { accountApi, billingApi, type PlanKey } from './config'
 
 export interface Entitlement {
@@ -16,6 +17,7 @@ export interface Entitlement {
   in_trial: boolean
   trial_ends_at: string | null
   plan_key: 'pro_monthly' | 'pro_yearly' | 'founding' | null
+  price: string | null // "₹199" or "$9": this subscription's own price
   price_usd: number | null
   per: 'month' | 'year' | null
 }
@@ -74,6 +76,7 @@ export async function entitlement(user: Member): Promise<Entitlement> {
     in_trial: result.in_trial === true,
     trial_ends_at: typeof result.trial_ends_at === 'string' ? result.trial_ends_at : null,
     plan_key: result.plan_key ?? null,
+    price: typeof result.price === 'string' ? result.price : null,
     price_usd: typeof result.price_usd === 'number' ? result.price_usd : null,
     per: result.per === 'month' || result.per === 'year' ? result.per : null,
   }
@@ -90,9 +93,12 @@ function dodoLink(value: unknown): string {
 
 /** A Dodo checkout for this account. `trial` is what the page offered: the function refuses
  * (ApiError `trial_changed`) when it decides otherwise, so the page never leads to a charge it
- * did not show. */
-export async function checkoutLink(user: Member, plan: PlanKey, trial: boolean): Promise<string> {
-  const answer = await request(user, `${billingApi}/checkout/`, { plan, trial, source: 'website' })
+ * did not show. `currency` is what the page showed: rupees open the checkout for a buyer in India,
+ * once the function has checked that Dodo has the rupee price. */
+export async function checkoutLink(user: Member, plan: PlanKey, trial: boolean, currency: Currency): Promise<string> {
+  const answer = await request(user, `${billingApi}/checkout/`, {
+    plan, trial, source: 'website', ...(currency === 'INR' ? { country: 'IN' } : {}),
+  })
   const url = dodoLink(answer.url)
   if (answer.website_checkout !== true || (answer.mode !== 'live_mode' && !import.meta.env.DEV)) {
     throw new Error('Checkout could not open. Please try again in a moment.')

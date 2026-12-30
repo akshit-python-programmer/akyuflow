@@ -4,6 +4,7 @@ import { track } from '../lib/track'
 import { Plans } from '../launch/Plans'
 import { TrialSteps } from '../launch/TrialSteps'
 import { site } from '../site.config'
+import { CurrencySwitch } from './CurrencySwitch'
 import './LandingPlans.css'
 
 /** Everything Akyu Pro includes. Each line is in the app today. */
@@ -40,9 +41,10 @@ export function LandingPlans() {
                 window.location.assign(siteHref('pricing/?plan=' + plan))
               }}
             />
+            <CurrencySwitch />
             <TrialSteps />
             <p className="pricing__assure small">
-              One free trial per person. Prices in USD, taxes shown at checkout by {site.legal.paymentProvider}.
+              One free trial per person. Any tax is added at checkout by {site.legal.paymentProvider}.
             </p>
           </div>
 

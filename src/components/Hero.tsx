@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { HeroGhost } from '../ghost/HeroGhost'
 import { copy } from '../lib/copy'
+import { useCurrency } from '../lib/currency'
 import { onPhone } from '../lib/device'
 import { track } from '../lib/track'
-import { YEARLY_PER_MONTH } from '../launch/Plans'
+import { yearly } from '../launch/Plans'
 import { storeUrl, TRIAL_DAYS } from '../launch/config'
 import { site } from '../site.config'
 import { TrialLink } from './Cta'
@@ -40,9 +41,10 @@ function Ghost({ line }: { line?: Line | null }) {
 }
 
 function Price() {
+  const currency = useCurrency()
   return (
     <p className="hero__price small soft">
-      Out now on Windows. {TRIAL_DAYS} days free, then from ${YEARLY_PER_MONTH} a month, billed yearly. Cancel anytime.
+      Out now on Windows. {TRIAL_DAYS} days free, then from {yearly(currency).perMonth} a month, billed yearly. Cancel anytime.
     </p>
   )
 }

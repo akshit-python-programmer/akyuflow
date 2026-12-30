@@ -30,9 +30,10 @@ export function money(amount: number, currency: string): string {
   }
 }
 
-/** "$9 a month" for the plan in force, or '' when the server did not say. */
+/** "$9 a month" or "₹199 a month" for the plan in force, or '' when the server did not say. */
 export function planPrice(access: Entitlement): string {
-  return access.price_usd != null && access.per ? `$${access.price_usd} a ${access.per}` : ''
+  const cost = access.price ?? (access.price_usd != null ? `$${access.price_usd}` : '')
+  return cost && access.per ? `${cost} a ${access.per}` : ''
 }
 
 export function planName(access: Entitlement): string {

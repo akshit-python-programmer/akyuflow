@@ -9,7 +9,7 @@ The Windows launch site uses React and Vite. Each route has an HTML entry, so di
 | `/login/` | Google sign-in. Returning members go to their account. |
 | `/landing/` | Redirects to `/`, keeping any `?for=` and `#section`, so old links still work. |
 | `/future/` | What's next: features that are planned but not in the app yet (Mac, help with what's on screen, focus sounds). Move a feature from here to the Features page when it ships. |
-| `/pricing/` | Akyu Pro at USD 9 monthly or USD 69 yearly, with a 7-day free trial for accounts that never had one. `?plan=` (from the home page) goes straight to Dodo's checkout once signed in, but only when that checkout starts the free trial; a checkout that charges today always waits for a click. |
+| `/pricing/` | Akyu Pro at USD 9 monthly or USD 69 yearly (INR 199 or INR 1,499 in India), with a 7-day free trial for accounts that never had one. `?plan=` (from the home page) goes straight to Dodo's checkout once signed in, but only when that checkout starts the free trial; a checkout that charges today always waits for a click. |
 | `/account/` | The plan: trial days left and the first charge date, renewal or access end date, payment problems, and the billing portal. |
 | `/account/settings/` | Google profile, billing history with invoice PDFs, sign out everywhere, and delete the account. |
 | `/checkout/return/` | Rechecks the signed-in account while the signed Dodo event is processed. |
@@ -30,7 +30,7 @@ The site loads the pinned Firebase App and Auth browser modules from Google's CD
 
 ## Billing and delivery
 
-The API is the existing `api` Cloud Function in the Akyu application repository. Deploy the matching function changes alongside this website. The Firebase ID token identifies the buyer. A server-created Dodo checkout session carries that UID. The server checks Dodo's recurring amount, currency and interval before creating a session. Subscription access comes from the signed webhook and is shared with the desktop app. Query strings and return URLs cannot grant access.
+The API is the existing `api` Cloud Function in the Akyu application repository. Deploy the matching function changes alongside this website. The Firebase ID token identifies the buyer. A server-created Dodo checkout session carries that UID. The server checks Dodo's recurring amount, currency and interval before creating a session, and the rupee price too when the page showed rupees. Subscription access comes from the signed webhook and is shared with the desktop app. Query strings and return URLs cannot grant access.
 
 1. In Dodo, configure one USD 9 monthly recurring product and one USD 69 yearly recurring product in the intended mode. Check the renewal schedule and checkout display. The old annual test product was configured for USD 79. Use the correct product ID before testing. Existing founding members retain access.
 2. Set `DODO_ENVIRONMENT` to `test_mode` or `live_mode` in the corresponding Firebase Functions environment. Set `DODO_PRODUCT_PRO_MONTHLY` and `DODO_PRODUCT_PRO_YEARLY`. Live mode has no test-product fallback. Keep test transactions in a test project when rehearsing the production cutover. Adjust the public Firebase client configuration and function endpoint when building for that test project.
@@ -40,5 +40,13 @@ The API is the existing `api` Cloud Function in the Akyu application repository.
 6. In Dodo, retire the original deposit and lifetime links before opening sales. The website no longer distributes them. Archiving the provider products is a separate merchant action.
 7. In Dodo's dashboard, turn on Prevent Trial Misuse for the subscription products. The trial length is set by the function on each checkout session (never on the product), so the products themselves stay at no trial.
 8. Rehearse sign-in, both plans with and without the trial, cancelling during the trial, a delayed webhook, cancellation, account switching, and installing Windows using the same account. Check the account portal, support form and delivery link. Publish through the existing GitHub Pages workflow once the release is ready.
+
+### Prices in India
+
+India pays INR 199 a month or INR 1,499 a year, before tax. The page shows rupees when the computer's time zone is India's (`src/lib/currency.ts`), and the switch under the plans changes it. Dodo charges by the billing country, so its checkout has the final say. The amounts are kept in three places that must agree: `src/launch/config.ts` here, `PRICES_INR` in the app repository's `functions/akyu_ai/config.py`, and Dodo.
+
+Both live Dodo products have had the India prices since 30 December 2026 (localized prices by country; the USD prices are unchanged). Dodo adds 18% GST on top: INR 234.82 a month, INR 1,768.82 a year. UPI and cards are both offered with the free trial.
+
+The billing function that goes with them was deployed the same day: it waits three days for a rupee renewal, because Indian banks take 48 to 51 hours, and sets the limit that Indian banks show at INR 2,000 instead of Dodo's INR 15,000 (`MANDATE_LIMIT_INR`). Still to release: the admin panel, which counts rupees apart from dollars, and the Windows app.
 
 The website bundle contains only public Firebase identifiers and the download URL. Keep Dodo secrets, service account keys and the desktop OAuth client secret out of this repository.

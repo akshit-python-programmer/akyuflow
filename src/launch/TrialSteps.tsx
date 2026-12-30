@@ -1,3 +1,4 @@
+import { price, useCurrency } from '../lib/currency'
 import { plans, TRIAL_DAYS } from './config'
 
 /**
@@ -6,12 +7,13 @@ import { plans, TRIAL_DAYS } from './config'
  * 7-day trial is the day it starts, so there is no "we'll remind you" here.
  */
 export function TrialSteps() {
+  const currency = useCurrency()
   const end = new Date()
   end.setDate(end.getDate() + TRIAL_DAYS)
   const date = end.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
   return <ol className="trial-steps" aria-label="If you start your free trial today">
-    <li><strong>Today: $0</strong>Everything unlocked. You add a card, and nothing is charged.</li>
+    <li><strong>Today: {price(0, currency)}</strong>Everything unlocked. You add a card, and nothing is charged.</li>
     <li><strong>Any day before {date}</strong>Cancel in your account and pay nothing. Akyu’s settings show the days left.</li>
-    <li><strong>{date}: first payment</strong>{plans.map(p => `$${p.amount} a ${p.period}`).join(' or ')}, plus any tax, if you stay.</li>
+    <li><strong>{date}: first payment</strong>{plans.map(p => `${price(p.amount[currency], currency)} a ${p.period}`).join(' or ')}, plus any tax, if you stay.</li>
   </ol>
 }
