@@ -19,19 +19,22 @@ import { TermsPage } from './TermsPage'
   real file GitHub Pages can serve and a search engine can read the title of.
 */
 
+/** The Features page has its own entry (src/features.tsx): it uses the home page's frame. */
+type PlainSlug = Exclude<PageSlug, 'features'>
+
 const PAGE = {
   privacy: PrivacyPage,
   terms: TermsPage,
   about: AboutPage,
   contact: ContactPage,
   future: FuturePage,
-} satisfies Record<PageSlug, () => JSX.Element>
+} satisfies Record<PlainSlug, () => JSX.Element>
 
 visitorSource()
 initAnalytics()
 
 const root = document.getElementById('root')!
-const slug = (root.dataset.page ?? 'about') as PageSlug
+const slug = (root.dataset.page ?? 'about') as PlainSlug
 const Page = PAGE[slug] ?? AboutPage
 
 createRoot(root).render(

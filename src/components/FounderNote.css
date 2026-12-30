@@ -158,6 +158,13 @@
 }
 
 @media (max-width: 38rem) {
+  /* No room beside the signature: the ghost takes the line above it. */
+  .founder__ghost {
+    position: static;
+    order: -1;
+    justify-self: start;
+  }
+
   .founder__intro {
     grid-template-columns: 1fr;
   }

@@ -20,7 +20,7 @@ import { Glass } from './Glass'
 import { NudgePanel } from './NudgePanel'
 import './Companion.css'
 
-/** What you can ask the ghost for. Each one opens its demo further down and runs it. */
+/** What you can ask the ghost for. Each one opens its demo on the Features page and runs it. */
 const ASKS: ReadonlyArray<{ id: Target; label: string; capability: Capability }> = [
   { id: 'plan', label: 'Plan my day', capability: 'planDay' },
   { id: 'talk', label: 'Move gym to tomorrow', capability: 'planDay' },
@@ -31,6 +31,8 @@ const ASKS: ReadonlyArray<{ id: Target; label: string; capability: Capability }>
 /** How the ghost looks while each section is in the middle of the screen. */
 const SECTION_MOOD: Record<string, AkyuMood> = {
   top: 'focused',
+  does: 'celebrating',
+  features: 'focused',
   adhd: 'focused',
   meet: 'celebrating',
   talk: 'peeking',
@@ -246,7 +248,7 @@ export function Companion() {
                 </button>
               ))}
             </div>
-            <p className="small soft companion__fine">Each one opens a scripted demo on this page.</p>
+            <p className="small soft companion__fine">Each one opens a scripted demo.</p>
             <div className="companion__row companion__row--quiet">
               <span className="small soft">{about}</span>
               {visit.phase === 'break' && (

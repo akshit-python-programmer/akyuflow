@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+
 /**
  * In-page navigation. When someone follows a link to a part of the page, the
  * demos they scroll past on the way should not start playing for them: they
@@ -28,4 +30,22 @@ export function pageNavigationPending(): boolean {
     return false
   }
   return true
+}
+
+/**
+ * A link like /#plans arrives before the page is drawn, so the browser cannot find the
+ * section itself. This goes there once React has drawn it.
+ */
+export function useHashJump() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    const destination = id ? document.getElementById(id) : null
+    if (!destination) return
+    preparePageNavigation(destination)
+    const jump = () => destination.scrollIntoView({ block: 'start', behavior: 'instant' })
+    jump()
+    // Fonts and pictures arriving can push the section down a little: settle once more.
+    const timer = window.setTimeout(jump, 400)
+    return () => window.clearTimeout(timer)
+  }, [])
 }

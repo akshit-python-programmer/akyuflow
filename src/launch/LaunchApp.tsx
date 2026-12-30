@@ -10,6 +10,7 @@ import { googleSession, type GoogleSession, type Member } from './auth'
 import { ApiError, checkoutLink, entitlement, isPaid, portalLink, type Entitlement } from './billing'
 import { billingApi, plans, TRIAL_DAYS, type PlanKey } from './config'
 import { Plans } from './Plans'
+import { TrialSteps } from './TrialSteps'
 import { Inbox } from './Inbox'
 import { PlanCard, StoreButton } from './Account'
 import { Settings } from './Settings'
@@ -213,6 +214,7 @@ export function LaunchApp({ page }: { page: Page }) {
         : member && !access ? <p className="pricing-note soft">Checking your account…</p>
         : null}
       <Plans choose={choose} busy={off || (member != null && !access) || member === undefined} trial={offerTrial} selected={wanted} />
+      {offerTrial && <TrialSteps />}
       <p className="small soft">{offerTrial
         ? 'Prices in USD. After the trial the plan renews automatically until you cancel, any time, in your account. One free trial per person. Taxes are shown at checkout.'
         : 'Prices in USD. Each plan renews automatically. Manage or cancel in your account. Taxes are shown at checkout.'}</p>

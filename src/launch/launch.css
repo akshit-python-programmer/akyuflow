@@ -92,6 +92,15 @@
 .pricing-note .google { margin: .9rem 0 .2rem; }
 .account-status[data-trial] { box-shadow: 4px 4px 0 var(--mint); }
 
+/* The trial in three dates (TrialSteps.tsx): a line with a mint pixel at each one. */
+.trial-steps { display: grid; margin-block: 1.6rem 1.25rem; padding: 0; list-style: none; font-size: var(--step--1); line-height: 1.5; color: var(--ink-soft); }
+.trial-steps li { position: relative; padding: 0 0 1.1rem 1.75rem; }
+.trial-steps li:last-child { padding-bottom: 0; }
+.trial-steps li::before { content: ''; position: absolute; left: 0; top: .35em; width: .75rem; height: .75rem; background: var(--mint); box-shadow: 2px 2px 0 var(--ink); z-index: 1; }
+.trial-steps li:not(:last-child)::after { content: ''; position: absolute; left: .3rem; top: .6em; bottom: -.5em; width: 2px; background: var(--ink); }
+.trial-steps li:last-child::before { background: var(--lilac); }
+.trial-steps strong { display: block; color: var(--ink); font-weight: 700; }
+
 /* Settings (Settings.tsx). */
 .settings-block { border-top: 1px solid var(--line); padding-block: 1.6rem; }
 .settings-block:first-of-type { margin-top: 1.2rem; }

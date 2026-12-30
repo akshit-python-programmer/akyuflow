@@ -1,39 +1,33 @@
 import type { ReactNode } from 'react'
 import { copy } from '../lib/copy'
 import { siteHref } from '../lib/audience'
-import { YEARLY_PER_MONTH } from '../launch/Plans'
-import { plans, storeUrl, TRIAL_DAYS } from '../launch/config'
+import { storeUrl, TRIAL_DAYS } from '../launch/config'
 import { onPhone } from '../lib/device'
 import { site } from '../site.config'
 import './Faq.css'
 
 /**
- * The questions people ask before they pay. Every answer must stay true to the
- * app: keep the privacy ones in step with the Privacy section and page.
+ * The six questions people ask before they pay. Every answer must stay true to the
+ * app: keep the privacy one in step with the Privacy sections and page, and all six in
+ * step with the structured data and the plain copy in index.html.
  */
 export function Faq() {
   const c = copy()
-  const monthly = plans.find((p) => p.period === 'month')
-  const yearly = plans.find((p) => p.period === 'year')
 
   const items: ReadonlyArray<{ q: string; a: ReactNode }> = [
     {
-      q: 'How much is Akyu?',
+      q: 'How does the free trial work?',
       a: (
-        <p>
-          Akyu Pro is ${monthly?.amount} a month, or ${yearly?.amount} a year (that’s ${YEARLY_PER_MONTH} a month).
-          Both plans are the same app with everything in it. <a href="#plans">See plans</a>.
-        </p>
-      ),
-    },
-    {
-      q: 'Is there a free trial?',
-      a: (
-        <p>
-          Yes: {TRIAL_DAYS} days of Akyu Pro, free. You add a card at checkout and nothing is charged until the trial
-          ends. Cancel from your account before then and you pay nothing. There is one free trial per person, so an
-          account that has had a trial or a plan before starts paying straight away.
-        </p>
+        <>
+          <p>
+            You get {TRIAL_DAYS} days of Akyu Pro, free. You add a card at checkout and nothing is charged until the
+            trial ends. Cancel from your account before then and you pay nothing.
+          </p>
+          <p>
+            There is one free trial per person, so an account that has had a trial or a plan before starts paying
+            straight away. Cancel a paid plan and it carries on until the end of the period you paid for.
+          </p>
+        </>
       ),
     },
     {
@@ -41,17 +35,8 @@ export function Faq() {
       a: (
         <p>
           No. It takes no screenshots. It reads text only when you select it and press Fix my message or Ask about
-          this. If you turn on the activity log (it’s off until you do), Akyu notes which app and window title are in
-          front, and keeps that on your PC.
-        </p>
-      ),
-    },
-    {
-      q: 'Will Akyu send emails or messages for me?',
-      a: (
-        <p>
-          Never. Fix my message pastes the new words back into the box you were typing in, and pressing Send is always
-          your click. Changes to your plan wait for you to press Apply.
+          this. During a focus session it checks the title of the window in front. If you turn on the activity log
+          (it’s off until you do), Akyu notes which app and window title are in front, and keeps that on your PC.
         </p>
       ),
     },
@@ -65,15 +50,11 @@ export function Faq() {
       ),
     },
     {
-      q: 'Can I use it on more than one PC?',
-      a: <p>Yes. Sign in with the same Google account on each Windows PC, and your tasks and calendar stay in step.</p>,
-    },
-    {
-      q: 'Is there a Mac version?',
+      q: 'Does it run on a Mac, or on more than one PC?',
       a: (
         <p>
-          It’s planned for {site.macShipDate}. See <a href={siteHref('future/')}>what’s next</a> for what else
-          is on the way.
+          Akyu runs on Windows, and a <a href={siteHref('future/')}>Mac version</a> is planned for {site.macShipDate}.
+          Sign in with the same Google account on each Windows PC, and your tasks and calendar stay in step.
         </p>
       ),
     },
@@ -91,14 +72,6 @@ export function Faq() {
             Microsoft Store
           </a>{' '}
           and sign in with Google. Start your free trial here or from the app, with the same Google account.
-        </p>
-      ),
-    },
-    {
-      q: 'How do I cancel?',
-      a: (
-        <p>
-          Open your account and choose Manage billing. Your access carries on until the end of the period you paid for.
         </p>
       ),
     },

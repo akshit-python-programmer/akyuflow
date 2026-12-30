@@ -1,9 +1,9 @@
 import { isLaunch } from '../components/DemoTag'
+import { FounderNote } from '../components/FounderNote'
 import { GhostSprite } from '../ghost/GhostSprite'
 import { audienceHref } from '../lib/audience'
 import { copy } from '../lib/copy'
 import { site } from '../site.config'
-import { HOME } from './PageShell'
 
 /*
   What Akyu is, who makes it and where it stands. Same rules as the home page:
@@ -87,26 +87,24 @@ export function AboutPage() {
               between classes and assignments. There is no team and no investor behind it: the pixel ghost, the app and
               this site all come from the same desk.
             </p>
-            <p>
-              <a className="link" href={audienceHref(`${HOME}#founder`)}>
-                Read the founder's note
-              </a>
-              {website && (
-                <>
-                  {' · '}
-                  <a className="link" href={website} rel="noopener">
-                    {website.replace(/^https?:\/\//, '')}
-                  </a>
-                </>
-              )}
-            </p>
+            {website && (
+              <p>
+                <a className="link" href={website} rel="noopener">
+                  {website.replace(/^https?:\/\//, '')}
+                </a>
+              </p>
+            )}
           </div>
         </div>
       </section>
 
+      <FounderNote />
+
       <section>
         <h2>Akyu for Windows</h2>
-        <p>Explore the interactive demos, then sign in with Google to see the plans for Windows.</p>
+        <p>
+          Try the demos on the <a href={audienceHref('../features/')}>Features page</a>, or go straight to the plans.
+        </p>
         <div className="doc__actions">
           <a className="btn" href={audienceHref('../pricing/')}><span className="btn__face">See plans</span></a>
           <a className="link" href={audienceHref('../contact/')}>Ask a question</a>

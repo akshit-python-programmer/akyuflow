@@ -127,7 +127,7 @@ export function FuturePage() {
           <p className="doc__kicker pixel">What’s next</p>
           <h1>Coming to Akyu.</h1>
           <p className="future__lede">
-            Everything on the <a href={audienceHref('../')}>main page</a> is in the app today. These are next.
+            Everything on the <a href={audienceHref('../features/')}>Features page</a> is in the app today. These are next.
             When each one lands, it arrives as an update to the app you already have.
           </p>
         </div>

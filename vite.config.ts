@@ -35,6 +35,7 @@ export default defineConfig({
         about: 'about/index.html',
         contact: 'contact/index.html',
         future: 'future/index.html',
+        features: 'features/index.html',
       },
     },
   },

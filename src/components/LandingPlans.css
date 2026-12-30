@@ -23,24 +23,7 @@
 }
 
 .pricing__assure {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
   color: var(--ink-soft);
-}
-
-.pricing__assure li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.pricing__assure li::before {
-  content: '';
-  width: 0.55rem;
-  height: 0.55rem;
-  background: var(--mint);
-  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .pricing__included {

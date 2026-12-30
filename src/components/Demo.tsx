@@ -3,7 +3,6 @@ import { GhostSprite } from '../ghost/GhostSprite'
 import { INK, type Mood } from '../ghost/sprite'
 import { clock } from '../lib/format'
 import { setOnStage } from '../lib/visit'
-import { site } from '../site.config'
 import { Glass } from './Glass'
 import { NudgePanel } from './NudgePanel'
 import { PixelArt } from './PixelArt'
@@ -11,42 +10,15 @@ import { PixelBox } from './PixelBox'
 import './Demo.css'
 
 /**
- * The hero's demo.
- *
- * With site.demoVideo.src set, this is your real screen recording.
- * Until then it is a drawn, looping scene of what the app does today: select an
+ * The drawn demo, at the top of the Features page. (The home page shows the real
+ * recording: DemoVideo.tsx.) A looping scene of what the app does today: select an
  * email, press the shortcut and ask Akyu out loud what to reply; it answers and
  * offers to add the prep to your day, which you Apply. Then a short check-in when
  * you drift. The caption says plainly that it is an illustration.
  */
 export function Demo({ part = 'all' }: { part?: 'all' | 'drift' }) {
   // The 'drift' part is the same drawn scene, played from the video's distraction to the check-in.
-  return site.demoVideo.src && part === 'all' ? <DemoVideo /> : <DemoScene part={part} />
-}
-
-function DemoVideo() {
-  const calm = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, [])
-  return (
-    <figure className="demo">
-      <PixelBox shadow className="demo__frame">
-        <video
-          className="demo__video"
-          src={site.demoVideo.src}
-          poster={site.demoVideo.poster || undefined}
-          controls
-          muted
-          loop
-          playsInline
-          autoPlay={!calm}
-          preload="metadata"
-          aria-label="Demo of Akyu"
-        />
-      </PixelBox>
-      <figcaption className="demo__meta">
-        <p className="small soft">A short look at Akyu.</p>
-      </figcaption>
-    </figure>
-  )
+  return <DemoScene part={part} />
 }
 
 const LOOP_MS = 20_300

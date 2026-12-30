@@ -31,6 +31,16 @@
   max-width: 46rem;
 }
 
+/* The founder's letter lies straight on the page here, without the home page's tinted band. */
+.doc--about > .founder {
+  background: none;
+}
+
+.doc--about > .founder > .wrap {
+  width: 100%;
+  justify-items: start;
+}
+
 .doc__kicker {
   display: inline-block;
   margin-bottom: 1.1rem;

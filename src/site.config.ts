@@ -119,13 +119,14 @@ export const site = {
   } as AnalyticsConfig,
 
   /**
-   * The 20-second demo. Put the file in /public (e.g. public/demo.mp4) and set
-   * src to './demo.mp4'. Until then the hero plays a drawn 20-second
-   * illustration and says so in its caption.
+   * The recording at the top of the home page: 17 seconds of the real app on a whole Windows
+   * desktop at double speed, cut from the owner's recordings of 4 December 2026. What is said in it is listed in
+   * src/components/DemoVideo.tsx. Both files are in /public. With src set to '' the page shows
+   * the drawn scene instead.
    */
   demoVideo: {
-    src: '',
-    poster: '',
+    src: './demo.mp4',
+    poster: './demo-poster.webp',
   },
 }
 

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { siteHref } from './audience'
+import { preparePageNavigation } from './hold'
 import { track } from './track'
 
 /**
@@ -75,14 +77,22 @@ const ANCHOR: Record<Target, string> = {
   fix: 'write-demo',
 }
 
-/** Scrolls to a demo and asks it to open (and, with start, to run). */
+export function isTarget(value: string | null): value is Target {
+  return value !== null && Object.hasOwn(ANCHOR, value)
+}
+
+/** Scrolls to a demo and asks it to open (and, with start, to run). The demos live on the
+ * Features page, so from anywhere else this goes there first. */
 export function requestDemo(target: Target, start: boolean) {
   const el = document.getElementById(ANCHOR[target])
-  if (el) {
-    el.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' })
-    // Keyboard and screen reader users land where the page went.
-    el.focus({ preventScroll: true })
+  if (!el) {
+    window.location.assign(siteHref(`features/?ask=${target}`))
+    return
   }
+  preparePageNavigation(el) // the demos passed on the way stay quiet
+  el.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' })
+  // Keyboard and screen reader users land where the page went.
+  el.focus({ preventScroll: true })
   set({ request: { target, start, n: ++counter } })
 }
 

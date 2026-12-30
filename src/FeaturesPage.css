@@ -1,0 +1,29 @@
+.fhead {
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.fhead__in {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.fhead__copy {
+  display: grid;
+  justify-items: start;
+}
+
+.fhead__kicker {
+  margin-block: 1rem 0.9rem;
+  padding: 0.15rem 0.6rem;
+  background: var(--mint-wash);
+  border-left: 4px solid var(--mint-deep);
+  font-size: 1.25rem;
+}
+
+.fhead__copy .lede {
+  max-width: 46ch;
+}
+
+.fhead__copy .btn {
+  margin-top: 1.75rem;
+}

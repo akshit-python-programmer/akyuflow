@@ -1,14 +1,17 @@
+import '@fontsource-variable/caveat/wght.css'
 import { GhostSprite } from '../ghost/GhostSprite'
+import { siteHref } from '../lib/audience'
 import { site } from '../site.config'
 import portrait from '../../potrait.webp'
 import './FounderNote.css'
 
 /**
- * A handwritten letter from the founder, pinned above the pricing.
+ * A handwritten letter from the founder. The whole letter is on the About page; `short` is the
+ * home page's cut of it, above the pricing, using only sentences from the letter.
  * Written in Akshit's own voice: edit the words freely, they are the founder's,
  * not the product's. Keep anything about refunds in step with the Preorder box.
  */
-export function FounderNote() {
+export function FounderNote({ short = false }: { short?: boolean }) {
   if (!site.founder.show) return null
 
   return (
@@ -21,11 +24,19 @@ export function FounderNote() {
             <div className="founder__intro">
               <div className="founder__intro-copy">
                 <p className="founder__hi">Hey, I'm Akshit Kumar Lall.</p>
-                <p>
-                  I'm a college student, and I'm building Akyu <mark>by hand</mark>. Line by line, late at night,
-                  between classes and assignments. Every pixel of that little ghost, every nudge, every word on this
-                  page is something I sat with until it felt right.
-                </p>
+                {short ? (
+                  <p>
+                    I'm a college student, and I'm building Akyu <mark>by hand</mark>, between classes and
+                    assignments. I know the feeling. You look up and the afternoon is gone. I wanted something that
+                    sits next to you and <u>gently</u> brings you back, <mark>without the guilt</mark>.
+                  </p>
+                ) : (
+                  <p>
+                    I'm a college student, and I'm building Akyu <mark>by hand</mark>. Line by line, late at night,
+                    between classes and assignments. Every pixel of that little ghost, every nudge, every word on
+                    this page is something I sat with until it felt right.
+                  </p>
+                )}
               </div>
               <figure className="founder__portrait">
                 <span className="founder__photo-tape" aria-hidden="true" />
@@ -33,18 +44,30 @@ export function FounderNote() {
                 <figcaption className="hand">A little hello from Akshit</figcaption>
               </figure>
             </div>
-            <p>
-              I'm building it because I know the feeling. You look up and the afternoon is gone. You meant to start, and
-              you didn't, and then you feel bad about it. Again. I wanted something that sits next to you and{' '}
-              <u>gently</u> brings you back, <mark>without the guilt</mark>.
-            </p>
-            <p>Thank you for reading this far. It means more than you know.</p>
+            {!short && (
+              <>
+                <p>
+                  I'm building it because I know the feeling. You look up and the afternoon is gone. You meant to
+                  start, and you didn't, and then you feel bad about it. Again. I wanted something that sits next to
+                  you and <u>gently</u> brings you back, <mark>without the guilt</mark>.
+                </p>
+                <p>Thank you for reading this far. It means more than you know.</p>
+              </>
+            )}
           </blockquote>
           <figcaption className="founder__sign">
             <span className="hand founder__sig">{site.founder.signature}</span>
             <span className="small soft">
               {site.founder.name}, founder of Akyu
-              {site.founder.website && (
+              {short && (
+                <>
+                  {' · '}
+                  <a className="link" href={siteHref('about/#founder')}>
+                    Read the whole letter
+                  </a>
+                </>
+              )}
+              {!short && site.founder.website && (
                 <>
                   {' · '}
                   <a className="link" href={site.founder.website} rel="noopener">

@@ -1,5 +1,5 @@
 .hero {
-  padding-top: clamp(2rem, 5vw, 4.5rem);
+  padding-top: clamp(1.25rem, 3vw, 2rem);
   padding-bottom: calc(var(--section) / 2);
 }
 
@@ -9,125 +9,37 @@
   align-items: center;
 }
 
-@media (min-width: 56rem) {
+@media (min-width: 60rem) {
   .hero__grid {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: clamp(2rem, 5vw, 5rem);
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(2rem, 4vw, 3.25rem);
   }
 }
 
 .hero__sub {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
   font-size: var(--step-1);
   font-weight: 500;
   line-height: 1.4;
 }
 
-.hero__also {
-  margin-top: 0.75rem;
-  color: var(--ink-soft);
-}
-
 .hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.75rem;
-  margin-top: 2.25rem;
+  margin-top: 1.75rem;
 }
 
-.hero__platforms-wrap {
-  margin-top: 1.5rem;
+/* The one button that matters, a size up from the rest. */
+.hero__actions .btn__face {
+  min-height: 3.75rem;
+  padding-inline: 1.7em;
+  font-size: var(--step-1);
 }
 
-.hero__platform-label {
-  margin-bottom: 0.55rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.hero__platforms {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
-
-.hero__platform {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  min-width: 12.5rem;
-  padding: 0.55rem 0.8rem;
-  border: 3px solid var(--ink);
-  background: var(--paper);
-  box-shadow: 3px 3px 0 var(--ink);
-}
-
-.hero__platform img {
-  width: 2rem;
-  height: 2rem;
-  object-fit: contain;
-}
-
-.hero__platform span {
-  display: grid;
-  gap: 0.1rem;
-}
-
-.hero__platform small {
-  color: var(--ink-soft);
-  font-size: var(--step--1);
-}
-
-/* The ghost and the time it is keeping. */
-.hero__ghost {
-  display: grid;
-  justify-items: center;
-  justify-self: center;
-  gap: 1rem;
-}
-
-.hero__timing {
-  display: grid;
-  justify-items: center;
-  gap: 0.15rem;
-  text-align: center;
-}
-
-.hero__clock {
-  font-size: 2.5rem;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.hero__demo {
-  margin-top: clamp(3.5rem, 8vw, 6.5rem);
-}
-
-/* On a phone the ghost sits beside its clock, under the call to action. */
-@media (max-width: 55.99rem) {
-  .hero__ghost {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    justify-self: start;
-    gap: 0.5rem 1.25rem;
-  }
-
-  .hero__timing {
-    justify-items: start;
-    text-align: left;
-  }
-}
-
-.hero__kicker {
-  display: block;
-  width: fit-content;
+.hero__price {
   margin-top: 1rem;
-  margin-bottom: 0.9rem;
-  padding: 0.15rem 0.6rem;
-  background: var(--mint-wash);
-  border-left: 4px solid var(--mint-deep);
-  font-size: 1.25rem;
+}
+
+.hero__store {
+  margin-top: 0.6rem;
 }
 
 /* A highlighter swipe behind the words the page is for. */
@@ -137,71 +49,66 @@
   -webkit-box-decoration-break: clone;
 }
 
-.hero__price {
-  margin-top: 1rem;
+/* ---------- the ghost, standing on top of the recording ---------- */
+
+.hero__stage .hero__ghost {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin-bottom: -0.55rem;
 }
 
-.hero__trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
-  margin-top: 1rem;
-  font-size: var(--step--1);
+.hero__stage .heroghost {
+  --unit: 5px;
+}
+
+/* It stands on the frame, so it needs no floor of its own. */
+.hero__stage .heroghost__shadow {
+  display: none;
+}
+
+.hero__stage .heroghost__stage {
+  height: calc(var(--unit) * 24);
+}
+
+.hero__says {
+  font-size: 1.15rem;
+}
+
+.hero__stage .hero__says {
+  flex: 1;
+  margin-right: -0.75rem;
+  text-align: right;
+  text-wrap: balance;
+}
+
+/* The words from the recording, which are too small to read inside it. */
+.hero__says--you,
+.hero__says--akyu {
   font-weight: 600;
 }
 
-.hero__trust li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
+.hero__says--note {
+  color: var(--ink-soft);
 }
 
-.hero__trust li::before {
-  content: '';
-  width: 0.6rem;
-  height: 0.6rem;
-  background: var(--mint);
-  box-shadow: 2px 2px 0 var(--ink);
-}
+/* ---------- the phone: the ghost and the form both fit on the first screen ---------- */
 
-.hero__copy > .hero__platforms {
-  margin-top: 1.6rem;
-}
-
-/* The Windows tile is a link to the plans. */
-.hero__platform--buy {
-  color: inherit;
-  text-decoration: none;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.hero__platform--buy:hover,
-.hero__platform--buy:focus-visible {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.hero__platform--later {
-  border-style: dashed;
-  box-shadow: none;
-}
-
-/* The phone's hero (Hero.tsx): the ghost and the form both fit on the first screen. */
 .hero__phone {
   display: grid;
   gap: 0.75rem;
 }
 
 .hero__phone .hero__ghost {
+  display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   justify-self: start;
   gap: 0.25rem 1rem;
-}
-
-.hero__phone .hero__timing {
-  justify-items: start;
-  text-align: left;
 }
 
 .hero__phone .heroghost {
@@ -215,4 +122,8 @@
 
 .hero__phone .hero__sub {
   margin-top: 0.75rem;
+}
+
+.hero__demo {
+  margin-top: 1.5rem;
 }

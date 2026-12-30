@@ -4,10 +4,11 @@ The Windows launch site uses React and Vite. Each route has an HTML entry, so di
 
 | Address | Purpose |
 | --- | --- |
-| `/` | The animated marketing page. It shows only what the Windows app does today; each chapter has a drawn, looping illustration. The Windows tile opens the Microsoft Store listing. `/?from=app` (where the app sends a signed-in account with no plan) adds a short welcome line. |
+| `/` | The home page, kept to seven short parts (about 600 words): the headline with a recording of the real app, three things it does, privacy, a short founder's note, the plans, six questions and one last button. The main button goes to `/pricing/`; the Microsoft Store is a small link. On phones the "email me the link" form comes first. `/?from=app` (where the app sends a signed-in account with no plan) adds a short welcome line. |
+| `/features/` | Everything the Windows app does today, one chapter each, with drawn illustrations and scripted demos. Old home page links such as `/#talk` land here (`src/lib/moved.ts`). `?ask=plan` (or `talk`, `fix`, `lost`) runs that demo: the home page's corner ghost uses it. |
 | `/login/` | Google sign-in. Returning members go to their account. |
 | `/landing/` | Redirects to `/`, keeping any `?for=` and `#section`, so old links still work. |
-| `/future/` | What's next: features that are planned but not in the app yet (Mac, help with what's on screen, focus sounds). Move a feature from here to the landing page when it ships. |
+| `/future/` | What's next: features that are planned but not in the app yet (Mac, help with what's on screen, focus sounds). Move a feature from here to the Features page when it ships. |
 | `/pricing/` | Akyu Pro at USD 9 monthly or USD 69 yearly, with a 7-day free trial for accounts that never had one. `?plan=` (from the home page) goes straight to Dodo's checkout once signed in, but only when that checkout starts the free trial; a checkout that charges today always waits for a click. |
 | `/account/` | The plan: trial days left and the first charge date, renewal or access end date, payment problems, and the billing portal. |
 | `/account/settings/` | Google profile, billing history with invoice PDFs, sign out everywhere, and delete the account. |
@@ -18,6 +19,10 @@ The Windows launch site uses React and Vite. Each route has an HTML entry, so di
 ## Run locally
 
 Use Node 24. Run `npm ci`, then `npm run dev`. Run `npm run build` for TypeScript checks and the production build. To exercise an installed build locally, use `npm run preview` and its printed address.
+
+Visits from localhost or a home-network address are not counted in Umami (`src/lib/track.ts`). In the dev server, each event is written to the browser console instead.
+
+The recording on the home page is `public/demo.mp4` (17 seconds, on a loop, muted until someone presses Unmute) with `public/demo-poster.webp` as its picture before it plays. The words shown beside it, and when, are in `src/components/DemoVideo.tsx`. Replace all three together, or set `demoVideo.src` to `''` in `src/site.config.ts` to show the drawn scene instead.
 
 ## Google sign-in
 

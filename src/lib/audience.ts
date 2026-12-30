@@ -83,3 +83,9 @@ export const SITE_ROOT = document.getElementById('root')?.dataset.root || '../'
 export function siteHref(path: string): string {
   return audienceHref(SITE_ROOT + path)
 }
+
+/** A part of the home page. On the home page itself it stays a plain '#plans', so an address with
+ * extra tags (?utm_source=...) does not reload. */
+export function homeHref(hash: string): string {
+  return SITE_ROOT === './' ? hash : siteHref(hash)
+}

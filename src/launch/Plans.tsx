@@ -30,7 +30,7 @@ export function Plans({ choose, busy, trial, selected }: {
         : 'Month to month. Cancel anytime.'}</p>
       {trial && <p className="plan-trial">{TRIAL_DAYS} days free, then ${plan.amount} a {plan.period}</p>}
       <button type="button" className="btn" disabled={busy} onClick={() => choose(plan.key)}>
-        <span className="btn__face">{trial ? `Start ${TRIAL_DAYS}-day free trial` : `Choose ${plan.name.toLowerCase()}`}</span>
+        <span className="btn__face">{trial ? 'Start free trial' : `Choose ${plan.name.toLowerCase()}`}</span>
       </button>
     </article>
   })}</div>

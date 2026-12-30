@@ -2,7 +2,7 @@ import { GhostSprite } from '../ghost/GhostSprite'
 import { siteHref } from '../lib/audience'
 import { track } from '../lib/track'
 import { Plans } from '../launch/Plans'
-import { TRIAL_DAYS } from '../launch/config'
+import { TrialSteps } from '../launch/TrialSteps'
 import { site } from '../site.config'
 import './LandingPlans.css'
 
@@ -24,14 +24,9 @@ export function LandingPlans() {
     <section id="plans" className="section pricing" data-recap="Plans">
       <div className="wrap">
         <header className="sechead sechead--center" data-reveal>
-          <p className="kicker pixel">
-            <b>11</b>
-            <span>Pricing</span>
-          </p>
           <h2>One plan. Everything in it.</h2>
           <p className="lede">
-            Akyu Pro is the whole app: the ghost, the planner, voice, nudges, writing help and recaps. Try it free for{' '}
-            {TRIAL_DAYS} days, then pay monthly, or save with a year.
+            Pick a plan, sign in with Google, install Akyu on your PC. That’s the whole setup.
           </p>
         </header>
 
@@ -45,13 +40,10 @@ export function LandingPlans() {
                 window.location.assign(siteHref('pricing/?plan=' + plan))
               }}
             />
-            <ul className="pricing__assure small">
-              <li>Card at checkout, nothing charged for {TRIAL_DAYS} days</li>
-              <li>Cancel before the trial ends and pay nothing</li>
-              <li>One free trial per person. Cancel anytime from your account</li>
-              <li>Secure checkout by {site.legal.paymentProvider}</li>
-              <li>Prices in USD, taxes shown at checkout</li>
-            </ul>
+            <TrialSteps />
+            <p className="pricing__assure small">
+              One free trial per person. Prices in USD, taxes shown at checkout by {site.legal.paymentProvider}.
+            </p>
           </div>
 
           <div className="pricing__included card card--lilac" data-reveal>
@@ -64,10 +56,6 @@ export function LandingPlans() {
                 <li key={line}>{line}</li>
               ))}
             </ul>
-            <p className="small soft">
-              Questions first? <a href={siteHref('contact/')}>Write to {site.founder.name.split(' ')[0]}</a>. A
-              real person reads every message.
-            </p>
           </div>
         </div>
 

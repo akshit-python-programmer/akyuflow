@@ -1,0 +1,50 @@
+.things__grid {
+  display: grid;
+  gap: 2.75rem 2.25rem;
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+@media (min-width: 52rem) {
+  .things__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.things__grid h3 {
+  margin-top: 1.5rem;
+}
+
+.things__grid li > p {
+  margin-top: 0.5rem;
+}
+
+.things__art {
+  aspect-ratio: 4 / 3;
+}
+
+.things__grid li:nth-child(2) .things__art {
+  --shade: var(--lilac);
+}
+
+.things__grid li:nth-child(3) .things__art {
+  --shade: var(--peach);
+}
+
+.things__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The ghost floats over the timer card, as it does over your windows. */
+.things__timer {
+  position: absolute;
+  right: 6%;
+  bottom: 7%;
+  width: 26%;
+  height: auto;
+}
+
+.things__more {
+  margin-top: 2.25rem;
+}

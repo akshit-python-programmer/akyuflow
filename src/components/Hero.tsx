@@ -1,39 +1,59 @@
+import { useState } from 'react'
 import { HeroGhost } from '../ghost/HeroGhost'
-import { siteHref } from '../lib/audience'
 import { copy } from '../lib/copy'
 import { onPhone } from '../lib/device'
 import { track } from '../lib/track'
 import { YEARLY_PER_MONTH } from '../launch/Plans'
 import { storeUrl, TRIAL_DAYS } from '../launch/config'
-import { PlanLink } from './Cta'
+import { site } from '../site.config'
+import { TrialLink } from './Cta'
 import { Demo } from './Demo'
+import { DemoVideo, Spoken, type Line } from './DemoVideo'
 import { PcLinkForm } from './PcLinkForm'
-import { Pronounce } from './Pronounce'
-import windowsLogo from '../../windows.png'
-import macOSLogo from '../../mac-os-logo.png'
 import './Hero.css'
 
-/** Short promises under the buttons. Each one is true of the app today. */
-const TRUST = ['Works offline', 'Nothing changes without your OK', 'No streaks, no guilt']
+function Headline() {
+  const { headline } = copy().hero
+  return (
+    <h1>
+      {headline.lead}
+      <span className="hero__mark">{headline.mark}</span>
+      {headline.tail}
+    </h1>
+  )
+}
+
+/** The big ghost and what it says: its own line, or the one being said in the recording. */
+function Ghost({ line }: { line?: Line | null }) {
+  return (
+    <div className="hero__ghost">
+      <HeroGhost />
+      {line ? (
+        <p className={`hero__says hero__says--${line.who}`}>
+          <Spoken line={line} />
+        </p>
+      ) : (
+        <p className="hero__says small soft pixel">“I'm right here while you work.”</p>
+      )}
+    </div>
+  )
+}
+
+function Price() {
+  return (
+    <p className="hero__price small soft">
+      Out now on Windows. {TRIAL_DAYS} days free, then from ${YEARLY_PER_MONTH} a month, billed yearly. Cancel anytime.
+    </p>
+  )
+}
 
 /** On a phone: what Akyu is, the ghost, and the link to open on a PC. No Store buttons, since
  * nothing can be installed from here. */
 function PhoneHero() {
-  const c = copy()
-
   return (
     <div className="wrap hero__phone">
-      <h1>
-        {c.hero.headline.lead}
-        <span className="hero__mark">{c.hero.headline.mark}</span>
-        {c.hero.headline.tail}
-      </h1>
-      <div className="hero__ghost">
-        <HeroGhost />
-        <p className="hero__timing">
-          <span className="small soft pixel">“What's on your plate today?”</span>
-        </p>
-      </div>
+      <Headline />
+      <Ghost />
       <PcLinkForm placement="hero" id="pc-link" />
       <a
         className="link hero__trial"
@@ -42,87 +62,45 @@ function PhoneHero() {
       >
         Start your free trial
       </a>
-      <p className="hero__sub">{c.hero.sub}</p>
-      <p className="hero__price small soft">
-        Out now on Windows. {TRIAL_DAYS} days free, then from ${YEARLY_PER_MONTH} a month, billed yearly. Cancel anytime.
-      </p>
-      <ul className="hero__trust" aria-label="Promises">
-        {TRUST.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
+      <p className="hero__sub">{copy().hero.short}</p>
+      <Price />
+      <div className="hero__demo" id="demo">
+        {site.demoVideo.src ? <DemoVideo /> : <Demo />}
+      </div>
     </div>
   )
 }
 
+/** On a computer: the headline and the one button beside the app itself, all on the first screen. */
 export function Hero() {
-  const c = copy()
-
+  const [line, setLine] = useState<Line | null>(null)
   return (
     <section className="hero" id="top" data-recap="the top of the page">
       {onPhone ? <PhoneHero /> : <div className="wrap hero__grid">
         <div className="hero__copy">
-          <Pronounce />
-          <p className="hero__kicker pixel">{c.hero.kicker}</p>
-          <h1>
-            {c.hero.headline.lead}
-            <span className="hero__mark">{c.hero.headline.mark}</span>
-            {c.hero.headline.tail}
-          </h1>
-          <p className="hero__sub">{c.hero.sub}</p>
+          <Headline />
+          <p className="hero__sub">{copy().hero.short}</p>
           <div className="hero__actions">
-            <PlanLink placement="hero" label="Start your free trial" />
-            <a className="link" href="#meet">
-              See what it does
-            </a>
+            <TrialLink placement="hero" />
           </div>
-          <p className="hero__price small soft">
-            Out now on Windows. {TRIAL_DAYS} days free, then from ${YEARLY_PER_MONTH} a month, billed yearly. Cancel anytime.
+          <Price />
+          <p className="hero__store small">
+            <a
+              href={storeUrl}
+              target="_blank"
+              rel="noopener"
+              onClick={() => track('cta_click', { cta: 'store', placement: 'hero_windows' })}
+            >
+              Or get the app from the Microsoft Store<span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </p>
-          <ul className="hero__trust" aria-label="Promises">
-            {TRUST.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-          <ul className="hero__platforms" aria-label="Platform availability">
-            <li>
-              <a
-                className="hero__platform hero__platform--buy"
-                href={storeUrl}
-                target="_blank"
-                rel="noopener"
-                onClick={() => track('cta_click', { cta: 'store', placement: 'hero_windows' })}
-              >
-                <img src={windowsLogo} alt="" />
-                <span>
-                  <strong>Windows</strong>
-                  <small>Get it from Microsoft Store<span className="sr-only"> (opens in a new tab)</span></small>
-                </span>
-              </a>
-            </li>
-            <li className="hero__platform hero__platform--later">
-              <img src={macOSLogo} alt="" />
-              <span>
-                <strong>macOS</strong>
-                <small>
-                  Planned · <a href={siteHref('future/')}>what’s next</a>
-                </small>
-              </span>
-            </li>
-          </ul>
         </div>
 
-        <div className="hero__ghost">
-          <HeroGhost />
-          <p className="hero__timing">
-            <span className="small soft pixel">“What's on your plate today?”</span>
-          </p>
+        <div className="hero__stage" id="demo">
+          <Ghost line={line} />
+          {site.demoVideo.src ? <DemoVideo onLine={setLine} /> : <Demo />}
         </div>
       </div>}
-
-      <div className="wrap hero__demo" id="demo">
-        <Demo />
-      </div>
     </section>
   )
 }

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { SiteLinks, type PageSlug } from '../components/SiteLinks'
 import { GhostSprite } from '../ghost/GhostSprite'
 import { audienceHref } from '../lib/audience'
+import { useHashJump } from '../lib/hold'
 import { site } from '../site.config'
 import '../components/Header.css'
 import '../components/Footer.css'
@@ -12,6 +13,7 @@ export const HOME = '../'
 
 /** Header and footer for the plain pages. Lighter than the home page's: no timer, no corner ghost. */
 export function PageShell({ current, children }: { current: PageSlug; children: ReactNode }) {
+  useHashJump()
   const email = site.supportEmail.trim()
 
   return (
