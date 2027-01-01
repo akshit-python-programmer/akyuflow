@@ -30,7 +30,7 @@ const LAUNCH = {
 const PUBLIC = {
   // Directory badges in the footer (Twelve Tools, Startup Fame, Fazier).
   img: 'https://twelve.tools https://startupfa.me https://fazier.com',
-  script: 'https://cloud.umami.is',
+  script: 'https://cloud.umami.is/script.js',
   connect: 'https://cloud.umami.is https://gateway.umami.is https://api.web3forms.com ' +
     'https://us-central1-akyuflow-3dc04.cloudfunctions.net/pclink',
   frame: "'none'",

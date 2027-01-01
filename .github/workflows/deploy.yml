@@ -9,10 +9,10 @@ on:
   # Lets you run it by hand from the Actions tab.
   workflow_dispatch:
 
+# The build runs other people's packages, so it may only read. Only the deploy job, which runs
+# nothing but GitHub's own action, can publish the site.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # One deployment at a time; let a running one finish.
 concurrency:
@@ -20,27 +20,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: read
     steps:
+      # Actions are pinned to a commit: a tag like v4 can be moved to other code, a commit cannot.
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: npm
 
       - name: Set up Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
 
       - name: Install dependencies
-        run: npm ci
+        # No package needs its install script to build the site, so none of them gets to run one.
+        run: npm ci --ignore-scripts
+
+      - name: Test
+        run: npm test
 
       - name: Build
         run: npm run build
@@ -50,10 +57,20 @@ jobs:
           VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
 
       - name: Upload site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: dist
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -2,3 +2,14 @@ node_modules
 dist
 *.local
 .DS_Store
+
+# This repository is public: settings files, keys and private plans stay on this computer.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*service-account*.json
+docs/superpowers/
