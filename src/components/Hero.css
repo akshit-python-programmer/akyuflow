@@ -38,10 +38,6 @@
   margin-top: 1rem;
 }
 
-.hero__store {
-  margin-top: 0.6rem;
-}
-
 /* A highlighter swipe behind the words the page is for. */
 .hero__mark {
   background: linear-gradient(transparent 58%, var(--mint-pale) 58%, var(--mint-pale) 92%, transparent 92%);

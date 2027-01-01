@@ -1,17 +1,17 @@
 import { useState } from 'react'
 import { HeroGhost } from '../ghost/HeroGhost'
-import { siteHref } from '../lib/audience'
 import { copy } from '../lib/copy'
 import { useCurrency } from '../lib/currency'
-import { onMac, onPhone } from '../lib/device'
+import { onPhone } from '../lib/device'
 import { track } from '../lib/track'
 import { yearly } from '../launch/Plans'
-import { storeUrl, TRIAL_DAYS } from '../launch/config'
+import { TRIAL_DAYS } from '../launch/config'
 import { site } from '../site.config'
 import { TrialLink } from './Cta'
 import { Demo } from './Demo'
 import { DemoVideo, Spoken, type Line } from './DemoVideo'
 import { PcLinkForm } from './PcLinkForm'
+import { Platforms } from './Platforms'
 import './Hero.css'
 
 function Headline() {
@@ -45,7 +45,7 @@ function Price() {
   const currency = useCurrency()
   return (
     <p className="hero__price small soft">
-      Out now on Windows, and in beta on Mac. {TRIAL_DAYS} days free, then from {yearly(currency).perMonth} a month, billed yearly. Cancel anytime.
+      {TRIAL_DAYS} days free, then from {yearly(currency).perMonth} a month, billed yearly. Cancel anytime.
     </p>
   )
 }
@@ -67,6 +67,7 @@ function PhoneHero() {
       </a>
       <p className="hero__sub">{copy().hero.short}</p>
       <Price />
+      <Platforms />
       <div className="hero__demo" id="demo">
         {site.demoVideo.src ? <DemoVideo /> : <Demo />}
       </div>
@@ -87,25 +88,7 @@ export function Hero() {
             <TrialLink placement="hero" />
           </div>
           <Price />
-          <p className="hero__store small">
-            {onMac ? (
-              <a
-                href={siteHref('download/')}
-                onClick={() => track('cta_click', { cta: 'download_page', placement: 'hero_mac' })}
-              >
-                Or download the Mac beta
-              </a>
-            ) : (
-              <a
-                href={storeUrl}
-                target="_blank"
-                rel="noopener"
-                onClick={() => track('cta_click', { cta: 'store', placement: 'hero_windows' })}
-              >
-                Or get the app from the Microsoft Store<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
-          </p>
+          <Platforms />
         </div>
 
         <div className="hero__stage" id="demo">
