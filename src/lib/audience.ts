@@ -11,14 +11,14 @@ export type Audience = 'adhd' | 'productivity'
 
 const META: Record<Audience, { title: string; description: string }> = {
   adhd: {
-    title: 'Akyu: ADHD Focus & Time Management App for Windows',
+    title: 'Akyu: ADHD Focus & Time Management App for Windows and Mac',
     description:
-      'Akyu helps people with ADHD plan their day, manage time and stay focused with a gentle Windows desktop assistant and smart task planning.',
+      'Akyu helps people with ADHD plan their day, manage time and stay focused with a gentle desktop assistant and smart task planning, on Windows and Mac.',
   },
   productivity: {
-    title: 'Akyu: AI Productivity Assistant for Windows',
+    title: 'Akyu: AI Productivity Assistant for Windows and Mac',
     description:
-      'Akyu is an AI assistant for Windows that plans your day, keeps time in view and helps you follow through. Simple task planning without another system to maintain.',
+      'Akyu is an AI assistant for Windows and Mac that plans your day, keeps time in view and helps you follow through. Simple task planning without another system to maintain.',
   },
 }
 

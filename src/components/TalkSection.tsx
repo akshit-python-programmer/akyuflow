@@ -160,7 +160,7 @@ export function TalkSection() {
               delete every note it keeps.
             </li>
             <li>
-              <strong>Prefer it private?</strong> Privacy mode understands your voice on your PC, not in the cloud.
+              <strong>Prefer it private?</strong> Privacy mode understands your voice on your computer, not in the cloud.
             </li>
           </ul>
         </div>

@@ -24,13 +24,13 @@ export function PrivacyBrief() {
             <ul className="ticks brief__no">
               <li>Take screenshots.</li>
               <li>Send a message or change your plan without your OK.</li>
-              <li>Log your apps, unless you turn that on. The log never leaves your PC.</li>
+              <li>Log your apps, unless you turn that on. The log never leaves your computer.</li>
             </ul>
           </div>
         </div>
         <p className="brief__more">
           <a className="link" href={siteHref('features/#privacy')}>
-            See exactly what leaves your PC
+            See exactly what leaves your computer
           </a>
         </p>
       </div>

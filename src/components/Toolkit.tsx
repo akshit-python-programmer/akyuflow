@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { GhostSprite } from '../ghost/GhostSprite'
+import { onMac } from '../lib/device'
 import { useInView } from '../lib/inview'
 import './Toolkit.css'
 
@@ -109,7 +110,7 @@ function Synced() {
 function Keys() {
   return (
     <div className="tk-keys" aria-hidden="true">
-      {['Ctrl K', 'Ctrl F', 'S', 'Space', 'Ctrl Z'].map((key) => (
+      {(onMac ? ['⌘K', '⌘F', 'S', 'Space', '⌘Z'] : ['Ctrl K', 'Ctrl F', 'S', 'Space', 'Ctrl Z']).map((key) => (
         <kbd key={key} className="key">
           {key}
         </kbd>
@@ -170,7 +171,7 @@ export function Toolkit() {
       art: <Looks />,
     },
     {
-      title: 'Every PC, even offline',
+      title: 'Every computer, even offline',
       body: 'Sign in on another computer and everything is there. Offline, changes wait and sync later.',
       art: <Synced />,
     },

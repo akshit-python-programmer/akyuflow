@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { GhostSprite } from '../ghost/GhostSprite'
 import { demoStarted, useDemoRequest } from '../lib/akyu'
+import { ASK_KEYS, FIX_KEYS } from '../lib/device'
 import { useInView, useStory } from '../lib/inview'
 import './WritingSection.css'
 
@@ -9,7 +10,7 @@ import './WritingSection.css'
  *
  * Fix my message (Ctrl+Shift+;): select your words in any app, Akyu rewrites
  * them, and Insert pastes back into the same box. Ask about a selection
- * (Ctrl+Shift+F10): highlight anything, then ask. Neither reads the screen:
+ * (Ctrl+Shift+F10, or Control+Shift+E on a Mac): highlight anything, then ask. Neither reads the screen:
  * only the selected text is used, when you press the shortcut.
  */
 
@@ -71,7 +72,7 @@ function FixMessage({ beat, round }: { beat: number; round: number }) {
           </span>
           <span className="write__caret" />
         </p>
-        <Keys keys={['Ctrl', 'Shift', ';']} shown={beat === KEYS} />
+        <Keys keys={FIX_KEYS} shown={beat === KEYS} />
       </div>
 
       <div className="write__card" data-shown={card ? '' : undefined}>
@@ -113,7 +114,7 @@ function AskSelection({ beat }: { beat: number }) {
             Error 0x80070005: Access is denied.
           </span>
         </p>
-        <Keys keys={['Ctrl', 'Shift', 'F10']} shown={beat === 1} />
+        <Keys keys={ASK_KEYS} shown={beat === 1} />
       </div>
       <div className="write__askthread">
         <p className="write__q" data-shown={beat >= 2 ? '' : undefined}>
@@ -151,7 +152,7 @@ export function WritingSection() {
           </p>
           <h2>Stuck on a message? Fix it right where you’re typing.</h2>
           <p className="lede">
-            Select your words in any app and press <kbd className="key">Ctrl+Shift+;</kbd>. Akyu tidies them in a
+            Select your words in any app and press <kbd className="key">{FIX_KEYS.join('+')}</kbd>. Akyu tidies them in a
             second, and Insert puts them back where they were.
           </p>
           <ul className="ticks">
@@ -161,7 +162,7 @@ export function WritingSection() {
             </li>
             <li>
               <strong>Ask about anything you select.</strong> Highlight an email, an error or a paragraph, press{' '}
-              <kbd className="key">Ctrl+Shift+F10</kbd>, and ask what to reply or what it means.
+              <kbd className="key">{ASK_KEYS.join('+')}</kbd>, and ask what to reply or what it means.
             </li>
             <li>
               <strong>It never sends anything.</strong> It pastes only into the box your words came from. If it can’t
@@ -173,13 +174,13 @@ export function WritingSection() {
         <div className="write__stage" id="write-demo" tabIndex={-1} ref={frame} data-reveal>
           <figure
             role="img"
-            aria-label={`Animated illustration. In a team chat, someone types “${DRAFT}”, selects it and presses Ctrl+Shift+;. Akyu suggests “${POLISHED}”, then the Shorter style gives “${SHORTER}”, and Insert pastes it back into the message box.`}
+            aria-label={`Animated illustration. In a team chat, someone types “${DRAFT}”, selects it and presses ${FIX_KEYS.join('+')}. Akyu suggests “${POLISHED}”, then the Shorter style gives “${SHORTER}”, and Insert pastes it back into the message box.`}
           >
             <FixMessage beat={fix.beat} round={fix.round} />
           </figure>
           <figure
             role="img"
-            aria-label="Animated illustration. An error message “Error 0x80070005: Access is denied.” is selected, Ctrl+Shift+F10 is pressed and the question “What does this mean?” is asked. Akyu answers that Windows blocked it because the installer needs permission, and to right-click it and choose Run as administrator."
+            aria-label={`Animated illustration. An error message “Error 0x80070005: Access is denied.” is selected, ${ASK_KEYS.join('+')} is pressed and the question “What does this mean?” is asked. Akyu answers that Windows blocked it because the installer needs permission, and to right-click it and choose Run as administrator.`}
           >
             <AskSelection beat={ask.beat} />
           </figure>

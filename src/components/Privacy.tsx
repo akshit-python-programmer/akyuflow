@@ -5,7 +5,7 @@ import { PixelArt } from './PixelArt'
 import './Privacy.css'
 
 /*
-  "Kind by design": the three promises, and exactly what leaves the PC.
+  "Kind by design": the three promises, and exactly what leaves the computer.
 
   Every statement here was checked against the app (28 November 2026):
     - the activity log is off until turned on, kept 30 days, never synced;
@@ -14,7 +14,7 @@ import './Privacy.css'
     - what you ask, with a short snapshot of your day, goes to the cloud AI;
     - during a focus session, only a window the on-device check can't judge is
       sent (its title and the task) for an AI check;
-    - voice is transcribed in the cloud, or on the PC in Privacy mode;
+    - voice is transcribed in the cloud, or on the computer in Privacy mode;
     - tasks, notes, calendar and focus sessions sync to the signed-in account.
   Keep this in step with the FAQ and the Privacy page.
 */
@@ -52,7 +52,7 @@ const PROMISES = [
   },
   {
     title: 'Your screen stays yours.',
-    body: 'Akyu takes no screenshots. The activity log is off until you turn it on, and it never leaves your PC.',
+    body: 'Akyu takes no screenshots. The activity log is off until you turn it on, and it never leaves your computer.',
     art: <PixelArt rows={LOCK_ROWS} colors={LOCK_COLORS} />,
   },
 ]
@@ -92,14 +92,14 @@ export function Privacy() {
             aria-controls={detailId}
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? 'Hide the details' : 'See exactly what leaves your PC'}
+            {open ? 'Hide the details' : 'See exactly what leaves your computer'}
             <span className="privacy__chev" aria-hidden="true" />
           </button>
         </div>
 
         <div className="privacy__grid" id={detailId} hidden={!open}>
           <div className="privacy__part">
-            <p className="privacy__kind pixel">Stays on your PC</p>
+            <p className="privacy__kind pixel">Stays on your computer</p>
             <ul className="ticks">
               <li>
                 <strong>The activity log</strong> (which app and window title were in front), if you turn it on. Kept 30
@@ -115,7 +115,7 @@ export function Privacy() {
           </div>
 
           <div className="privacy__part">
-            <p className="privacy__kind privacy__kind--ask pixel">Leaves your PC, and when</p>
+            <p className="privacy__kind privacy__kind--ask pixel">Leaves your computer, and when</p>
             <ul className="ticks">
               <li>
                 <strong>When you ask Akyu something:</strong> your words, with a short picture of your day (open tasks
@@ -125,15 +125,15 @@ export function Privacy() {
                 <strong>When you press a writing shortcut:</strong> only the text you selected.
               </li>
               <li>
-                <strong>During a focus session:</strong> if the check on your PC can’t tell whether a window fits your
+                <strong>During a focus session:</strong> if the check on your computer can’t tell whether a window fits your
                 task, its title and the task go for a quick AI check.
               </li>
               <li>
-                <strong>When you talk:</strong> your voice is turned into words in the cloud, or on your PC in Privacy
+                <strong>When you talk:</strong> your voice is turned into words in the cloud, or on your computer in Privacy
                 mode.
               </li>
               <li>
-                <strong>Your tasks, notes and calendar</strong> sync to your account, so every PC stays in step.
+                <strong>Your tasks, notes and calendar</strong> sync to your account, so every computer stays in step.
               </li>
             </ul>
             <p className="small soft">

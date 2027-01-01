@@ -26,7 +26,7 @@ const BELIEFS = [
   ],
   [
     'It looks only when you ask.',
-    'If you turn on the activity log, Akyu notes the app in front and its window title, on your PC. It reads text only when you select it and press a shortcut, and it takes no screenshots.',
+    'If you turn on the activity log, Akyu notes the app in front and its window title, on your computer. It reads text only when you select it and press a shortcut, and it takes no screenshots.',
   ],
 ] as const
 

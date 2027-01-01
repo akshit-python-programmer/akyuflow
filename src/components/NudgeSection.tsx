@@ -44,7 +44,7 @@ export function NudgeSection() {
               <strong>Park it:</strong> save the page to your Inbox for later and get back to work.
             </li>
             <li>
-              <strong>Judged on your PC first.</strong> Only an unclear window is checked with the AI, and only while a
+              <strong>Judged on your computer first.</strong> Only an unclear window is checked with the AI, and only while a
               focus session runs.
             </li>
           </ul>

@@ -71,7 +71,7 @@ const COPY: Record<Audience, Copy> = {
       termsMedical:
         'Akyu is built for ADHD brains and time blindness, but it is a productivity tool. It is not a medical device, and it does not diagnose, treat or cure anything. Nothing on this site is medical advice.',
       privacyAlways:
-        'To notice drift, Akyu reads the name of the app you have in front and the title of its window. In a browser, that title usually includes the name of the page you are on. These go into an activity log that is stored only on your PC.',
+        'To notice drift, Akyu reads the name of the app you have in front and the title of its window. In a browser, that title usually includes the name of the page you are on. These go into an activity log that is stored only on your computer.',
     },
   },
   productivity: {
@@ -108,7 +108,7 @@ const COPY: Record<Audience, Copy> = {
       termsMedical:
         'Akyu is a focus and time-management tool. It is not a medical device, and it does not diagnose, treat or cure anything. Nothing on this site is medical advice.',
       privacyAlways:
-        'To notice when you switch tasks, Akyu reads the name of the app you have in front and the title of its window. In a browser, that title usually includes the name of the page you are on. These go into an activity log that is stored only on your PC.',
+        'To notice when you switch tasks, Akyu reads the name of the app you have in front and the title of its window. In a browser, that title usually includes the name of the page you are on. These go into an activity log that is stored only on your computer.',
     },
   },
 }

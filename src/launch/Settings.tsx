@@ -99,7 +99,7 @@ function DeleteAccount({ member, session, act, busy, deleted }: {
   const matches = email !== '' && typed.trim().toLowerCase() === email.toLowerCase()
   return <section className="settings-block danger-zone" aria-labelledby="delete">
     <h2 id="delete" className="pixel">Delete my account</h2>
-    <p>This deletes your Akyu account and what Akyu keeps for it online: your plan, usage, and the tasks, calendar and settings synced to your account. Any subscription is cancelled first, so nothing more is charged. It cannot be undone. What is saved on your PC stays there until you remove Akyu.</p>
+    <p>This deletes your Akyu account and what Akyu keeps for it online: your plan, usage, and the tasks, calendar and settings synced to your account. Any subscription is cancelled first, so nothing more is charged. It cannot be undone. What is saved on your computer stays there until you remove Akyu.</p>
     <p className="small soft">Dodo Payments, who handle billing, keep their own records of past payments. A short fingerprint of your email is kept so the free trial cannot be claimed again.</p>
     <label className="confirm-label" htmlFor="confirm-email">Type <strong>{email || 'your email'}</strong> to confirm</label>
     <input id="confirm-email" className="field" type="email" autoComplete="off" spellCheck={false}

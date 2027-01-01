@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { GhostSprite } from '../ghost/GhostSprite'
 import { INK, type Mood } from '../ghost/sprite'
+import { ASK_KEYS } from '../lib/device'
 import { clock } from '../lib/format'
 import { setOnStage } from '../lib/visit'
 import { Glass } from './Glass'
@@ -145,7 +146,7 @@ const MIC_COLORS = { '#': INK }
 const STORY =
   'Animated illustration. Someone is writing a report with the Akyu ghost in the corner of the screen; its body is ' +
   'the timer. An email arrives that says “We have a meeting today at 4.” The person selects the text, presses ' +
-  'Ctrl+Shift+F10 and asks out loud what to reply. Akyu suggests a short reply and offers to add “Prep for the ' +
+  `${ASK_KEYS.join('+')} and asks out loud what to reply. Akyu suggests a short reply and offers to add “Prep for the ` +
   'meeting” at 3:30 pm; Apply is pressed and it is added. Then a video site takes over the screen and the ghost asks ' +
   '“Still on the report?” with two buttons, Back to task and This is part of the task, and quiet links for a break, ' +
   'Why? and Not now. Back to task is pressed and the report returns.'
@@ -379,9 +380,11 @@ function DemoScene({ part }: { part: 'all' | 'drift' }) {
 
               <div className="scene__keys">
                 <span className="scene__keycaps">
-                  <kbd className="pixel">Ctrl</kbd>
-                  <kbd className="pixel">Shift</kbd>
-                  <kbd className="pixel">F10</kbd>
+                  {ASK_KEYS.map((key) => (
+                    <kbd key={key} className="pixel">
+                      {key}
+                    </kbd>
+                  ))}
                 </span>
                 <span className="scene__keyline pixel">Ask about this</span>
               </div>

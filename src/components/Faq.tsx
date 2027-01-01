@@ -36,7 +36,7 @@ export function Faq() {
         <p>
           No. It takes no screenshots. It reads text only when you select it and press Fix my message or Ask about
           this. During a focus session it checks the title of the window in front. If you turn on the activity log
-          (it’s off until you do), Akyu notes which app and window title are in front, and keeps that on your PC.
+          (it’s off until you do), Akyu notes which app and window title are in front, and keeps that on your computer.
         </p>
       ),
     },
@@ -45,7 +45,7 @@ export function Faq() {
       a: (
         <p>
           Your tasks, calendar, timer, reminders and nudges all work offline, and changes sync when you’re back. Talking
-          to Akyu’s AI needs the internet; while you’re offline, Plan my day uses the planner on your PC instead.
+          to Akyu’s AI needs the internet; while you’re offline, Plan my day uses the planner on your computer instead.
         </p>
       ),
     },
