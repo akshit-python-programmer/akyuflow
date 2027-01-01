@@ -1,5 +1,5 @@
 import { price, useCurrency, type Currency } from '../lib/currency'
-import { plans, TRIAL_DAYS, type PlanKey } from './config'
+import { plans, sale, saleOn, TRIAL_DAYS, type PlanKey } from './config'
 import './launch.css'
 
 /** What the yearly plan comes to per month, and what it saves against twelve monthly payments. */
@@ -34,6 +34,9 @@ export function Plans({ choose, busy, trial, selected }: {
       <p>{best
         ? `${year.perMonth} a month, billed yearly. Save ${year.saving}.`
         : 'Month to month. Cancel anytime.'}</p>
+      {best && currency === 'USD' && saleOn() && <p className="plan-sale">
+        <strong>New Year price until {sale.lastDay}.</strong> After that it’s {price(sale.after, 'USD')} a year. Start by then and you keep {cost} when it renews.
+      </p>}
       {trial && <p className="plan-trial">{TRIAL_DAYS} days free, then {cost} a {plan.period}</p>}
       <button type="button" className="btn" disabled={busy} onClick={() => choose(plan.key)}>
         <span className="btn__face">{trial ? 'Start free trial' : `Choose ${plan.name.toLowerCase()}`}</span>

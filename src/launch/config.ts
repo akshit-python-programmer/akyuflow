@@ -13,12 +13,19 @@ export const accountApi = `${functions}/api/account`
 export const inboxApi = `${functions}/inbox`
 /** Emails someone on a phone the link to open on their PC (`pclink`, also in akyu-admin). */
 export const pcLinkApi = `${functions}/pclink`
+/** The New Year price of the yearly plan, in dollars only (India keeps its own price). It ends when
+ * January 7 is over everywhere on Earth. Keep in step with SALE_USD and SALE_ENDS in the app
+ * repository's functions/akyu_ai/config.py, and change the price in Dodo to $99 at that moment. */
+const SALE_ENDS = Date.UTC(2027, 0, 8, 12)
+export const sale = { usd: 67, after: 99, lastDay: 'January 7' } as const
+export const saleOn = () => Date.now() < SALE_ENDS
+
 /** What each plan costs, before tax. India pays the rupee price. Keep in step with PRICES_USD and
  * PRICES_INR in the app repository's functions/akyu_ai/config.py and with the prices in Dodo:
  * checkout refuses to open when they differ. */
 export const plans = [
   { key: 'pro_monthly', name: 'Monthly', amount: { USD: 9, INR: 199 }, period: 'month' },
-  { key: 'pro_yearly', name: 'Yearly', amount: { USD: 69, INR: 1499 }, period: 'year' },
+  { key: 'pro_yearly', name: 'Yearly', amount: { get USD(): number { return saleOn() ? sale.usd : sale.after }, INR: 1499 }, period: 'year' },
 ] as const
 export type PlanKey = (typeof plans)[number]['key']
 
