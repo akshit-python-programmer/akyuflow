@@ -42,7 +42,7 @@ export const storeUrl = /^https:\/\//i.test(installer) ? installer : STORE_LISTI
 /** The Mac beta: a disk image on this repository's Releases page. It is not signed with an Apple
  * Developer ID yet, so the download page explains how to allow it (src/launch/MacApp.tsx). For a
  * new version, add a release named mac-<version> with the new disk image, then change macVersion. */
-export const macVersion = '0.1.3'
+export const macVersion = '0.1.4'
 export const macUrl = `https://github.com/akshit-python-programmer/akyuflow/releases/download/mac-${macVersion}/Akyu-${macVersion}-arm64.dmg`
 /** Which Macs can run it: the on-device voice engine needs these. */
 export const MAC_NEEDS = 'a Mac with an Apple chip (M1 or newer) and macOS 15 or newer'
