@@ -1,6 +1,6 @@
 # Akyu Flow
 
-The Windows launch site uses React and Vite. Each route has an HTML entry, so direct links and refreshes work on GitHub Pages, including under a repository subpath.
+Akyu's website, for Windows and Mac, uses React and Vite. Each route has an HTML entry, so direct links and refreshes work on GitHub Pages, including under a repository subpath.
 
 | Address | Purpose |
 | --- | --- |
@@ -8,12 +8,12 @@ The Windows launch site uses React and Vite. Each route has an HTML entry, so di
 | `/features/` | Everything the Windows app does today, one chapter each, with drawn illustrations and scripted demos. Old home page links such as `/#talk` land here (`src/lib/moved.ts`). `?ask=plan` (or `talk`, `fix`, `lost`) runs that demo: the home page's corner ghost uses it. |
 | `/login/` | Google sign-in. Returning members go to their account. |
 | `/landing/` | Redirects to `/`, keeping any `?for=` and `#section`, so old links still work. |
-| `/future/` | What's next: features that are planned but not in the app yet (Mac, help with what's on screen, focus sounds). Move a feature from here to the Features page when it ships. |
+| `/future/` | What's next: features that are planned but not in the app yet (help with what's on screen, focus sounds). Move a feature from here to the Features page when it ships. |
 | `/pricing/` | Akyu Pro at USD 9 monthly or USD 69 yearly (INR 199 or INR 1,499 in India), with a 7-day free trial for accounts that never had one. `?plan=` (from the home page) goes straight to Dodo's checkout once signed in, but only when that checkout starts the free trial; a checkout that charges today always waits for a click. |
 | `/account/` | The plan: trial days left and the first charge date, renewal or access end date, payment problems, and the billing portal. |
 | `/account/settings/` | Google profile, billing history with invoice PDFs, sign out everywhere, and delete the account. |
 | `/checkout/return/` | Rechecks the signed-in account while the signed Dodo event is processed. |
-| `/download/` | The Microsoft Store listing, for everyone (Actions variable `VITE_WINDOWS_DOWNLOAD_URL` can override it). |
+| `/download/` | The Microsoft Store listing (Actions variable `VITE_WINDOWS_DOWNLOAD_URL` can override it) and the Mac beta, whichever fits the visitor first. The Mac disk image is a GitHub release of this repository, named `mac-<version>`; `macVersion` in `src/launch/config.ts` picks it. |
 | `/about/`, `/contact/`, `/privacy/`, `/terms/` | Product information, support, privacy and subscription terms. |
 
 ## Run locally

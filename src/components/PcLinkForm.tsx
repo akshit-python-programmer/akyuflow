@@ -5,7 +5,7 @@ import { CopyLink } from './CopyLink'
 import './PcLinkForm.css'
 
 /**
- * For people on a phone: Akyu runs on Windows, so this emails them its page to open on their PC.
+ * For people on a phone: Akyu runs on a computer, so this emails them its page to open there.
  * It says "Sent" only once the email service has accepted the email.
  */
 export function PcLinkForm({ placement, id, email: known = '' }: { placement: string; id?: string; email?: string }) {
@@ -49,7 +49,7 @@ export function PcLinkForm({ placement, id, email: known = '' }: { placement: st
         <p>
           <strong>Sent to {sentTo}.</strong>
         </p>
-        <p>Open it on your Windows PC. Not there in a minute? Check spam.</p>
+        <p>Open it on your computer. Not there in a minute? Check spam.</p>
         <button type="button" className="pclink__quiet" onClick={() => setStatus('idle')}>
           Use a different email
         </button>
@@ -58,11 +58,11 @@ export function PcLinkForm({ placement, id, email: known = '' }: { placement: st
   }
 
   const wrong = status === 'invalid' || status === 'failed'
-  const mailSelf = `mailto:${encodeURIComponent(email.trim()).replace('%40', '@')}?subject=${encodeURIComponent('Akyu: open on my PC')}&body=${encodeURIComponent(PC_PAGE)}`
+  const mailSelf = `mailto:${encodeURIComponent(email.trim()).replace('%40', '@')}?subject=${encodeURIComponent('Akyu: open on my computer')}&body=${encodeURIComponent(PC_PAGE)}`
   return (
     <form className="pclink" id={id} onSubmit={(event) => void onSubmit(event)} noValidate>
       <label className="pclink__label" htmlFor={field}>
-        Akyu runs on your Windows PC. Get the link by email and open it there.
+        Akyu runs on your Windows PC or Mac. Get the link by email and open it there.
       </label>
       <input
         ref={input}

@@ -2,9 +2,10 @@
  * and when money moves. Every sentence comes from the function's answer (billing.ts). */
 import { PcLinkForm } from '../components/PcLinkForm'
 import { siteHref } from '../lib/audience'
-import { onPhone } from '../lib/device'
+import { onMac, onPhone } from '../lib/device'
 import type { Entitlement } from './billing'
 import { storeUrl } from './config'
+import { MacButton } from './MacApp'
 import { days, daysLeft, longDate, planName, planPrice } from './words'
 
 interface Status {
@@ -82,9 +83,14 @@ export function planStatus(access: Entitlement, returned: boolean): Status {
   }
 }
 
-/** The way to the app: the Microsoft Store on a computer, a link by email on a phone. */
-export function StoreButton({ placement, email }: { placement: string; email?: string | null }) {
+/** The way to the app: the Microsoft Store on a PC, the download on a Mac, a link by email on a phone. */
+export function AppButton({ placement, email }: { placement: string; email?: string | null }) {
   if (onPhone) return <PcLinkForm placement={placement} email={email ?? undefined} />
+  if (onMac) return <MacButton placement={placement} />
+  return <StoreLink />
+}
+
+export function StoreLink() {
   return <a className="btn" href={storeUrl} target="_blank" rel="noopener">
     <span className="btn__face">Get it from Microsoft Store <span aria-hidden="true">&nbsp;↗</span></span>
   </a>
@@ -101,8 +107,9 @@ export function PlanCard({ access, returned, email }: { access?: Entitlement; re
     <h2 className="pixel">{status.title}</h2>
     {status.lines.map(line => <p key={line}>{line}</p>)}
     {status.next === 'app' && <>
-      <p>Open Akyu on Windows and sign in with this same Google account.</p>
-      <StoreButton placement={returned ? 'checkout_return' : 'account'} email={email} />
+      <p>Open Akyu on your computer and sign in with this same Google account.</p>
+      <AppButton placement={returned ? 'checkout_return' : 'account'} email={email} />
+      {onMac && <p className="small soft"><a href={siteHref('download/')}>How to open it the first time</a></p>}
     </>}
     {status.next === 'trial' && <a className="btn" href={siteHref('pricing/')}><span className="btn__face">Start your free trial</span></a>}
     {status.next === 'plans' && <a className="btn" href={siteHref('pricing/')}><span className="btn__face">See plans</span></a>}

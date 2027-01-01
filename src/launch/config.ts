@@ -31,3 +31,11 @@ export const TRIAL_DAYS = 7
 const STORE_LISTING = 'https://apps.microsoft.com/store/detail/9PLHNX3LH8RF?cid=DevShareMCLPCB'
 const installer = import.meta.env.VITE_WINDOWS_DOWNLOAD_URL?.trim() ?? ''
 export const storeUrl = /^https:\/\//i.test(installer) ? installer : STORE_LISTING
+
+/** The Mac beta: a disk image on this repository's Releases page. It is not signed with an Apple
+ * Developer ID yet, so the download page explains how to allow it (src/launch/MacApp.tsx). For a
+ * new version, add a release named mac-<version> with the new disk image, then change macVersion. */
+export const macVersion = '0.1.3'
+export const macUrl = `https://github.com/akshit-python-programmer/akyuflow/releases/download/mac-${macVersion}/Akyu-${macVersion}-arm64.dmg`
+/** Which Macs can run it: the on-device voice engine needs these. */
+export const MAC_NEEDS = 'a Mac with an Apple chip (M1 or newer) and macOS 15 or newer'

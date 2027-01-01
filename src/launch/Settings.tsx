@@ -74,7 +74,7 @@ function SignOutEverywhere({ member, session, act, busy }: { member: Member; ses
   const [asking, setAsking] = useState(false)
   return <section className="settings-block" aria-labelledby="everywhere">
     <h2 id="everywhere" className="pixel">Sign out everywhere</h2>
-    <p>Ends every Akyu sign-in with this Google account: other browsers, other PCs and the Windows app. Useful if you signed in on a computer that is not yours.</p>
+    <p>Ends every Akyu sign-in with this Google account: other browsers, other computers and the desktop app. Useful if you signed in on a computer that is not yours.</p>
     {!asking
       ? <button className="btn btn--small" disabled={busy} onClick={() => setAsking(true)}><span className="btn__face">Sign out everywhere</span></button>
       : <div className="confirm" role="group" aria-label="Confirm signing out everywhere">

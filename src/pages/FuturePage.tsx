@@ -10,7 +10,6 @@ import './Future.css'
  * What's next: the features that are not in the app yet. The landing page shows
  * only what Akyu does today; anything planned lives here, labelled as planned.
  *
- *   - Mac: the port is planned (site.macShipDate).
  *   - Looking at the window in front (email replies, explaining errors) was on the
  *     launch page before; today the app works from selected text instead.
  *   - Focus sounds: the ambience loops are recorded but not in the app yet.
@@ -26,22 +25,6 @@ const SPEAKER_ROWS = [
   '...###...',
   '....##...',
 ]
-
-function MacArt() {
-  return (
-    <div className="fart fart--mac" aria-hidden="true">
-      <span className="fart__screen">
-        <span className="fart__menubar">
-          <i />
-          <i />
-          <i />
-        </span>
-        <GhostSprite className="fart__ghost" anim="idle" />
-      </span>
-      <span className="fart__base" />
-    </div>
-  )
-}
 
 function LookArt() {
   return (
@@ -89,13 +72,6 @@ interface Item {
 }
 
 const ITEMS: readonly Item[] = [
-  {
-    status: `Planned · ${site.macShipDate}`,
-    title: 'Akyu for Mac',
-    body: 'The same ghost, planner, voice and nudges, on macOS. Sign in with the same Google account you use on Windows.',
-    points: ['The ghost on top of your Mac’s windows', 'Your tasks and calendar, synced with your PC'],
-    art: <MacArt />,
-  },
   {
     status: 'Planned',
     title: 'Help with what’s on your screen',

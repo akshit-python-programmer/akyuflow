@@ -17,7 +17,7 @@ const INCLUDED = [
   'Fix my message and Ask about this, in any app',
   'Daily recaps and the focus log',
   'Reminders, breaks, repeats and themes',
-  'Sync across your Windows PCs',
+  'Sync across your computers',
 ]
 
 export function LandingPlans() {
@@ -27,7 +27,7 @@ export function LandingPlans() {
         <header className="sechead sechead--center" data-reveal>
           <h2>One plan. Everything in it.</h2>
           <p className="lede">
-            Pick a plan, sign in with Google, install Akyu on your PC. That’s the whole setup.
+            Pick a plan, sign in with Google, install Akyu on your computer. That’s the whole setup.
           </p>
         </header>
 

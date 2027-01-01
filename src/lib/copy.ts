@@ -41,7 +41,7 @@ const COPY: Record<Audience, Copy> = {
     hero: {
       kicker: 'The desktop assistant built for ADHD brains',
       headline: { lead: 'Built for ', mark: 'ADHD brains', tail: ' that lose track of time.' },
-      short: 'Akyu is a tiny ghost that sits on your Windows desktop while you study or work. It talks with you, keeps time in sight and gently brings you back when you drift.',
+      short: 'Akyu is a tiny ghost that sits on your desktop while you study or work. It talks with you, keeps time in sight and gently brings you back when you drift.',
       sub: 'Akyu is a tiny ghost that lives on your screen. Tell it your day out loud and it plans it. It keeps time where you can see it, gently brings you back when you drift, and tidies your messages in any app.',
     },
     familiar: {
@@ -78,7 +78,7 @@ const COPY: Record<Audience, Copy> = {
     hero: {
       kicker: 'An AI assistant for the workday you actually have',
       headline: { lead: "You don't need another productivity system. You need ", mark: 'an assistant', tail: '.' },
-      short: 'Akyu is a tiny ghost that sits on your Windows desktop while you work. It talks with you, keeps time in sight and checks in when you lose the thread.',
+      short: 'Akyu is a tiny ghost that sits on your desktop while you work. It talks with you, keeps time in sight and checks in when you lose the thread.',
       sub: 'Akyu is a tiny ghost that lives on your screen. Tell it your day out loud and it builds the plan. It keeps time visible, checks in when you lose the thread, and polishes your messages in any app.',
     },
     familiar: {

@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { HeroGhost } from '../ghost/HeroGhost'
+import { siteHref } from '../lib/audience'
 import { copy } from '../lib/copy'
 import { useCurrency } from '../lib/currency'
-import { onPhone } from '../lib/device'
+import { onMac, onPhone } from '../lib/device'
 import { track } from '../lib/track'
 import { yearly } from '../launch/Plans'
 import { storeUrl, TRIAL_DAYS } from '../launch/config'
@@ -44,7 +45,7 @@ function Price() {
   const currency = useCurrency()
   return (
     <p className="hero__price small soft">
-      Out now on Windows. {TRIAL_DAYS} days free, then from {yearly(currency).perMonth} a month, billed yearly. Cancel anytime.
+      Out now on Windows, and in beta on Mac. {TRIAL_DAYS} days free, then from {yearly(currency).perMonth} a month, billed yearly. Cancel anytime.
     </p>
   )
 }
@@ -87,14 +88,23 @@ export function Hero() {
           </div>
           <Price />
           <p className="hero__store small">
-            <a
-              href={storeUrl}
-              target="_blank"
-              rel="noopener"
-              onClick={() => track('cta_click', { cta: 'store', placement: 'hero_windows' })}
-            >
-              Or get the app from the Microsoft Store<span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            {onMac ? (
+              <a
+                href={siteHref('download/')}
+                onClick={() => track('cta_click', { cta: 'download_page', placement: 'hero_mac' })}
+              >
+                Or download the Mac beta
+              </a>
+            ) : (
+              <a
+                href={storeUrl}
+                target="_blank"
+                rel="noopener"
+                onClick={() => track('cta_click', { cta: 'store', placement: 'hero_windows' })}
+              >
+                Or get the app from the Microsoft Store<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
           </p>
         </div>
 

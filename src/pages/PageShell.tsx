@@ -45,7 +45,7 @@ export function PageShell({ current, children }: { current: PageSlug; children: 
       <footer className="footer page__footer">
         <div className="wrap footer__meta small soft">
           <SiteLinks root={HOME} current={current} />
-          <p>Akyu for Windows. Built by {site.founder.name}.</p>
+          <p>Akyu for Windows and Mac. Built by {site.founder.name}.</p>
           {email && (
             <p>
               <a href={`mailto:${email}`}>{email}</a>

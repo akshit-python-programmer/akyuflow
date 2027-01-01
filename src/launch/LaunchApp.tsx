@@ -7,14 +7,15 @@ import { CurrencySwitch } from '../components/CurrencySwitch'
 import { SiteLinks } from '../components/SiteLinks'
 import { siteHref as href, SITE_ROOT as root } from '../lib/audience'
 import { useCurrency } from '../lib/currency'
-import { inAppBrowser, onPhone } from '../lib/device'
+import { inAppBrowser, onMac, onPhone } from '../lib/device'
 import { googleSession, type GoogleSession, type Member } from './auth'
 import { ApiError, checkoutLink, entitlement, isPaid, portalLink, type Entitlement } from './billing'
 import { billingApi, plans, TRIAL_DAYS, type PlanKey } from './config'
 import { Plans } from './Plans'
 import { TrialSteps } from './TrialSteps'
 import { Inbox } from './Inbox'
-import { PlanCard, StoreButton } from './Account'
+import { PlanCard, AppButton, StoreLink } from './Account'
+import { MacButton, MacSteps } from './MacApp'
 import { Settings } from './Settings'
 import { notice } from './words'
 import './launch.css'
@@ -207,8 +208,8 @@ export function LaunchApp({ page }: { page: Page }) {
       <h1>{offerTrial ? `Try Akyu free for ${TRIAL_DAYS} days.` : 'Pick your plan.'}</h1>
       <p>{offerTrial
         ? 'Add a card at checkout: you are only charged when the trial ends. Cancel before then and you pay nothing.'
-        : 'Both plans include the Windows app, focus timer, day planner and Akyu assistant.'}</p>
-      {onPhone && <p className="small soft">Akyu runs on Windows PCs. You can start here and install it on your PC later.</p>}
+        : 'Both plans include the desktop app, focus timer, day planner and Akyu assistant.'}</p>
+      {onPhone && <p className="small soft">Akyu runs on Windows PCs and Macs. You can start here and install it on your computer later.</p>}
       {leaving ? <p className="pricing-note" aria-live="polite">Opening secure checkout…</p>
         : !member && wanted ? <div className="pricing-note">
             <p>You chose {wantedName}. Continue with Google to {offerTrial ? 'start your free trial' : 'check out'}.</p>
@@ -227,16 +228,25 @@ export function LaunchApp({ page }: { page: Page }) {
   }
 
   function download() {
+    const windows = <div className="account-status" key="windows">
+      <h2 className="pixel">Windows 10 and 11</h2>
+      <StoreLink />
+    </div>
+    const mac = <div className="account-status download-mac" key="mac">
+      <h2 className="pixel">Mac (beta)</h2>
+      <MacButton placement="download" />
+      <MacSteps />
+    </div>
     return <>
-      <h1>Akyu for Windows.</h1>
-      <p>{onPhone ? 'Open this page on your PC to install Akyu, then sign in inside the app with your Google account.'
-        : 'Install Akyu from the Microsoft Store, then sign in inside the app with your Google account.'}</p>
-      <div className="account-status">
-        <h2 className="pixel">Windows 10 and 11</h2>
-        <p>{member ? <>Sign in to the app as <strong>{member.email || 'this Google account'}</strong> to use your plan.</>
-          : `New here? Akyu Pro is free for ${TRIAL_DAYS} days.`}</p>
-        <StoreButton key={member?.uid ?? ''} placement="download" email={member?.email} />
-      </div>
+      <h1>Get Akyu.</h1>
+      <p>{onPhone ? 'Open this page on your computer to install Akyu, then sign in inside the app with your Google account.'
+        : 'Install Akyu, then sign in inside the app with your Google account.'}</p>
+      <p>{member ? <>Sign in to the app as <strong>{member.email || 'this Google account'}</strong> to use your plan.</>
+        : `New here? Akyu Pro is free for ${TRIAL_DAYS} days.`}</p>
+      {onPhone ? <div className="account-status">
+        <h2 className="pixel">Windows and Mac</h2>
+        <AppButton key={member?.uid ?? ''} placement="download" email={member?.email} />
+      </div> : (onMac ? [mac, windows] : [windows, mac])}
       {!member && <a className="launch-link" href={href('pricing/')}>See plans and the free trial</a>}
     </>
   }
@@ -278,7 +288,7 @@ export function LaunchApp({ page }: { page: Page }) {
     <main id="main" className={showLogin ? 'login-layout' : 'account-layout'}>
       {showLogin ? <><Desk /><section className="login-copy">
         <h1>{returned ? 'Check your purchase.' : 'Welcome to Akyu.'}</h1>
-        <p>Sign in with the Google account you’ll use with your little ghost on Windows.</p>
+        <p>Sign in with the Google account you’ll use with your little ghost on your computer.</p>
         {signInButton()}
         <p className="legal-line">By continuing, you agree to the <a href={href('terms/')}>terms</a> and acknowledge the <a href={href('privacy/')}>privacy policy</a>.</p>
         <div className="login-divider" /><a className="launch-link" href={href('')}>Meet your desktop ghost <span aria-hidden="true">↗</span></a>

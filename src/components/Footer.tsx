@@ -44,7 +44,7 @@ export function Footer() {
 
         <div className="footer__meta small soft">
           <SiteLinks root={SITE_ROOT} />
-          <p>Akyu for Windows. Built by {site.founder.name}.</p>
+          <p>Akyu for Windows and Mac. Built by {site.founder.name}.</p>
           {email && (
             <p>
               <a href={`mailto:${email}`}>{email}</a>

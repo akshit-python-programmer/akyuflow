@@ -50,28 +50,30 @@ export function Faq() {
       ),
     },
     {
-      q: 'Does it run on a Mac, or on more than one PC?',
+      q: 'Does it run on a Mac, or on more than one computer?',
       a: (
         <p>
-          Akyu runs on Windows, and a <a href={siteHref('future/')}>Mac version</a> is planned for {site.macShipDate}.
-          Sign in with the same Google account on each Windows PC, and your tasks and calendar stay in step.
+          Akyu runs on Windows 10 and 11. There is a <a href={siteHref('download/')}>beta for Macs</a> with an Apple
+          chip (M1 or newer) and macOS 15 or newer; Apple hasn’t checked it yet, so macOS asks you to allow it the
+          first time. Sign in with the same Google account on each computer, and your tasks and calendar stay in step.
         </p>
       ),
     },
     {
-      q: 'How do I get Akyu on my PC?',
+      q: 'How do I get Akyu on my computer?',
       a: onPhone ? (
         <p>
-          <a href="#pc-link">Email yourself the link</a> and open it on your PC. It takes you to the app and the
+          <a href="#pc-link">Email yourself the link</a> and open it on your computer. It takes you to the app and the
           free trial. Sign in there with Google.
         </p>
       ) : (
         <p>
-          Get it from the{' '}
+          On Windows, get it from the{' '}
           <a href={storeUrl} target="_blank" rel="noopener">
             Microsoft Store
-          </a>{' '}
-          and sign in with Google. Start your free trial here or from the app, with the same Google account.
+          </a>
+          . On a Mac, <a href={siteHref('download/')}>download the beta</a>. Sign in with Google, and start your free
+          trial here or from the app, with the same Google account.
         </p>
       ),
     },

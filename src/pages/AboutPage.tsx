@@ -49,7 +49,7 @@ export function AboutPage() {
       <section>
         <h2>What Akyu is</h2>
         <p>
-          Akyu is a desktop app for Windows, with Mac to follow. It is for people who lose track of time, whose plans
+          Akyu is a desktop app for Windows, with a beta for Mac. It is for people who lose track of time, whose plans
           fall apart the moment one thing runs over, and who have set up more planner apps than they have kept.
         </p>
         <p>
@@ -101,7 +101,7 @@ export function AboutPage() {
       <FounderNote />
 
       <section>
-        <h2>Akyu for Windows</h2>
+        <h2>Akyu for Windows and Mac</h2>
         <p>
           Try the demos on the <a href={audienceHref('../features/')}>Features page</a>, or go straight to the plans.
         </p>

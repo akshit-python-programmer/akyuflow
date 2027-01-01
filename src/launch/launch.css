@@ -126,3 +126,9 @@
 
 /* Inside Instagram, TikTok or Facebook: Google sign-in needs a normal browser. */
 .open-outside { width: min(100% - 2 * var(--gutter), 49rem); margin: 1rem auto 0; padding: .85rem 1rem .3rem; border-left: 4px solid var(--peach); background: var(--mist); font-size: var(--step--1); overflow-wrap: anywhere; }
+
+/* The steps for opening the Mac beta the first time (MacApp.tsx). */
+.account-status ol { margin: .75rem 0 0; padding-left: 1.4rem; list-style: decimal; }
+.account-status ol + p { margin-top: .9rem; }
+.account-status li + li { margin-top: .4rem; }
+.account-status .btn + p { margin-top: 1rem; }

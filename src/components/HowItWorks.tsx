@@ -32,7 +32,7 @@ function InstallArt() {
         <span className="startart__progress">
           <i />
         </span>
-        <span className="small">Installing for Windows…</span>
+        <span className="small">Installing…</span>
       </span>
     </div>
   )
@@ -57,8 +57,8 @@ const STEPS: ReadonlyArray<{ title: string; body: string; art: ReactNode }> = [
     art: <PlanArt />,
   },
   {
-    title: 'Install it on Windows',
-    body: 'Get Akyu from the Microsoft Store and sign in with the same Google account.',
+    title: 'Install it',
+    body: 'Get Akyu from the Microsoft Store, or download the Mac beta. Sign in with the same Google account.',
     art: <InstallArt />,
   },
   {

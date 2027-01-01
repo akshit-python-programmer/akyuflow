@@ -47,9 +47,6 @@ export const site = {
    */
   shipDate: '2026-12-10',
 
-  /** When the Mac version follows the Windows launch. Same format as shipDate. */
-  macShipDate: 'January 2027',
-
   /** The handwritten note above the pricing. Set `show` to false to hide it. */
   founder: {
     show: true,
@@ -97,7 +94,7 @@ export const site = {
    */
   legal: {
     /** Shown as "Last updated" on both pages. */
-    updated: '30 December 2026',
+    updated: '1 January 2027',
     /** Who takes the payment at checkout. */
     paymentProvider: 'Dodo Payments',
     /** Who delivers the waitlist form to your inbox. */
