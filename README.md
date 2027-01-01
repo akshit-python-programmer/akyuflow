@@ -20,7 +20,7 @@ Akyu's website, for Windows and Mac, uses React and Vite. Each route has an HTML
 
 Use Node 24. Run `npm ci`, then `npm run dev`. Run `npm run build` for TypeScript checks and the production build. To exercise an installed build locally, use `npm run preview` and its printed address.
 
-Visits from localhost or a home-network address are not counted in Umami (`src/lib/track.ts`). In the dev server, each event is written to the browser console instead.
+Visits from localhost or a home-network address are not counted (`src/lib/counting.ts`). Opening any page with `?count=off` keeps that browser out of the numbers until `?count=on`. Tests: `npm test`. In the dev server, each event is written to the browser console instead.
 
 The recording on the home page is `public/demo.mp4` (17 seconds, on a loop, muted until someone presses Unmute) with `public/demo-poster.webp` as its picture before it plays. The words shown beside it, and when, are in `src/components/DemoVideo.tsx`. Replace all three together, or set `demoVideo.src` to `''` in `src/site.config.ts` to show the drawn scene instead.
 

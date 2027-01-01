@@ -3,7 +3,10 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/atkinson-hyperlegible-next/wght.css'
 import '@fontsource/jersey-15/400.css'
 import '../styles/base.css'
+import { readCountSwitch } from '../lib/counting'
 import { LaunchApp, type Page } from './LaunchApp'
+
+readCountSwitch()
 
 const root = document.getElementById('root')!
 // Another site could put this page in an invisible frame and steer clicks onto "Manage billing".

@@ -4,15 +4,19 @@ import { useEffect, useRef, useState } from 'react'
 import { GhostSprite } from '../ghost/GhostSprite'
 import { CopyLink } from '../components/CopyLink'
 import { CurrencySwitch } from '../components/CurrencySwitch'
+import { Quotes } from '../components/Quotes'
+import { RefundPromise } from '../components/RefundPromise'
 import { SiteLinks } from '../components/SiteLinks'
 import { siteHref as href, SITE_ROOT as root } from '../lib/audience'
 import { useCurrency } from '../lib/currency'
 import { inAppBrowser, onMac, onPhone } from '../lib/device'
+import { countStep } from '../lib/steps'
 import { googleSession, type GoogleSession, type Member } from './auth'
 import { ApiError, checkoutLink, entitlement, isPaid, portalLink, type Entitlement } from './billing'
 import { billingApi, plans, TRIAL_DAYS, type PlanKey } from './config'
-import { Plans } from './Plans'
-import { TrialSteps } from './TrialSteps'
+import { GoogleMark } from './GoogleMark'
+import { firstPlan } from './offer'
+import { PlanChooser } from './PlanChooser'
 import { Inbox } from './Inbox'
 import { PlanCard, AppButton, StoreLink } from './Account'
 import { MacButton, MacSteps } from './MacApp'
@@ -58,14 +62,17 @@ export function LaunchApp({ page }: { page: Page }) {
   const [access, setAccess] = useState<Entitlement>()
   const [refresh, setRefresh] = useState(0)
   const [busy, setBusy] = useState(false)
-  const [leaving, setLeaving] = useState(false) // on the way to Dodo: keep every button off
+  const [leaving, setLeaving] = useState(false) // checkout is opening: nothing on the page may change
   const [error, setError] = useState('')
   const [deleted, setDeleted] = useState(false)
-  // The plan picked on the home page (pricing/?plan=) or on this page before signing in.
-  const [wanted, setWanted] = useState<PlanKey | undefined>(page === 'pricing' ? chosen : undefined)
+  const [selected, setSelected] = useState<PlanKey>(() => firstPlan(query.get('plan')))
+  // True once the person has asked for a plan: on the home page (pricing/?plan=) or with the button
+  // here before signing in. A plan that is only selected never opens checkout by itself.
+  const [asked, setAsked] = useState(page === 'pricing' && chosen != null)
   const active = useRef<Member | null>(null)
   const lock = useRef(false)
   const autoCheckout = useRef(false)
+  const pressedGoogle = useRef(false) // on this pricing page, so the sign-in that follows is counted
   const currency = useCurrency()
   const returned = page === 'return'
   const paid = isPaid(access)
@@ -83,6 +90,7 @@ export function LaunchApp({ page }: { page: Page }) {
         setAccess(undefined)
         setAuthFailed(false)
         setError('')
+        if (user && pressedGoogle.current) countStep('signed_in')
         if (user && page === 'login') window.location.replace(href(nextPage))
       }, failed)
     }).catch(failed)
@@ -121,38 +129,44 @@ export function LaunchApp({ page }: { page: Page }) {
    * on the page goes along too, so a price in rupees never opens a checkout in dollars. */
   function checkout(user: Member, plan: PlanKey, trial: boolean) {
     void act(async () => {
+      setLeaving(true)
       try {
         const url = await checkoutLink(user, plan, trial, currency)
-        if (active.current?.uid !== user.uid) return
-        setLeaving(true)
+        if (active.current?.uid !== user.uid) { setLeaving(false); return }
+        countStep('checkout_opened')
         window.location.assign(url)
       } catch (e) {
         if (e instanceof ApiError && e.code === 'already_paid') { window.location.replace(href('account/')); return }
+        setLeaving(false)
         if (e instanceof ApiError && e.code === 'trial_changed') {
           setRefresh(n => n + 1)
           throw new Error(trial
-            ? 'This Google account has already had a free trial or a plan, so the plans below start today. Choose one to continue.'
-            : 'This account can start with the free trial after all. Choose a plan again to begin it.')
+            ? 'This Google account has already had a free trial or a plan, so a plan starts today. Press the button to continue.'
+            : 'This account can start with the free trial after all. Press the button again to begin it.')
         }
         throw e
       }
     })
   }
 
-  function choose(plan: PlanKey) {
+  function go() {
     if (!member) {
       // The Google pop-up has to open straight from the click; checkout follows once the plan is read.
-      setWanted(plan)
+      setAsked(true)
+      pressedGoogle.current = true
+      countStep('google_pressed')
       autoCheckout.current = false
       void act(async () => { await session!.signIn() })
       return
     }
-    if (access) checkout(member, plan, access.trial_available)
+    if (access) checkout(member, selected, access.trial_available)
   }
 
   // The checkout function sleeps when unused: wake it while a visitor reads the prices.
   useEffect(() => {
-    if (page === 'pricing') fetch(`${billingApi}/entitlement/`, { mode: 'no-cors' }).catch(() => {})
+    if (page !== 'pricing') return
+    countStep('pricing_opened')
+    fetch(`${billingApi}/entitlement/`, { mode: 'no-cors' }).catch(() => {})
   }, [page])
 
   // Pricing, signed in, with a plan already picked: go straight to Dodo when that starts the
@@ -160,15 +174,15 @@ export function LaunchApp({ page }: { page: Page }) {
   useEffect(() => {
     if (page !== 'pricing' || !member || !access || busy || autoCheckout.current) return
     if (isPaid(access)) { window.location.replace(href('account/')); return }
-    if (!wanted) return
+    if (!asked) return
     autoCheckout.current = true
     if (!access.trial_available) return
     // Without ?plan= in the address, coming back from Dodo with the Back button stays here.
     const address = new URL(location.href)
     address.searchParams.delete('plan')
     history.replaceState(null, '', address)
-    checkout(member, wanted, true)
-  }, [page, member, access, wanted, busy])
+    checkout(member, selected, true)
+  }, [page, member, access, asked, selected, busy])
 
   // Back from Dodo, the browser may show this page as it was left: buttons off, "Opening…".
   useEffect(() => {
@@ -189,38 +203,34 @@ export function LaunchApp({ page }: { page: Page }) {
   const signInButton = (label = 'Continue with Google') => <button className="btn google" type="button"
     disabled={!session || off || authFailed || member === undefined}
     onClick={() => void act(async () => { await session!.signIn() })}>
-    <span className="btn__face"><svg className="google-icon" viewBox="0 0 18 18" aria-hidden="true">
-        <path fill="#4285F4" d="M17.64 9.205c0-.638-.057-1.252-.164-1.841H9v3.482h4.844a4.14 4.14 0 0 1-1.796 2.716v2.258h2.909c1.702-1.567 2.683-3.875 2.683-6.615Z" />
-        <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.957-2.18l-2.91-2.258c-.806.54-1.836.86-3.047.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A9 9 0 0 0 9 18Z" />
-        <path fill="#FBBC05" d="M3.964 10.711a5.4 5.4 0 0 1 0-3.422V4.957H.957a9 9 0 0 0 0 8.086l3.007-2.332Z" />
-        <path fill="#EA4335" d="M9 3.58c1.322 0 2.508.454 3.44 1.345l2.581-2.58C13.464.89 11.43 0 9 0A9 9 0 0 0 .957 4.957L3.964 7.29C4.672 5.162 6.656 3.58 9 3.58Z" />
-      </svg>{busy && !member ? 'Opening Google…' : label}</span>
+    <span className="btn__face"><GoogleMark />{busy && !member ? 'Opening Google…' : label}</span>
   </button>
   const retry = <button className="text-action" onClick={() => { setError(''); setRefresh(n => n + 1) }}>Check again</button>
   // Account, settings and the checkout return need a sign-in; pricing and download do not.
   const showLogin = !deleted && (page === 'login' || (['account', 'settings', 'return'].includes(page) && !member))
   const offerTrial = member ? access?.trial_available ?? true : true // signed out: the offer; the function decides
-  const wantedName = plans.find(p => p.key === wanted)?.name.toLowerCase()
 
   function pricing() {
-    const ineligible = member && access && !paid && !access.trial_available
+    if (paid) return <>
+      <h1>You already have Akyu Pro.</h1>
+      <p aria-live="polite">Opening your account…</p>
+    </>
+    const ineligible = member && access && !access.trial_available
     return <>
       <h1>{offerTrial ? `Try Akyu free for ${TRIAL_DAYS} days.` : 'Pick your plan.'}</h1>
-      <p>{offerTrial
-        ? 'Add a card at checkout: you are only charged when the trial ends. Cancel before then and you pay nothing.'
-        : 'Both plans include the desktop app, focus timer, day planner and Akyu assistant.'}</p>
+      {!offerTrial && <p>Both plans include the desktop app, focus timer, day planner and Akyu assistant.</p>}
       {onPhone && <p className="small soft">Akyu runs on Windows PCs and Macs. You can start here and install it on your computer later.</p>}
-      {leaving ? <p className="pricing-note" aria-live="polite">Opening secure checkout…</p>
-        : !member && wanted ? <div className="pricing-note">
-            <p>You chose {wantedName}. Continue with Google to {offerTrial ? 'start your free trial' : 'check out'}.</p>
-            {signInButton()}
-          </div>
-        : ineligible ? <p className="pricing-note">This Google account has already had a free trial or a plan, so checkout starts the plan today.{wantedName ? ` You chose ${wantedName}: confirm below.` : ''}</p>
-        : member && !access ? <p className="pricing-note soft">Checking your account…</p>
-        : null}
-      <Plans choose={choose} busy={off || (member != null && !access) || member === undefined} trial={offerTrial} selected={wanted} />
-      <CurrencySwitch />
-      {offerTrial && <TrialSteps />}
+      {ineligible && <p className="pricing-note">This Google account has already had a free trial or a plan, so checkout starts the plan today.</p>}
+      <PlanChooser
+        viewer={!member ? 'signed_out' : offerTrial ? 'trial' : 'no_trial'}
+        selected={selected} select={setSelected} go={go} google={!member} locked={leaving}
+        busy={off || member === undefined || (member ? !access : !session || authFailed)}
+        label={leaving ? 'Opening secure checkout…' : member && !access && !error ? 'Checking your account…' : busy && !member ? 'Opening Google…' : undefined}
+      />
+      <p className="sr-only" aria-live="polite">{leaving ? 'Opening secure checkout…' : ''}</p>
+      <RefundPromise />
+      <Quotes className="quotes--pricing" />
+      <CurrencySwitch disabled={leaving} />
       <p className="small soft">{offerTrial
         ? 'After the trial the plan renews automatically until you cancel, any time, in your account. One free trial per person. Any tax is added at checkout.'
         : 'Each plan renews automatically. Manage or cancel in your account. Any tax is added at checkout.'}</p>

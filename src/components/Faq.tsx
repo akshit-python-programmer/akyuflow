@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { copy } from '../lib/copy'
 import { siteHref } from '../lib/audience'
-import { storeUrl, TRIAL_DAYS } from '../launch/config'
+import { REFUND_DAYS, storeUrl, TRIAL_DAYS } from '../launch/config'
 import { onPhone } from '../lib/device'
 import { site } from '../site.config'
 import './Faq.css'
@@ -21,7 +21,8 @@ export function Faq() {
         <>
           <p>
             You get {TRIAL_DAYS} days of Akyu Pro, free. You add a card at checkout and nothing is charged until the
-            trial ends. Cancel from your account before then and you pay nothing.
+            trial ends. Cancel from your account before then and you pay nothing. If you are charged and didn’t want it,
+            email within {REFUND_DAYS} days of your first payment for a full refund.
           </p>
           <p>
             There is one free trial per person, so an account that has had a trial or a plan before starts paying

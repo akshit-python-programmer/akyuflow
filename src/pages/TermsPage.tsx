@@ -1,5 +1,5 @@
 import { site } from '../site.config'
-import { plans, sale, TRIAL_DAYS } from '../launch/config'
+import { plans, REFUND_DAYS, sale, TRIAL_DAYS } from '../launch/config'
 import { audienceHref } from '../lib/audience'
 import { price } from '../lib/currency'
 
@@ -15,7 +15,7 @@ export function TermsPage() {
       <p>Your plan renews each billing period until you cancel. To review your subscription, update your payment method or cancel, open <a href={audienceHref('../account/')}>your account</a> and select Manage billing. Your account shows your access end date once cancellation takes effect.</p>
     </section>
     <section><h2>Getting the app</h2><p>Sign in with Google when you start your trial or subscribe. Once checkout is confirmed, install Akyu from the Microsoft Store, or download the Mac beta from this site, and sign in with the same account. The website demos are scripted examples you can try before subscribing.</p></section>
-    <section><h2>Billing questions and refunds</h2><p>For a charge you don’t recognise, a duplicate payment or a refund request, contact Akyu with your receipt reference and checkout email. The terms presented at checkout and your applicable consumer rights govern the request.</p></section>
+    <section><h2>Billing questions and refunds</h2><p>If you ask within {REFUND_DAYS} days of your first payment for Akyu Pro, you get all of it back, whatever the reason. This applies once per person. The subscription is cancelled at the same time. To ask, email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.</p><p>For a charge you don’t recognise, a duplicate payment or a refund request, contact Akyu with your receipt reference and checkout email. The terms presented at checkout and your applicable consumer rights govern the request.</p></section>
     <section><h2>Closing your account</h2><p>You can delete your account in <a href={audienceHref('../account/settings/')}>Settings</a>. Deleting it cancels any subscription first, so nothing more is charged, then erases the account and what Akyu keeps for it online. Payments already made are handled as described above.</p></section>
     <section><h2>Using the assistant</h2><p>Akyu helps you organise tasks and time. Review suggested plans and drafts before using them. Akyu is a productivity tool and does not provide medical care.</p></section>
     <section><h2>Questions</h2><p><a href={audienceHref('../contact/')}>Contact {site.founder.name}</a> for help with these terms, your purchase or your account.</p></section>

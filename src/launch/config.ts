@@ -13,6 +13,8 @@ export const accountApi = `${functions}/api/account`
 export const inboxApi = `${functions}/inbox`
 /** Emails someone on a phone the link to open on their PC (`pclink`, also in akyu-admin). */
 export const pcLinkApi = `${functions}/pclink`
+/** Counts how many people reach each step towards a trial (`steps`, also in akyu-admin). */
+export const stepsApi = `${functions}/steps`
 /** The New Year price of the yearly plan, in dollars only (India keeps its own price). It ends when
  * January 7 is over everywhere on Earth. Keep in step with SALE_USD and SALE_ENDS in the app
  * repository's functions/akyu_ai/config.py, and change the price in Dodo to $99 at that moment. */
@@ -32,6 +34,10 @@ export type PlanKey = (typeof plans)[number]['key']
 /** The free trial: the server decides who gets it; this is only the number the page shows.
  * Keep in step with TRIAL_DAYS in the app repository's functions/akyu_ai/config.py. */
 export const TRIAL_DAYS = 7
+
+/** Full refund of someone's first payment, for any reason, once per person, when they ask within
+ * this many days of it. The owner refunds and cancels by hand in Dodo. */
+export const REFUND_DAYS = 7
 
 /** Akyu's Microsoft Store listing. `VITE_WINDOWS_DOWNLOAD_URL` (an Actions variable) can point
  * the site somewhere else; anything that is not an https address is ignored. */

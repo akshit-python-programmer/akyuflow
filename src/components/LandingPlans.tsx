@@ -1,10 +1,13 @@
+import { useState } from 'react'
 import { GhostSprite } from '../ghost/GhostSprite'
 import { siteHref } from '../lib/audience'
 import { track } from '../lib/track'
-import { Plans } from '../launch/Plans'
-import { TrialSteps } from '../launch/TrialSteps'
+import { price, useCurrency } from '../lib/currency'
+import type { PlanKey } from '../launch/config'
+import { PlanChooser } from '../launch/PlanChooser'
 import { site } from '../site.config'
 import { CurrencySwitch } from './CurrencySwitch'
+import { RefundPromise } from './RefundPromise'
 import './LandingPlans.css'
 
 /** Everything Akyu Pro includes. Each line is in the app today. */
@@ -21,6 +24,8 @@ const INCLUDED = [
 ]
 
 export function LandingPlans() {
+  const [plan, setPlan] = useState<PlanKey>('pro_monthly')
+  const currency = useCurrency()
   return (
     <section id="plans" className="section pricing" data-recap="Plans">
       <div className="wrap">
@@ -34,15 +39,19 @@ export function LandingPlans() {
         <div className="pricing__layout">
           <div className="pricing__plans" data-reveal>
             {/* Signed in already, the pricing page goes straight on to Dodo's checkout. */}
-            <Plans
-              trial
-              choose={(plan) => {
+            <PlanChooser
+              viewer="signed_out"
+              selected={plan}
+              select={setPlan}
+              label="Start free trial"
+              next={`Next: sign in with Google, then add a card. ${price(0, currency)} today.`}
+              go={() => {
                 track('cta_click', { cta: 'plan', placement: 'pricing', plan })
                 window.location.assign(siteHref('pricing/?plan=' + plan))
               }}
             />
+            <RefundPromise />
             <CurrencySwitch />
-            <TrialSteps />
             <p className="pricing__assure small">
               One free trial per person. Any tax is added at checkout by {site.legal.paymentProvider}.
             </p>

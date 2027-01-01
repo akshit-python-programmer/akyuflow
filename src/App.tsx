@@ -5,6 +5,7 @@ import { FromApp } from './components/FromApp'
 import { Hero } from './components/Hero'
 import { LandingPlans } from './components/LandingPlans'
 import { PrivacyBrief } from './components/PrivacyBrief'
+import { Quotes } from './components/Quotes'
 import { SiteFrame } from './components/SiteFrame'
 import { ThreeThings } from './components/ThreeThings'
 
@@ -21,6 +22,7 @@ export function App() {
       <ThreeThings />
       <PrivacyBrief />
       <FounderNote short />
+      <Quotes className="wrap quotes--home" />
       <LandingPlans />
       <Faq />
       <FinalCta />

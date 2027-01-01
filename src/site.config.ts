@@ -57,6 +57,13 @@ export const site = {
     website: 'https://akshitkumarlall.com',
   },
 
+  /**
+   * What real people said about Akyu, shown above the plans and on the pricing page (the first
+   * three). Only exact words the person agreed to in writing. `gotItFree` is true for anyone who
+   * was given Akyu, and the page says so. Empty shows nothing.
+   */
+  quotes: [] as { words: string; name: string; does: string; gotItFree: boolean }[],
+
   waitlist: {
     /**
      * Where the email form posts. Any endpoint that accepts a form POST and
@@ -74,6 +81,12 @@ export const site = {
    * Akyu can see and read. Until then the dev-mode checklist reminds you.
    */
   privacyConfirmed: true,
+
+  /**
+   * True only while the reminder before a trial's first payment is really being sent (the
+   * `trialmail` function in akyu-admin, with TRIAL_MAIL=on). The site then promises it.
+   */
+  reminderEmail: false,
 
   /** Public contact address, used for refund requests. Leave empty to show none. */
   supportEmail: 'akyuflow@gmail.com',
