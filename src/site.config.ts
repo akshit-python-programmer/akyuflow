@@ -129,7 +129,20 @@ export const site = {
   } as AnalyticsConfig,
 
   /**
-   * The recording at the top of the home page: 17 seconds of the real app on a whole Windows
+   * The film at the top of the home page, made in the app repository (demo/promo). `loop` is twelve
+   * silent seconds of it that play in the page; `src` is the whole film, loaded only when someone
+   * opens it. All four files are in /public. With src set to '' the recording below is shown.
+   */
+  film: {
+    loop: './film-loop.mp4',
+    poster: './film-poster.webp',
+    src: './film.mp4',
+    captions: './film.vtt',
+    seconds: 45,
+  },
+
+  /**
+   * The recording shown in the film's place to people who came for the productivity wording: 17 seconds of the real app on a whole Windows
    * desktop at double speed, cut from the owner's recordings of 4 December 2026. What is said in it is listed in
    * src/components/DemoVideo.tsx. Both files are in /public. With src set to '' the page shows
    * the drawn scene instead.

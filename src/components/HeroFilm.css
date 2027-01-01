@@ -1,0 +1,201 @@
+/* ---------- in the page: the silent loop, with its controls under it ---------- */
+
+.film__frame {
+  --px: 6px;
+  --fill: var(--ink);
+}
+
+.film__loop {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--mint-wash);
+  cursor: pointer;
+}
+
+.film__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: calc(var(--px) + 0.35rem) 0.35rem 0.35rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+.film__watch,
+.film__pause,
+.theatre__close {
+  --px: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  border: 0;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.film__watch {
+  flex: none;
+  padding-inline: 1.1rem;
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.film__pause,
+.theatre__close {
+  min-width: 3rem;
+  background: transparent;
+  color: #fff;
+}
+
+.film__pause {
+  margin-left: auto;
+}
+
+.film__watch svg,
+.film__pause svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentColor;
+}
+
+@media (max-width: 30rem) {
+  .film__sound {
+    display: none;
+  }
+}
+
+/* Pointing anywhere at the picture lights the button that says what a click does. */
+.film__watch:hover,
+.film__frame:has(.film__loop:hover) .film__watch {
+  background: #fff;
+}
+
+.film__pause:hover,
+.theatre__close:hover {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+/* The corners are cut, so the usual outline would be cut with them. */
+.film__watch:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -6px;
+}
+
+.film__pause:focus-visible,
+.theatre__close:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: -5px;
+}
+
+.film__note {
+  margin-top: 1.1rem;
+}
+
+/* ---------- over the page: the whole film, with the lights down ---------- */
+
+html:has(.theatre[open]) {
+  overflow: hidden;
+}
+
+.theatre {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.theatre[open] {
+  display: grid;
+  place-items: center;
+}
+
+.theatre::backdrop {
+  background: color-mix(in srgb, var(--ink) 94%, #000);
+}
+
+/* As wide as fits with the rows above and below it still on screen. */
+.theatre__in {
+  display: grid;
+  width: min(100vw - 2rem, 80rem, (100dvh - 11rem) * 16 / 9);
+  gap: 0.5rem;
+}
+
+.theatre__close {
+  justify-self: end;
+  padding-inline: 1rem;
+}
+
+.theatre__film {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+}
+
+.theatre__next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  min-height: 4.5rem;
+}
+
+.theatre__ask {
+  color: var(--mint);
+  font-size: 1.5rem;
+}
+
+.theatre__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* The page's button is ink, which would vanish here: with the lights down it is mint. */
+.theatre .btn__face {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.theatre .btn::before {
+  background: #fff;
+}
+
+.theatre__again {
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+.theatre :is(a, .theatre__again):focus-visible {
+  outline-color: var(--mint);
+}
+
+::view-transition-group(film) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/* A phone held sideways: the film gets the whole height. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .theatre__in {
+    width: min(100vw - 2rem, (100dvh - 4rem) * 16 / 9);
+  }
+
+  .theatre[open] {
+    overflow-y: auto;
+  }
+}

@@ -99,7 +99,7 @@
   gap: 0.75rem;
 }
 
-.hero__phone .hero__ghost {
+.hero__phone > .hero__ghost {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
@@ -109,6 +109,15 @@
 
 .hero__phone .heroghost {
   --unit: 5px;
+}
+
+/* Smaller than on a computer, so the form below the film starts on the first screen. */
+.hero__phone .hero__stage {
+  margin-bottom: 0.75rem;
+}
+
+.hero__phone .hero__stage .heroghost {
+  --unit: 3.5px;
 }
 
 .hero__trial {

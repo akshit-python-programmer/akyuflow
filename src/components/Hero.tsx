@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { HeroGhost } from '../ghost/HeroGhost'
+import { audience } from '../lib/audience'
 import { copy } from '../lib/copy'
 import { onPhone } from '../lib/device'
 import { track } from '../lib/track'
@@ -8,9 +9,19 @@ import { site } from '../site.config'
 import { TrialLink } from './Cta'
 import { Demo } from './Demo'
 import { DemoVideo, Spoken, type Line } from './DemoVideo'
+import { HeroFilm } from './HeroFilm'
 import { PcLinkForm } from './PcLinkForm'
 import { Platforms } from './Platforms'
 import './Hero.css'
+
+/** The film speaks about ADHD, so the other wording of the page keeps the recording of the desktop. */
+const showFilm = () => Boolean(site.film.src) && audience() === 'adhd'
+
+/** What plays at the top: the film, the recording, or the drawn scene, whichever there is. */
+function Moving({ onLine }: { onLine?: (line: Line) => void }) {
+  if (showFilm()) return <HeroFilm />
+  return site.demoVideo.src ? <DemoVideo onLine={onLine} /> : <Demo />
+}
 
 function Headline() {
   const { headline } = copy().hero
@@ -23,6 +34,12 @@ function Headline() {
   )
 }
 
+/** What the ghost says by itself. */
+function OwnLine() {
+  if (!showFilm()) return <>“I'm right here while you work.”</>
+  return <>“Got {site.film.seconds} seconds? Watch me work.”</>
+}
+
 /** The big ghost and what it says: its own line, or the one being said in the recording. */
 function Ghost({ line }: { line?: Line | null }) {
   return (
@@ -33,7 +50,9 @@ function Ghost({ line }: { line?: Line | null }) {
           <Spoken line={line} />
         </p>
       ) : (
-        <p className="hero__says small soft pixel">“I'm right here while you work.”</p>
+        <p className="hero__says small soft pixel">
+          <OwnLine />
+        </p>
       )}
     </div>
   )
@@ -47,13 +66,22 @@ function Price() {
   )
 }
 
-/** On a phone: what Akyu is, the ghost, and the link to open on a PC. No Store buttons, since
+/** On a phone: what Akyu is, the ghost on top of the film, and the link to open on a PC. The older
+ * recording is too small to read on a phone, so that one stays further down. No Store buttons, since
  * nothing can be installed from here. */
 function PhoneHero() {
+  const film = showFilm()
   return (
     <div className="wrap hero__phone">
       <Headline />
-      <Ghost />
+      {film ? (
+        <div className="hero__stage" id="demo">
+          <Ghost />
+          <HeroFilm />
+        </div>
+      ) : (
+        <Ghost />
+      )}
       <PcLinkForm placement="hero" id="pc-link" />
       <a
         className="link hero__trial"
@@ -65,9 +93,11 @@ function PhoneHero() {
       <p className="hero__sub">{copy().hero.short}</p>
       <Price />
       <Platforms />
-      <div className="hero__demo" id="demo">
-        {site.demoVideo.src ? <DemoVideo /> : <Demo />}
-      </div>
+      {!film && (
+        <div className="hero__demo" id="demo">
+          <Moving />
+        </div>
+      )}
     </div>
   )
 }
@@ -90,7 +120,7 @@ export function Hero() {
 
         <div className="hero__stage" id="demo">
           <Ghost line={line} />
-          {site.demoVideo.src ? <DemoVideo onLine={setLine} /> : <Demo />}
+          <Moving onLine={setLine} />
         </div>
       </div>}
     </section>

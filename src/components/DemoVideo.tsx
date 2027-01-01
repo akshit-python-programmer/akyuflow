@@ -41,7 +41,7 @@ const ICONS = {
   play: 'M2 1h2v10H2zM4 2h2v8H4zM6 3h2v6H6zM8 5h2v2H8z',
 }
 
-const Icon = ({ name }: { name: keyof typeof ICONS }) => (
+export const Icon = ({ name }: { name: keyof typeof ICONS }) => (
   <svg viewBox="0 0 12 12" shapeRendering="crispEdges" aria-hidden="true">
     <path d={ICONS[name]} />
   </svg>

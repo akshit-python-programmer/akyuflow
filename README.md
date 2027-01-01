@@ -4,7 +4,7 @@ Akyu's website, for Windows and Mac, uses React and Vite. Each route has an HTML
 
 | Address | Purpose |
 | --- | --- |
-| `/` | The home page, kept to seven short parts (about 600 words): the headline with a recording of the real app, three things it does, privacy, a short founder's note, the plans, six questions and one last button. The main button goes to `/pricing/`; the Microsoft Store is a small link. On phones the "email me the link" form comes first. `/?from=app` (where the app sends a signed-in account with no plan) adds a short welcome line. |
+| `/` | The home page, kept to seven short parts (about 600 words): the headline with a recording of the real app, three things it does, privacy, a short founder's note, the plans, six questions and one last button. The main button goes to `/pricing/`; the Microsoft Store is a small link. On phones the film comes first, then the "email me the link" form. `/?from=app` (where the app sends a signed-in account with no plan) adds a short welcome line. |
 | `/features/` | Everything the Windows app does today, one chapter each, with drawn illustrations and scripted demos. Old home page links such as `/#talk` land here (`src/lib/moved.ts`). `?ask=plan` (or `talk`, `fix`, `lost`) runs that demo: the home page's corner ghost uses it. |
 | `/login/` | Google sign-in. Returning members go to their account. |
 | `/landing/` | Redirects to `/`, keeping any `?for=` and `#section`, so old links still work. |
@@ -22,7 +22,9 @@ Use Node 24. Run `npm ci`, then `npm run dev`. Run `npm run build` for TypeScrip
 
 Visits from localhost or a home-network address are not counted (`src/lib/counting.ts`). Opening any page with `?count=off` keeps that browser out of the numbers until `?count=on`. Tests: `npm test`. In the dev server, each event is written to the browser console instead.
 
-The recording on the home page is `public/demo.mp4` (17 seconds, on a loop, muted until someone presses Unmute) with `public/demo-poster.webp` as its picture before it plays. The words shown beside it, and when, are in `src/components/DemoVideo.tsx`. Replace all three together, or set `demoVideo.src` to `''` in `src/site.config.ts` to show the drawn scene instead.
+The home page opens with the film, in two layers (`src/components/HeroFilm.tsx`): `public/film-loop.mp4` is twelve silent seconds that loop in the page, and "Watch the film" opens `public/film.mp4` (45 seconds, with sound, captions in `film.vtt`) over it. The long file is only downloaded when someone opens it. Two events are counted: `film_open` (from the button or the picture) and `film_reached` (25, 50, 75 and 95 percent, by the furthest point). The button under the film counts as `cta_click` with the placement `film`. Set `film.src` to `''` in `src/site.config.ts` to go back to the recording.
+
+The recording, now for people who came for the productivity wording, is `public/demo.mp4` (17 seconds, on a loop, muted until someone presses Unmute) with `public/demo-poster.webp` as its picture before it plays. The words shown beside it, and when, are in `src/components/DemoVideo.tsx`. Replace all three together, or set `demoVideo.src` to `''` in `src/site.config.ts` to show the drawn scene instead.
 
 ## Google sign-in
 
