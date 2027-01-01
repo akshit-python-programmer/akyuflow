@@ -133,3 +133,7 @@
 .account-status ol + p { margin-top: .9rem; }
 .account-status li + li { margin-top: .4rem; }
 .account-status .btn + p { margin-top: 1rem; }
+
+/* Why the Mac beta is not signed yet, in the founder's words. */
+.mac-note { margin: 1.1rem 0; padding: .9rem 1.1rem; border: 2px solid var(--ink); background: var(--paper); box-shadow: 4px 4px 0 var(--peach); font-weight: 600; }
+.mac-note .mac-note__by { margin-top: .35rem; color: var(--ink-soft); font-size: var(--step--1); font-weight: 400; }
